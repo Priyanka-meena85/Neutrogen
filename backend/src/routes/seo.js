@@ -33,6 +33,8 @@ router.get('/sitemap.xml', async (_req, res, next) => {
       { loc: `${env.siteUrl}/blog`, lastmod: now, changefreq: 'daily', priority: '0.9' },
       { loc: `${env.siteUrl}/categories`, lastmod: now, changefreq: 'weekly', priority: '0.9' },
       { loc: `${env.siteUrl}/about`, lastmod: now, changefreq: 'monthly', priority: '0.7' },
+      { loc: `${env.siteUrl}/privacy`, lastmod: now, changefreq: 'yearly', priority: '0.2' },
+      { loc: `${env.siteUrl}/terms`, lastmod: now, changefreq: 'yearly', priority: '0.2' },
       ...CATEGORIES.map((c) => ({
         loc: `${env.siteUrl}/category/${c.slug}`,
         lastmod: now,

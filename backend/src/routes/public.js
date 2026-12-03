@@ -1,7 +1,7 @@
 import { CATEGORIES } from '../data/categories.js';
 import { Router } from 'express';
 import crypto from 'crypto';
-import { db } from '../db/repository.js';
+import { db, getActiveDbMode, getDbDegradedReason } from '../db/repository.js';
 import { env } from '../config/env.js';
 import { submissionRateLimiter, verifyTurnstileIfEnabled } from '../middleware/security.js';
 import { enquirySchema, quoteSchema, sampleKitSchema, customBlendSchema, plantTourSchema } from '../validators/schemas.js';
@@ -100,7 +100,26 @@ const COMPLIANCE_DOCS = [
 ];
 
 router.get('/health', (_req, res) => {
-  res.json({ ok: true, service: 'neutrazine-agrotec-api', timestamp: new Date().toISOString() });
+  const storage = getActiveDbMode();
+  const degradedReason = getDbDegradedReason();
+  const persistent = storage === 'mongodb' || !env.isServerless;
+  // Booleans only: a safe launch-readiness probe that never leaks secrets.
+  res.json({
+    ok: true,
+    service: 'neutrazine-agrotec-api',
+    timestamp: new Date().toISOString(),
+    storage,
+    persistent,
+    degraded: Boolean(degradedReason),
+    ...(degradedReason ? { degradedReason } : {}),
+    checks: {
+      database: persistent,
+      jwtSecret: Boolean(process.env.JWT_SECRET),
+      email: Boolean(process.env.RESEND_API_KEY),
+      customAdminPassword: Boolean(process.env.ADMIN_PASSWORD || process.env.ADMIN_PASSWORD_HASH),
+      siteUrl: Boolean(process.env.SITE_URL),
+    },
+  });
 });
 
 const DUTY_PROFILES = {

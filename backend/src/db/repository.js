@@ -4,6 +4,12 @@ import { Models } from '../models/schemas.js';
 import { createLocalCollection } from './localStore.js';
 
 let activeMode = env.dbMode;
+let dbDegradedReason = '';
+
+/** Safe, credential-free description of why the database is degraded ('' when healthy). */
+export function getDbDegradedReason() {
+  return dbDegradedReason;
+}
 
 export async function connectDatabase() {
   if (env.dbMode === 'mongodb' && env.mongoUri) {
@@ -12,13 +18,20 @@ export async function connectDatabase() {
         serverSelectionTimeoutMS: 5000,
       });
       activeMode = 'mongodb';
+      dbDegradedReason = '';
       console.log('[DB] Connected to MongoDB');
       return activeMode;
     } catch (err) {
-      if (env.isProd) {
+      // Never hard-crash a serverless deployment because MongoDB is unreachable
+      // (typically an Atlas IP allow-list or wrong credentials). Serve the catalogue
+      // from the ephemeral store and surface the problem through /api/health.
+      if (env.isProd && !env.isServerless) {
         throw err;
       }
-      console.warn(`[DB] MongoDB unreachable in development (${err.message}). Falling back to local persistent store.`);
+      dbDegradedReason = String(err?.message || 'MongoDB connection failed')
+        .replace(/mongodb(\+srv)?:\/\/\S+/gi, 'mongodb://[redacted]')
+        .slice(0, 160);
+      console.error(`[DB] MongoDB unreachable (${dbDegradedReason}). Falling back to the local ephemeral store.`);
       activeMode = 'local';
       return activeMode;
     }

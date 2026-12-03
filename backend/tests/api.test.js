@@ -554,3 +554,28 @@ test('LLMS.txt, Bing Verification, SSRF Protection, CSRF, BOLA/IDOR & TOTP MFA w
     }),
   });
 });
+
+test('GET /api/health reports storage and launch-readiness flags without leaking secrets', async () => {
+  const res = await fetch(`${baseUrl}/api/health`);
+  assert.equal(res.status, 200);
+  const data = await res.json();
+  assert.equal(data.ok, true);
+  assert.equal(typeof data.persistent, 'boolean');
+  assert.equal(typeof data.checks.email, 'boolean');
+  assert.equal(JSON.stringify(data).includes('mongodb'), false);
+});
+
+test('GET /api/categories lists all 8 categories with product counts', async () => {
+  const res = await fetch(`${baseUrl}/api/categories`);
+  assert.equal(res.status, 200);
+  const data = await res.json();
+  assert.equal(data.categories.length, 8);
+  assert.equal(data.categories.every((c) => typeof c.productCount === 'number'), true);
+});
+
+test('Sitemap includes category and legal pages', async () => {
+  const res = await fetch(`${baseUrl}/sitemap.xml`);
+  const xml = await res.text();
+  assert.equal(xml.includes('/category/'), true);
+  assert.equal(xml.includes('/privacy'), true);
+});

@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { QuoteProvider } from './context/QuoteContext';
 import Navbar from './components/Navbar';
 import MobileQuickBar from './components/MobileQuickBar';
+import CookieConsent from './components/CookieConsent';
 import { ScrollProgress, SmoothScroll } from './components/motion';
 import HomePage from './pages/HomePage';
 
@@ -24,6 +25,7 @@ const AdminPage = lazy(() => import('./pages/AdminPage'));
 const CategoriesPage = lazy(() => import('./pages/CategoriesPage'));
 const CategoryPage = lazy(() => import('./pages/CategoryPage'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
+const LegalPage = lazy(() => import('./pages/LegalPage'));
 
 function RouteLoader() {
   return (
@@ -56,11 +58,14 @@ function Shell() {
               <Route path="/buyer" element={<BuyerPortalPage />} />
               <Route path="/blog" element={<BlogListPage />} />
               <Route path="/blog/:slug" element={<BlogDetailPage />} />
+              <Route path="/privacy" element={<LegalPage />} />
+              <Route path="/terms" element={<LegalPage />} />
               <Route path="/admin" element={<AdminPage />} />
             </Routes>
           </Suspense>
           {!isAdmin && (
             <>
+              <CookieConsent />
               <Suspense fallback={null}>
                 <QuoteDrawer />
                 <SampleKitModal />

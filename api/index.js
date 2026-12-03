@@ -34,6 +34,10 @@ export default async function handler(req, res) {
       JSON.stringify({
         error: 'API failed to start. Check Vercel function logs and environment variables.',
         reason: err && err.name ? err.name : 'Error',
+        // Startup errors are configuration problems; strip any connection strings before exposing.
+        detail: String((err && err.message) || '')
+          .replace(/[a-z+]+:\/\/\S+/gi, '[redacted-url]')
+          .slice(0, 200),
       })
     );
   }

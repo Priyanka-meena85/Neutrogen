@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useQuote } from '../context/QuoteContext';
+import { resetConsent } from '../lib/consent';
 
 export default function Footer({ latestBlogs = [] }) {
   const { siteConfig } = useQuote();
@@ -136,13 +137,10 @@ export default function Footer({ latestBlogs = [] }) {
 
         <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/15 pt-6 text-xs text-cream/70 sm:flex-row">
           <p>© 2026 Neutrazine Agrotec Private Limited. All Rights Reserved.</p>
-          <div className="flex gap-4">
-            <a href="/sitemap.xml" target="_blank" rel="noreferrer" className="hover:text-white">
-              Sitemap.xml
-            </a>
-            <a href="/robots.txt" target="_blank" rel="noreferrer" className="hover:text-white">
-              Robots.txt
-            </a>
+          <div className="flex flex-wrap gap-4">
+            <Link to="/privacy" className="hover:text-white">Privacy</Link>
+            <Link to="/terms" className="hover:text-white">Terms</Link>
+            <button type="button" onClick={resetConsent} className="hover:text-white">Cookie preferences</button>
           </div>
         </div>
       </div>
