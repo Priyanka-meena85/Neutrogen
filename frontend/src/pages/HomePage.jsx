@@ -5,6 +5,7 @@ import SeoHead from '../components/SeoHead';
 import Hero from '../components/Hero';
 import { Reveal } from '../components/motion';
 import { HomeCategories, HomeJourney, HomeLaunch, HomeStats } from '../components/home/HomeSections';
+import { HomeClosingCta, HomeFaq, HomeIndustries, HomeWhy } from '../components/home/HomeExtra';
 import FeaturedProducts from '../components/home/FeaturedProducts';
 
 const EnquiryForm = lazy(() => import('../components/EnquiryForm'));
@@ -62,11 +63,15 @@ export default function HomePage() {
       <HomeStats />
       <Reveal><HomeCategories products={products} /></Reveal>
       <Reveal><FeaturedProducts products={products} loading={loadingProducts} /></Reveal>
+      <Reveal><HomeIndustries /></Reveal>
       <Reveal><HomeJourney /></Reveal>
+      <Reveal><HomeWhy /></Reveal>
+      <Reveal><HomeFaq /></Reveal>
       <Reveal><HomeLaunch /></Reveal>
 
       <Suspense fallback={<div className="py-12 text-center text-xs font-bold text-forest">Loading…</div>}>
         <Reveal><EnquiryForm products={products} /></Reveal>
+        <Reveal y={40}><HomeClosingCta /></Reveal>
         <Footer latestBlogs={blogs} />
       </Suspense>
     </main>

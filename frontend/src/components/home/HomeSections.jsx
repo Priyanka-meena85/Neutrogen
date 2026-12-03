@@ -161,8 +161,9 @@ export function HomeLaunch() {
   const { setSampleModalOpen } = useQuote();
   return (
     <section className="px-4 py-6 sm:px-6 lg:px-8">
-      <div className="bg-emerald-rich gold-frame relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] px-6 py-12 text-white shadow-elevated sm:px-12">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-harvest/20 blur-3xl" />
+      <div className="bg-emerald-rich gold-frame nz-glow relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] px-6 py-12 text-white shadow-elevated sm:px-12">
+        <div aria-hidden="true" className="nz-drift pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-harvest/20 blur-3xl" />
+        <div aria-hidden="true" style={{ animationDelay: '-8s' }} className="nz-drift pointer-events-none absolute -bottom-24 left-1/3 h-64 w-64 rounded-full bg-leaf/25 blur-3xl" />
         <div className="relative grid items-center gap-10 lg:grid-cols-5">
           <div className="lg:col-span-2">
             <span className="inline-flex items-center gap-2 rounded-full border border-harvest/50 px-4 py-1 text-[11px] font-bold uppercase tracking-wider text-[#F1D98A]">
@@ -173,7 +174,7 @@ export function HomeLaunch() {
               We are just getting started — which means you get our full attention, flexible terms and a say in what we build next.
             </p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <button type="button" onClick={() => setSampleModalOpen(true)} className="bg-gold-gradient inline-flex items-center justify-center gap-2 rounded-full px-7 py-3 font-heading text-sm font-extrabold text-forest-dark shadow-elevated transition hover:-translate-y-0.5 hover:brightness-110">
+              <button type="button" onClick={() => setSampleModalOpen(true)} className="bg-gold-gradient nz-shine nz-pulse-ring relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-7 py-3 font-heading text-sm font-extrabold text-forest-dark shadow-elevated transition hover:-translate-y-0.5 hover:brightness-110">
                 Request sample kit
               </button>
               <Link to="/contact" className="inline-flex items-center justify-center rounded-full border border-white/30 bg-white/5 px-7 py-3 font-heading text-sm font-extrabold text-white hover:bg-white/15">
@@ -183,7 +184,7 @@ export function HomeLaunch() {
           </div>
           <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-3">
             {PERKS.map((p) => (
-              <li key={p.title} className="rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur">
+              <li key={p.title} className="rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-harvest/60 hover:bg-white/15">
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-[#F1D98A] ring-1 ring-white/20">
                   <p.icon className="h-5 w-5" />
                 </span>
