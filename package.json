@@ -5,7 +5,7 @@
   "type": "module",
   "description": "NutroGen Agro (Neutrazine Agrotec Pvt. Ltd.) — Full-Stack B2B Botanical Export & OEM Platform",
   "engines": {
-    "node": ">=20.0.0"
+    "node": "22.x"
   },
   "workspaces": [
     "backend",
