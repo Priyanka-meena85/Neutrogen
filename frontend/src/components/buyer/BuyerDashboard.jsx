@@ -18,6 +18,7 @@ import {
   Truck,
 } from 'lucide-react';
 import { getApiUrl } from '../../lib/api';
+import OrderTimeline from './OrderTimeline';
 import { useQuote } from '../../context/QuoteContext';
 import {
   AreaChart,
@@ -435,6 +436,7 @@ export default function BuyerDashboard({ buyer, orders, products }) {
                     <RefreshCw className="h-3.5 w-3.5" /> Reorder
                   </button>
                 </div>
+                <OrderTimeline fulfilment={x.fulfilment} />
               </article>
             ))}
 

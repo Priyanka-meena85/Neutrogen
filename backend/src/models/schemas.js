@@ -41,6 +41,8 @@ const productSchema = new mongoose.Schema(
     packagingOptions: [{ type: String }],
     inStock: { type: Boolean, default: true },
     featured: { type: Boolean, default: false },
+    // true = specs/prices are placeholders awaiting real data; hidden prices on the public site
+    needsReview: { type: Boolean, default: false },
     metaTitle: { type: String, default: '' },
     metaDescription: { type: String, default: '' },
     translations: { type: mongoose.Schema.Types.Mixed, default: {} },
@@ -89,6 +91,9 @@ const enquirySchema = new mongoose.Schema(
     quantity: { type: String, required: true },
     message: { type: String, default: '' },
     status: { type: String, enum: ['New', 'Contacted', 'Qualified', 'Closed'], default: 'New' },
+    assignedTo: { type: String, default: '' },
+    followUpAt: { type: Date, default: null },
+    adminNote: { type: String, default: '' },
   },
   { timestamps: true }
 );
@@ -125,6 +130,8 @@ const quoteSchema = new mongoose.Schema(
     deliveryTimeline: { type: String, required: true },
     notes: { type: String, default: '' },
     status: { type: String, enum: ['Pending', 'Quoted', 'Approved'], default: 'Pending' },
+    // Shipment progress + downloadable documents shown to the buyer in their portal
+    fulfilment: { type: mongoose.Schema.Types.Mixed, default: null },
   },
   { timestamps: true }
 );

@@ -60,6 +60,9 @@ export async function seedDatabase() {
     if (!exists) {
       await db.products.create(p);
       insertedProducts += 1;
+    } else if (p.needsReview && exists.needsReview === undefined) {
+      // Back-fill the placeholder flag on databases seeded before it existed
+      await db.products.updateById(exists._id, { needsReview: true });
     }
   }
   if (insertedProducts > 0) {

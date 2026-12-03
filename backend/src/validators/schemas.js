@@ -236,6 +236,7 @@ export const productSchema = z.object({
     .min(1, 'At least one packaging option is required'),
   inStock: z.boolean().default(true),
   featured: z.boolean().default(false),
+  needsReview: z.boolean().default(false),
   metaTitle: z
     .string()
     .optional()

@@ -1,3 +1,4 @@
 {"version":"0.0.1","configurations":[
 {"name":"backend","runtimeExecutable":"npm","runtimeArgs":["--workspace=backend","run","start"],"port":6471},
-{"name":"frontend","runtimeExecutable":"npm","runtimeArgs":["--workspace=frontend","run","dev"],"port":6472}]}
+{"name":"frontend","runtimeExecutable":"npm","runtimeArgs":["--workspace=frontend","run","dev"],"port":6472},
+{"name":"frontend-prod-preview","runtimeExecutable":"npm","runtimeArgs":["--workspace=frontend","run","preview","--","--port","6480","--strictPort"],"port":6480}]}

@@ -81,13 +81,19 @@ export default function ProductModal({ product, onClose, onAddToQuote }) {
                   Indicative Export Rate
                 </div>
                 <div className="mt-1 font-heading text-2xl font-extrabold text-forest">
-                  {formatPrice(effectivePriceInr)}{' '}
-                  <span className="text-sm font-semibold text-charcoal-muted">/ kg</span>
+                  {product.needsReview ? (
+                    <span className="text-lg">Price on request</span>
+                  ) : (
+                    <>
+                      {formatPrice(effectivePriceInr)}{' '}
+                      <span className="text-sm font-semibold text-charcoal-muted">/ kg</span>
+                    </>
+                  )}
                 </div>
                 <div className="mt-1 text-xs font-semibold text-leaf">
                   Minimum Order Quantity: {product.moqKg} kg
                 </div>
-                {product.hsCode && (
+                {product.hsCode && !product.needsReview && (
                   <div className="mt-1 text-[11px] font-mono text-charcoal-muted">
                     Export HS Code: {product.hsCode}
                   </div>
@@ -171,7 +177,7 @@ export default function ProductModal({ product, onClose, onAddToQuote }) {
                         </span>
                       </div>
                       <span className="font-extrabold">
-                        {formatPrice(Math.round(product.pricePerKg * (g.multiplier || 1)))}/kg
+                        {product.needsReview ? 'On request' : `${formatPrice(Math.round(product.pricePerKg * (g.multiplier || 1)))}/kg`}
                       </span>
                     </button>
                   ))}

@@ -1,6 +1,6 @@
 /* NutroGen Agro service worker.
    Bump SW_VERSION to invalidate all caches and force clients to update. */
-const SW_VERSION = 'v1';
+const SW_VERSION = 'v3';
 const SHELL_CACHE = `nz-shell-${SW_VERSION}`;
 const ASSET_CACHE = `nz-assets-${SW_VERSION}`;
 const API_CACHE = `nz-api-${SW_VERSION}`;
@@ -18,11 +18,26 @@ const PRECACHE = [
 // Public, non-personalised GET endpoints that are safe to cache for offline use.
 const CACHEABLE_API = ['/api/products', '/api/blogs', '/api/seo/public', '/api/fx-rates'];
 
+// The page that registers this worker has already loaded its JS/CSS before the worker controls it, so those
+// files would never be cached and the app would be blank offline on the next visit. Read the entry HTML and
+// cache the hashed bundle files it references.
+async function precacheBuildAssets() {
+  try {
+    const html = await (await fetch('/', { cache: 'no-store' })).text();
+    const urls = [...new Set([...html.matchAll(/(?:src|href)=["'](\/assets\/[^"']+)["']/g)].map((m) => m[1]))];
+    const cache = await caches.open(ASSET_CACHE);
+    await Promise.all(urls.map((u) => cache.add(u).catch(() => {})));
+  } catch (_) {
+    /* offline during install: assets will be cached as they are fetched */
+  }
+}
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(SHELL_CACHE)
       .then((cache) => cache.addAll(PRECACHE))
+      .then(precacheBuildAssets)
       .then(() => self.skipWaiting())
   );
 });
@@ -38,6 +53,19 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('message', (event) => {
   if (event.data === 'SKIP_WAITING') self.skipWaiting();
+  // The page tells us which same-origin files it already loaded (route chunks, fonts, images) so they work offline too.
+  if (event.data && event.data.type === 'CACHE_URLS' && Array.isArray(event.data.urls)) {
+    event.waitUntil(
+      caches.open(ASSET_CACHE).then((cache) =>
+        Promise.all(
+          event.data.urls
+            .filter((u) => typeof u === 'string' && u.startsWith(self.location.origin + '/'))
+            .slice(0, 80)
+            .map((u) => cache.add(u).catch(() => {}))
+        )
+      )
+    );
+  }
 });
 
 function isCacheableApi(url) {
@@ -51,7 +79,7 @@ async function networkFirst(request, cacheName) {
     if (res && res.ok) cache.put(request, res.clone());
     return res;
   } catch (err) {
-    const cached = await cache.match(request);
+    const cached = await cache.match(request, { ignoreVary: true });
     if (cached) return cached;
     throw err;
   }
@@ -59,7 +87,7 @@ async function networkFirst(request, cacheName) {
 
 async function staleWhileRevalidate(request, cacheName) {
   const cache = await caches.open(cacheName);
-  const cached = await cache.match(request);
+  const cached = await cache.match(request, { ignoreVary: true });
   const network = fetch(request)
     .then((res) => {
       if (res && res.ok) cache.put(request, res.clone());
@@ -107,7 +135,7 @@ self.addEventListener('fetch', (event) => {
         })
         .catch(async () => {
           const cache = await caches.open(SHELL_CACHE);
-          return (await cache.match(request)) || (await cache.match('/')) || (await cache.match('/offline.html'));
+          return (await cache.match(request, { ignoreVary: true })) || (await cache.match('/')) || (await cache.match('/offline.html'));
         })
     );
     return;

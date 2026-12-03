@@ -11,6 +11,7 @@ function mk(p) {
     packagingOptions: ['200g', '500g', '1kg', '5kg', '25kg Bulk'],
     inStock: true,
     featured: false,
+    needsReview: true,
     rehydrationRatio: 'n/a (ingredient grade)',
     shelfLife: '24 Months',
     ...p,

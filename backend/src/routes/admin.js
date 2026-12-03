@@ -68,6 +68,27 @@ const upload = multer({
   },
 });
 
+async function uploadToCloudinary(filePath) {
+  // CLOUDINARY_URL=cloudinary://<api_key>:<api_secret>@<cloud_name>
+  const m = /^cloudinary:\/\/([^:]+):([^@]+)@(.+)$/.exec(process.env.CLOUDINARY_URL || '');
+  if (!m) throw new Error('CLOUDINARY_URL is malformed');
+  const [, apiKey, apiSecret, cloudName] = m;
+  const timestamp = String(Math.floor(Date.now() / 1000));
+  const folder = 'neutrazine';
+  const signature = crypto.createHash('sha1').update(`folder=${folder}&timestamp=${timestamp}${apiSecret}`).digest('hex');
+  const form = new FormData();
+  form.append('file', new Blob([fs.readFileSync(filePath)]));
+  form.append('api_key', apiKey);
+  form.append('timestamp', timestamp);
+  form.append('folder', folder);
+  form.append('signature', signature);
+  const r = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/image/upload`, { method: 'POST', body: form });
+  if (!r.ok) throw new Error(`Cloudinary responded ${r.status}`);
+  const data = await r.json();
+  if (!data.secure_url) throw new Error('Cloudinary returned no URL');
+  return data.secure_url;
+}
+
 const router = Router();
 
 router.post('/login', authRateLimiter, async (req, res, next) => {
@@ -543,18 +564,33 @@ router.get('/enquiries', requireRole('export_sales'), async (_req, res, next) =>
 router.patch('/enquiries/:id', requireRole('export_sales'), async (req, res, next) => {
   try {
     const allowed = ['New', 'Contacted', 'Qualified', 'Closed'];
-    const status = String(req.body?.status || '');
-    if (!allowed.includes(status)) {
-      return res.status(400).json({ error: 'Invalid status' });
+    const updates = {};
+    if (req.body?.status !== undefined) {
+      const status = String(req.body.status);
+      if (!allowed.includes(status)) return res.status(400).json({ error: 'Invalid status' });
+      updates.status = status;
     }
-    const updated = await db.enquiries.updateById(req.params.id, { status });
+    if (req.body?.assignedTo !== undefined) updates.assignedTo = String(req.body.assignedTo).trim().slice(0, 100);
+    if (req.body?.adminNote !== undefined) updates.adminNote = String(req.body.adminNote).trim().slice(0, 2000);
+    if (req.body?.followUpAt !== undefined) {
+      if (req.body.followUpAt === null || req.body.followUpAt === '') {
+        updates.followUpAt = null;
+      } else {
+        const d = new Date(req.body.followUpAt);
+        if (Number.isNaN(d.getTime())) return res.status(400).json({ error: 'Invalid follow-up date' });
+        updates.followUpAt = d.toISOString();
+      }
+    }
+    if (!Object.keys(updates).length) return res.status(400).json({ error: 'Nothing to update' });
+
+    const updated = await db.enquiries.updateById(req.params.id, updates);
     if (!updated) return res.status(404).json({ error: 'Enquiry not found' });
 
     await recordAudit(req, {
-      action: 'UPDATE_ENQUIRY_STATUS',
+      action: 'UPDATE_ENQUIRY',
       resource: 'Enquiry',
       resourceId: req.params.id,
-      details: `Marked enquiry ${updated.enquiryCode} as ${status}`,
+      details: `Updated enquiry ${updated.enquiryCode}: ${Object.keys(updates).join(', ')}`,
     });
 
     res.json({ enquiry: updated });
@@ -657,6 +693,82 @@ router.patch('/quotes/:id', requireRole('export_sales'), async (req, res, next) 
     });
 
     res.json({ quote: updated });
+  } catch (err) {
+    next(err);
+  }
+});
+
+const FULFILMENT_STAGES = ['Confirmed', 'In production', 'Quality check', 'Dispatched', 'In transit', 'Delivered'];
+const safeHttpUrl = (v) => {
+  try {
+    const u = new URL(String(v));
+    return u.protocol === 'https:' || u.protocol === 'http:';
+  } catch {
+    return false;
+  }
+};
+
+// Shipment progress + downloadable documents, shown to the buyer in their portal.
+router.put('/quotes/:id/fulfilment', requireRole('export_sales'), async (req, res, next) => {
+  try {
+    const stage = String(req.body?.stage || '');
+    if (!FULFILMENT_STAGES.includes(stage)) {
+      return res.status(400).json({ error: `Stage must be one of: ${FULFILMENT_STAGES.join(', ')}` });
+    }
+    const trackingUrl = String(req.body?.trackingUrl || '').trim();
+    if (trackingUrl && !safeHttpUrl(trackingUrl)) {
+      return res.status(400).json({ error: 'Tracking link must be a valid http(s) URL' });
+    }
+    const documents = (Array.isArray(req.body?.documents) ? req.body.documents : [])
+      .slice(0, 12)
+      .map((d) => ({ name: String(d?.name || '').trim().slice(0, 80), url: String(d?.url || '').trim() }))
+      .filter((d) => d.name && safeHttpUrl(d.url));
+    const fulfilment = {
+      stage,
+      courier: String(req.body?.courier || '').trim().slice(0, 60),
+      trackingNumber: String(req.body?.trackingNumber || '').trim().slice(0, 60),
+      trackingUrl,
+      eta: String(req.body?.eta || '').trim().slice(0, 40),
+      documents,
+      updatedAt: new Date().toISOString(),
+    };
+    const updated = await db.quotes.updateById(req.params.id, { fulfilment });
+    if (!updated) return res.status(404).json({ error: 'Quote not found' });
+    await recordAudit(req, {
+      action: 'UPDATE_FULFILMENT',
+      resource: 'Quote',
+      resourceId: req.params.id,
+      details: `Order ${updated.quoteCode} -> ${stage}`,
+    });
+    res.json({ quote: updated });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// Business-data backup (no credentials or secrets). Download regularly if you are not on managed MongoDB backups.
+router.get('/backup', requireRole('super_admin'), async (req, res, next) => {
+  try {
+    const [products, blogs, enquiries, quotes, sampleOrders, customBlends, plantTours, batchRecords] = await Promise.all([
+      db.products.find({}),
+      db.blogs.find({}),
+      db.enquiries.find({}),
+      db.quotes.find({}),
+      db.sampleOrders.find({}),
+      db.customBlends.find({}),
+      db.plantTours.find({}),
+      db.batchRecords.find({}),
+    ]);
+    await recordAudit(req, { action: 'EXPORT_BACKUP', resource: 'Backup', details: 'Downloaded full data backup' });
+    res.setHeader('Content-Type', 'application/json');
+    res.setHeader('Content-Disposition', `attachment; filename="neutrazine-backup-${new Date().toISOString().slice(0, 10)}.json"`);
+    res.send(
+      JSON.stringify(
+        { exportedAt: new Date().toISOString(), products, blogs, enquiries, quotes, sampleOrders, customBlends, plantTours, batchRecords },
+        null,
+        2
+      )
+    );
   } catch (err) {
     next(err);
   }
@@ -989,7 +1101,17 @@ router.post('/upload', requireRole('seo_editor', 'export_sales'), upload.single(
     fs.unlinkSync(req.file.path);
     return res.status(400).json({ error: 'Rejected: file failed magic-byte or embedded payload security scan.' });
   }
-  const url = `${env.apiPublicUrl}/uploads/${req.file.filename}`;
+  let url = `${env.apiPublicUrl}/uploads/${req.file.filename}`;
+  // Persistent media: when CLOUDINARY_URL is set, store images there (serverless disk is ephemeral).
+  if (process.env.CLOUDINARY_URL) {
+    try {
+      url = await uploadToCloudinary(req.file.path);
+      fs.unlink(req.file.path, () => {});
+    } catch (err) {
+      console.error('[Upload] Cloudinary failed:', err.message);
+      return res.status(502).json({ error: 'Image storage is temporarily unavailable. Please try again.' });
+    }
+  }
   await recordAudit(req, {
     action: 'UPLOAD_IMAGE',
     resource: 'Media',

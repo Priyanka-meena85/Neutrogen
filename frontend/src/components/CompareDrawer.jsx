@@ -110,7 +110,7 @@ export default function CompareDrawer() {
                       <td className="p-3.5 font-bold text-forest">Indicative Rate / kg</td>
                       {compareList.map((p) => (
                         <td key={p._id} className="p-3.5 font-extrabold text-forest">
-                          {formatPrice(p.pricePerKg)}/kg
+                          {p.needsReview ? 'On request' : `${formatPrice(p.pricePerKg)}/kg`}
                         </td>
                       ))}
                     </tr>
@@ -118,7 +118,7 @@ export default function CompareDrawer() {
                       <td className="p-3.5 font-bold text-forest">Est. Cost per 3g Serving</td>
                       {compareList.map((p) => (
                         <td key={p._id} className="p-3.5 font-semibold text-harvest-dark">
-                          {formatPrice((p.pricePerKg / 1000) * 3, 4)}
+                          {p.needsReview ? '—' : formatPrice((p.pricePerKg / 1000) * 3, 4)}
                         </td>
                       ))}
                     </tr>
@@ -150,7 +150,7 @@ export default function CompareDrawer() {
                       <td className="p-3.5 font-bold text-forest">Export HS Code</td>
                       {compareList.map((p) => (
                         <td key={p._id} className="p-3.5 font-mono">
-                          {p.hsCode || '1211.90'}
+                          {p.needsReview ? '—' : p.hsCode || '1211.90'}
                         </td>
                       ))}
                     </tr>

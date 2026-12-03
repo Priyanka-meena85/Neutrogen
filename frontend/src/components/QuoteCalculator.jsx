@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   Calculator,
   Container,
@@ -29,7 +29,9 @@ const PACKAGING_OPTIONS = [
 
 const INCOTERMS = ['FOB Nhava Sheva', 'CIF Air / Sea', 'Ex-Works India'];
 
-export default function QuoteCalculator({ products, compactHeader = false }) {
+export default function QuoteCalculator({ products: allProducts, compactHeader = false }) {
+  // Products whose specs/prices are still placeholders are quoted manually by the export desk.
+  const products = useMemo(() => (allProducts || []).filter((p) => !p.needsReview), [allProducts]);
   const { addToBasket, formatPrice, currency, siteConfig } = useQuote();
   const [selectedId, setSelectedId] = useState('');
   const [quantityKg, setQuantityKg] = useState(250);

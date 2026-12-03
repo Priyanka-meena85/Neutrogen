@@ -65,14 +65,14 @@ export default function ProductDetailPage() {
           '@type': 'Brand',
           name: 'Neutrazine Agrotec Private Limited',
         },
-        offers: {
+        ...(product.needsReview ? {} : { offers: {
           '@type': 'Offer',
           priceCurrency: 'INR',
           price: product.pricePerKg,
           availability: product.inStock
             ? 'https://schema.org/InStock'
             : 'https://schema.org/OutOfStock',
-        },
+        } }),
       },
       {
         '@context': 'https://schema.org',
@@ -181,7 +181,7 @@ export default function ProductDetailPage() {
             </h1>
             {product.botanicalName && (
               <p className="mt-1 text-sm italic font-semibold text-leaf">
-                Botanical Name: {product.botanicalName} {product.hsCode ? `• HS ${product.hsCode}` : ''}
+                Botanical Name: {product.botanicalName} {product.hsCode && !product.needsReview ? `• HS ${product.hsCode}` : ''}
               </p>
             )}
             <p className="mt-3 text-base leading-relaxed text-charcoal-muted">
@@ -209,7 +209,7 @@ export default function ProductDetailPage() {
                       <strong>{g.name}</strong> ({g.potencyNote})
                     </span>
                     <span className="font-extrabold">
-                      {formatPrice(Math.round(product.pricePerKg * (g.multiplier || 1)))}/kg
+                      {product.needsReview ? 'On request' : `${formatPrice(Math.round(product.pricePerKg * (g.multiplier || 1)))}/kg`}
                     </span>
                   </button>
                 ))}
@@ -220,7 +220,7 @@ export default function ProductDetailPage() {
               <div className="rounded-2xl bg-cream/70 p-3.5">
                 <div className="text-[11px] font-semibold text-charcoal-muted">Indicative Rate</div>
                 <div className="mt-1 font-heading text-lg font-extrabold text-forest">
-                  {formatPrice(effectivePriceInr)}/kg
+                  {product.needsReview ? 'On request' : `${formatPrice(effectivePriceInr)}/kg`}
                 </div>
               </div>
               <div className="rounded-2xl bg-cream/70 p-3.5">

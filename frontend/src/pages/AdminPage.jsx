@@ -1,3 +1,5 @@
+import LeadFollowUp from '../components/admin/LeadFollowUp';
+import FulfilmentEditor from '../components/admin/FulfilmentEditor';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   BarChart3,
@@ -314,6 +316,24 @@ export default function AdminPage() {
     const a = document.createElement('a');
     a.href = url;
     a.download = 'neutrazine-enquiries.csv';
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleBackup = async () => {
+    const res = await fetch(getApiUrl('/api/admin/backup'), {
+      credentials: 'include',
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    });
+    if (!res.ok) {
+      window.alert('Backup failed. Please sign in again and retry.');
+      return;
+    }
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `neutrazine-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -745,6 +765,16 @@ export default function AdminPage() {
               <Download className="h-3.5 w-3.5" />
               Export CSV
             </button>
+            {admin?.role === 'super_admin' && (
+              <button
+                type="button"
+                onClick={handleBackup}
+                className="inline-flex items-center gap-2 rounded-full border border-forest/20 bg-white px-4 py-2 text-xs font-bold text-forest hover:border-harvest"
+              >
+                <Download className="h-3.5 w-3.5" />
+                Download full backup
+              </button>
+            )}
           </div>
 
           <div className="mt-4 overflow-x-auto">
@@ -756,6 +786,7 @@ export default function AdminPage() {
                   <th className="py-3 pr-4">Company</th>
                   <th className="py-3 pr-4">Product &amp; Qty</th>
                   <th className="py-3 pr-4">Status</th>
+                  <th className="py-3 pr-4">Follow-up</th>
                   <th className="py-3 text-right">Actions</th>
                 </tr>
               </thead>
@@ -786,6 +817,14 @@ export default function AdminPage() {
                         <option value="Closed">Closed</option>
                       </select>
                     </td>
+                    <td className="py-3 pr-4 align-top">
+                      <LeadFollowUp
+                        key={`${enq._id}-${enq.updatedAt || ''}`}
+                        enquiry={enq}
+                        token={token}
+                        onSaved={(u) => setEnquiries((prev) => prev.map((e) => (e._id === u._id ? u : e)))}
+                      />
+                    </td>
                     <td className="py-3 text-right">
                       <button
                         type="button"
@@ -800,7 +839,7 @@ export default function AdminPage() {
                 ))}
                 {enquiries.length === 0 && (
                   <tr>
-                    <td colSpan={6} className="py-8 text-center text-charcoal-muted">
+                    <td colSpan={7} className="py-8 text-center text-charcoal-muted">
                       No enquiries submitted yet.
                     </td>
                   </tr>
@@ -827,6 +866,7 @@ export default function AdminPage() {
                   <th className="py-3 pr-4">Incoterm / Pack</th>
                   <th className="py-3 pr-4">Est. Total</th>
                   <th className="py-3 pr-4">Status</th>
+                  <th className="py-3 pr-4">Shipment</th>
                   <th className="py-3 text-right">PDF</th>
                 </tr>
               </thead>
@@ -864,6 +904,14 @@ export default function AdminPage() {
                         <option value="Approved">Approved</option>
                       </select>
                     </td>
+                    <td className="py-3 pr-4 align-top">
+                      <FulfilmentEditor
+                        key={`${q._id}-${q.updatedAt || ''}`}
+                        quote={q}
+                        token={token}
+                        onSaved={(u) => setQuotes((prev) => prev.map((x) => (x._id === u._id ? u : x)))}
+                      />
+                    </td>
                     <td className="py-3 text-right">
                       <a
                         href={getApiUrl(
@@ -881,7 +929,7 @@ export default function AdminPage() {
                 ))}
                 {quotes.length === 0 && (
                   <tr>
-                    <td colSpan={7} className="py-8 text-center text-charcoal-muted">
+                    <td colSpan={8} className="py-8 text-center text-charcoal-muted">
                       No bulk quote requests yet.
                     </td>
                   </tr>
@@ -1245,7 +1293,7 @@ export default function AdminPage() {
                       )}
                     </td>
                     <td className="py-3 pr-4">
-                      {p.category} • {p.hsCode || '—'}
+                      {p.category} • {p.hsCode || '—'}{p.needsReview && <span className="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-extrabold text-amber-800">Needs real data</span>}
                     </td>
                     <td className="py-3 pr-4 font-extrabold">₹{p.pricePerKg}</td>
                     <td className="py-3 pr-4">{p.moqKg} kg</td>

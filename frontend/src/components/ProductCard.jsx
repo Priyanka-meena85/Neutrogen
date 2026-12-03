@@ -53,7 +53,7 @@ export default function ProductCard({ product, onOpenModal, onAddToQuote }) {
           {isCompared ? 'Compared' : t('btnCompare')}
         </button>
 
-        {product.hsCode && (
+        {product.hsCode && !product.needsReview && (
           <span className="absolute bottom-3 left-3 rounded-full bg-charcoal/75 px-2.5 py-1 text-[10px] font-mono font-semibold text-white backdrop-blur-sm">
             HS {product.hsCode}
           </span>
@@ -112,8 +112,14 @@ export default function ProductCard({ product, onOpenModal, onAddToQuote }) {
               Indicative FOB
             </span>
             <span className="font-heading text-lg font-extrabold text-forest">
-              {formatPrice(product.pricePerKg)}
-              <span className="text-xs font-semibold text-charcoal-muted">/kg</span>
+              {product.needsReview ? (
+                <span className="text-sm">Price on request</span>
+              ) : (
+                <>
+                  {formatPrice(product.pricePerKg)}
+                  <span className="text-xs font-semibold text-charcoal-muted">/kg</span>
+                </>
+              )}
             </span>
           </div>
 

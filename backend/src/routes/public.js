@@ -395,6 +395,26 @@ router.get('/traceability/:batchCode', async (req, res, next) => {
   }
 });
 
+// Lightweight browser error reporting (visible in Admin > Audit logs as CLIENT_ERROR).
+router.post('/client-error', submissionRateLimiter, async (req, res) => {
+  try {
+    const clip = (v, n) => String(v ?? '').replace(/\s+/g, ' ').slice(0, n);
+    await db.auditLogs.create({
+      adminId: 'client',
+      adminEmail: 'browser',
+      action: 'CLIENT_ERROR',
+      resource: 'Frontend',
+      resourceId: clip(req.body?.url, 120),
+      details: clip(req.body?.message, 300),
+      ip: req.ip || '',
+      userAgent: clip(req.get('user-agent'), 160),
+    });
+  } catch {
+    /* never fail the page because error reporting failed */
+  }
+  res.status(204).end();
+});
+
 // ---- Gated downloads (lead magnet): catalogue PDF released after a lead form ----
 const RESOURCES = {
   catalogue: { label: 'Export product catalogue (PDF)', path: '/api/resources/catalogue.pdf' },
@@ -520,6 +540,9 @@ router.post('/quote', submissionRateLimiter, verifyTurnstileIfEnabled, async (re
     const contractMult = 1 - contractDiscountPct / 100;
     const productMap = new Map(allProducts.map((p) => [String(p._id), p]));
 
+    // Placeholder-priced products are priced manually; flag the quote so sales confirms before it is relied on.
+    const hasUnpricedItems = items.some((i) => productMap.get(String(i.productId))?.needsReview);
+
     const resolvedItems = [];
     let subtotalInr = 0;
     let totalKg = 0;
@@ -589,7 +612,9 @@ router.post('/quote', submissionRateLimiter, verifyTurnstileIfEnabled, async (re
       totalEstimatedInr,
       savingsVsFreshInr,
       deliveryTimeline,
-      notes,
+      notes: hasUnpricedItems
+        ? `${notes ? `${notes}\n` : ''}[Indicative only: one or more items are priced on request - export desk will confirm final pricing.]`
+        : notes,
       status: 'Pending',
     });
 

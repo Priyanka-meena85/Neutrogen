@@ -210,7 +210,7 @@ export default function QuoteDrawer() {
                               {grade}
                             </div>
                             <div className="text-[11px] text-charcoal-muted">
-                              {formatPrice(unitInr)}/kg base
+                              {product.needsReview ? 'Price on request' : `${formatPrice(unitInr)}/kg base`}
                             </div>
                           </div>
 

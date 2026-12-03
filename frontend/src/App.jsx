@@ -43,7 +43,14 @@ function Shell() {
           <SmoothScroll />
           {!isAdmin && <ScrollProgress />}
           {!isAdmin && <Navbar />}
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[80] focus:rounded-full focus:bg-forest focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white"
+          >
+            Skip to main content
+          </a>
           <Suspense fallback={<RouteLoader />}>
+            <div id="main-content" tabIndex={-1} className="outline-none">
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/products" element={<ProductsPage />} />
@@ -62,6 +69,7 @@ function Shell() {
               <Route path="/terms" element={<LegalPage />} />
               <Route path="/admin" element={<AdminPage />} />
             </Routes>
+            </div>
           </Suspense>
           {!isAdmin && (
             <>

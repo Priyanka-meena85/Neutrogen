@@ -604,3 +604,41 @@ test('Catalogue download is gated: needs a lead request and a valid token', asyn
   const buf = Buffer.from(await pdf.arrayBuffer());
   assert.equal(buf.subarray(0, 4).toString(), '%PDF');
 });
+
+test('CRM follow-up fields, order tracking and backup work for admins', async () => {
+  const login = await fetch(`${baseUrl}/api/admin/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: env.adminEmail, password: env.adminPassword }),
+  });
+  assert.equal(login.status, 200);
+  const { token } = await login.json();
+  const headers = { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` };
+
+  const lead = await (await fetch(`${baseUrl}/api/enquiry`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name: 'CRM Tester', companyName: 'CRM Foods', phone: '+49 123 4567', email: 'crm@example.com', productInterest: 'Moringa', quantity: '100 kg', message: 'test' }),
+  })).json();
+  const enquiryId = lead.enquiry._id;
+  const patched = await fetch(`${baseUrl}/api/admin/enquiries/${enquiryId}`, {
+    method: 'PATCH',
+    headers,
+    body: JSON.stringify({ assignedTo: 'Priya', followUpAt: '2027-01-15', adminNote: 'Call after lab report' }),
+  });
+  assert.equal(patched.status, 200);
+  assert.equal((await patched.json()).enquiry.assignedTo, 'Priya');
+
+  const backup = await fetch(`${baseUrl}/api/admin/backup`, { headers });
+  assert.equal(backup.status, 200);
+  const dump = await backup.json();
+  assert.equal(Array.isArray(dump.products), true);
+  assert.equal(JSON.stringify(dump).includes('passwordHash'), false);
+
+  const badStage = await fetch(`${baseUrl}/api/admin/quotes/none/fulfilment`, {
+    method: 'PUT',
+    headers,
+    body: JSON.stringify({ stage: 'Teleported' }),
+  });
+  assert.equal(badStage.status, 400);
+});
