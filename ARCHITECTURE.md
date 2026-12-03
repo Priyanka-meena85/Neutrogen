@@ -1,4 +1,4 @@
-# Architecture Overview — NutroGen Agro / Neutrazine Agrotec Platform
+# Architecture Overview — NutraGen Agro Tech Platform
 
 ## Monorepo Layout
 - `package.json`: Root npm workspace orchestrating `backend` and `frontend` packages so cloud hosts (Vercel) hoist dependencies cleanly in one `npm install`.

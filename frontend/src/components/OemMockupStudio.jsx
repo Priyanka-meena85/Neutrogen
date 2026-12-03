@@ -143,7 +143,7 @@ export default function OemMockupStudio() {
               White-Label &amp; Private-Label Studio
             </span>
             <h2 className="mt-2 font-heading text-2xl font-extrabold text-forest sm:text-3xl">
-              Preview Your Brand on NutroGen Bottles &amp; Pouches
+              Preview Your Brand on NutraGen Bottles &amp; Pouches
             </h2>
             <p className="mt-1 text-sm text-charcoal-muted">
               Upload your brand logo, test packaging finishes, and request an OEM private-label run

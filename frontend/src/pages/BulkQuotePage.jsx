@@ -49,7 +49,7 @@ export default function BulkQuotePage() {
   return (
     <main>
       <SeoHead
-        title="Export Landed Cost Calculator & Custom OEM Blend Builder | Neutrazine"
+        title="Export Landed Cost Calculator & Custom OEM Blend Builder | NutraGen"
         description="Calculate multi-currency FOB/CIF quotes, country import duties, 20ft FCL container utilization, and design custom private-label botanical blends."
         ogImage={siteConfig.defaultOgImage}
       />
@@ -60,7 +60,7 @@ export default function BulkQuotePage() {
         subtitle="Benchmark live FOB/CIF container rates, simulate pharmacy margins, check destination customs duties, or design private-label pouches."
         stats={[
           { label: 'Export GST', value: '0% (LUT)' },
-          { label: 'MOQ', value: '25 kg → FCL' },
+          { label: 'MOQ', value: '10 kg → FCL' },
           { label: 'Currencies', value: 'Live FX' },
           { label: 'Output', value: 'Proforma PDF' },
         ]}

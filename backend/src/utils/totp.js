@@ -64,7 +64,7 @@ export function verifyTotpCode(secret, code) {
   return false;
 }
 
-export function buildOtpAuthUri({ accountEmail, secret, issuer = 'Neutrazine Agrotec' }) {
+export function buildOtpAuthUri({ accountEmail, secret, issuer = 'NutraGen Agro Tech' }) {
   const label = encodeURIComponent(`${issuer}:${accountEmail}`);
   const params = new URLSearchParams({
     secret,

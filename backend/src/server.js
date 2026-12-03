@@ -9,7 +9,7 @@ async function bootstrap() {
 
   const app = createApp();
   app.listen(env.port, () => {
-    console.log(`[Server] Neutrazine Agrotec API running on http://localhost:${env.port} (${env.nodeEnv})`);
+    console.log(`[Server] NutraGen Agro Tech API running on http://localhost:${env.port} (${env.nodeEnv})`);
   });
 }
 

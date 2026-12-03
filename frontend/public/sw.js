@@ -1,4 +1,4 @@
-/* NutroGen Agro service worker.
+/* NutraGen Agro service worker.
    Bump SW_VERSION to invalidate all caches and force clients to update. */
 const SW_VERSION = 'v3';
 const SHELL_CACHE = `nz-shell-${SW_VERSION}`;

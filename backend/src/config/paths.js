@@ -18,11 +18,11 @@ export const REPO_ROOT = path.resolve(__dirname, '../../..');
 export const DATA_DIR = process.env.NZ_DATA_DIR
   ? process.env.NZ_DATA_DIR
   : IS_SERVERLESS
-  ? path.join(os.tmpdir(), 'nutrogen-data')
+  ? path.join(os.tmpdir(), 'nutragen-data')
   : path.join(BACKEND_ROOT, 'data');
 
 export const UPLOAD_DIR = IS_SERVERLESS
-  ? path.join(os.tmpdir(), 'nutrogen-uploads')
+  ? path.join(os.tmpdir(), 'nutragen-uploads')
   : path.join(BACKEND_ROOT, 'uploads');
 
 export const DIST_INDEX = path.join(REPO_ROOT, 'frontend', 'dist', 'index.html');

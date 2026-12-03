@@ -14,37 +14,37 @@ function escapeHtml(str) {
 
 const STATIC_META = {
   '/products': {
-    title: 'Organic Botanicals & Superfoods Catalogue | Neutrazine Agrotec',
+    title: 'Organic Botanicals & Superfoods Catalogue | NutraGen Agro Tech',
     description:
       'Explore USDA & EU Organic Moringa, Ashwagandha, Lakadong Turmeric, Tulsi, Amla, Wheatgrass, and dehydrated organic ingredients.',
   },
   '/process': {
-    title: '8-Stage Organic Dehydration & EtO-Free Steam Sterilization | Neutrazine',
+    title: '8-Stage Organic Dehydration & EtO-Free Steam Sterilization | NutraGen',
     description:
-      'Discover how Neutrazine Agrotec processes shade-dried Moringa, leaf-free Ashwagandha, and cryo-milled superfoods with <5% moisture.',
+      'Discover how NutraGen Agro Tech processes shade-dried Moringa, leaf-free Ashwagandha, and cryo-milled superfoods with <5% moisture.',
   },
   '/bulk-quote': {
-    title: 'Export Landed Cost Calculator & Custom OEM Blend Builder | Neutrazine',
+    title: 'Export Landed Cost Calculator & Custom OEM Blend Builder | NutraGen',
     description:
       'Calculate multi-currency FOB/CIF export pricing, import duties by country, 20ft FCL container load, and custom OEM formulations.',
   },
   '/quality': {
-    title: 'USDA/EU Organic Compliance Vault & Batch Traceability | Neutrazine',
+    title: 'USDA/EU Organic Compliance Vault & Batch Traceability | NutraGen',
     description:
       'Verify lot batch codes, download USDA NOP, EU TRACES TC, EtO-Free, and ICP-MS heavy metal compliance packs.',
   },
   '/contact': {
-    title: 'Contact Export Desk & Order $99 R&D Sample Kit | Neutrazine Agrotec',
+    title: 'Contact Export Desk & Order $99 R&D Sample Kit | NutraGen Agro Tech',
     description:
       'Request custom bulk pricing, 5-SKU DHL Express sample boxes, or speak with our Indian organic botanical export specialists.',
   },
   '/buyer': {
-    title: 'International B2B Buyer Portal | Neutrazine Agrotec',
+    title: 'International B2B Buyer Portal | NutraGen Agro Tech',
     description:
       'Manage container quotes, track R&D sample dispatches, download Proforma PDFs, and place 1-click reorders.',
   },
   '/blog': {
-    title: 'Neutrazine Journal — Organic Botanical Export & Formulation Guides',
+    title: 'NutraGen Journal — Organic Botanical Export & Formulation Guides',
     description:
       'Actionable B2B insights on sourcing Organic Moringa, Ashwagandha Withanolides, EU TRACES compliance, and moisture storage SOPs.',
   },
@@ -54,9 +54,9 @@ export async function resolvePageMeta(urlPath) {
   const cleanPath = urlPath.split('?')[0].replace(/\/$/, '') || '/';
   const settings = await db.seoSettings.findOne({ key: 'global' });
 
-  let title = settings?.siteTitle || 'Neutrazine Agrotec Private Limited (NutroGen Agro)';
+  let title = settings?.siteTitle || 'NutraGen Agro Tech Private Limited';
   let description = settings?.siteDescription || 'Preserving Nature. Delivering Quality.';
-  let ogImage = settings?.defaultOgImage || `${env.siteUrl}/images/nutrogen-flyer.webp`;
+  let ogImage = settings?.defaultOgImage || `${env.siteUrl}/images/nutragen-flyer.webp`;
   if (ogImage.startsWith('/')) {
     ogImage = `${env.siteUrl}${ogImage}`;
   }
@@ -66,11 +66,11 @@ export async function resolvePageMeta(urlPath) {
     title = STATIC_META[cleanPath].title;
     description = STATIC_META[cleanPath].description;
   } else if (cleanPath === '/categories') {
-    title = 'Product Categories — Botanicals, Extracts, Spices, Teas & Seeds | Neutrazine';
+    title = 'Product Categories — Botanicals, Extracts, Spices, Teas & Seeds | NutraGen';
     description = 'Browse all organic ingredient categories: botanicals, superfoods, extracts, spices, herbal teas, seeds and more.';
   } else if (cleanPath === '/about') {
-    title = 'About Neutrazine Agrotec — Organic Botanical Manufacturer & Exporter';
-    description = 'Learn about our farm-to-export process, facilities, quality commitments and the team behind NutroGen Agro.';
+    title = 'About NutraGen Agro Tech — Organic Botanical Manufacturer & Exporter';
+    description = 'Learn about our farm-to-export process, facilities, quality commitments and the team behind NutraGen Agro.';
   } else if (cleanPath.startsWith('/category/')) {
     const cat = CATEGORY_BY_SLUG[cleanPath.replace('/category/', '').toLowerCase()];
     if (cat) {
@@ -81,7 +81,7 @@ export async function resolvePageMeta(urlPath) {
     const slug = cleanPath.replace('/products/', '').toLowerCase();
     const prod = await db.products.findOne({ slug });
     if (prod) {
-      title = prod.metaTitle || `${prod.name} Bulk Exporter | Neutrazine Agrotec`;
+      title = prod.metaTitle || `${prod.name} Bulk Exporter | NutraGen Agro Tech`;
       description = prod.metaDescription || prod.shortDescription;
       const img = prod.image || ogImage;
       ogImage = img.startsWith('/') ? `${env.siteUrl}${img}` : img;
@@ -143,7 +143,7 @@ export async function ssrHtmlMiddleware(req, res, next) {
       .replace(
         '</head>',
         `<meta property="og:type" content="website" />
-<meta property="og:site_name" content="Neutrazine Agrotec (NutroGen Agro)" />
+<meta property="og:site_name" content="NutraGen Agro Tech" />
 <meta property="og:title" content="${escapeHtml(meta.title)}" />
 <meta property="og:description" content="${escapeHtml(meta.description)}" />
 <meta property="og:image" content="${escapeHtml(meta.ogImage)}" />

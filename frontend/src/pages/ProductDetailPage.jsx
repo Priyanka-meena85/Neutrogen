@@ -65,7 +65,7 @@ export default function ProductDetailPage() {
         description: product.metaDescription || product.shortDescription,
         brand: {
           '@type': 'Brand',
-          name: 'Neutrazine Agrotec Private Limited',
+          name: 'NutraGen Agro Tech Private Limited',
         },
         ...(product.needsReview ? {} : { offers: {
           '@type': 'Offer',
@@ -127,7 +127,7 @@ export default function ProductDetailPage() {
   return (
     <main>
       <SeoHead
-        title={product.metaTitle || `${product.name} Bulk Supplier | Neutrazine Agrotec`}
+        title={product.metaTitle || `${product.name} Bulk Supplier | NutraGen Agro Tech`}
         description={product.metaDescription || product.shortDescription}
         ogImage={product.image}
         schema={schemas}

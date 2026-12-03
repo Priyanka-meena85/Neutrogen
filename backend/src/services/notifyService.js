@@ -26,7 +26,7 @@ async function sendEmail({ key, from, to, subject, html, attachments = [] }) {
 export async function dispatchExportNotification(eventType, payload, attachments = []) {
   const webhookUrl = process.env.EXPORT_WEBHOOK_URL;
   const resendKey = process.env.RESEND_API_KEY;
-  const resendFrom = process.env.RESEND_FROM || 'Neutrazine Export Desk <exports@neutrazineagrotec.com>';
+  const resendFrom = process.env.RESEND_FROM || 'NutraGen Export Desk <exports@neutrazineagrotec.com>';
   // Comma-separated team inboxes that receive an internal alert for every new lead.
   const teamInboxes = (process.env.NOTIFY_TO || '')
     .split(',')
@@ -54,11 +54,11 @@ export async function dispatchExportNotification(eventType, payload, attachments
 
   const ref = payload?.quoteCode || payload?.sampleCode || payload?.blendCode || payload?.enquiryCode || '';
   const subjectMap = {
-    NEW_QUOTE: `Neutrazine Proforma Quote Confirmation (${ref})`,
-    NEW_SAMPLE_KIT: `Neutrazine R&D Sample Kit Request (${ref})`,
-    NEW_CUSTOM_BLEND: `Neutrazine Custom OEM Formulation Request (${ref})`,
-    NEW_ENQUIRY: `Neutrazine B2B Trade Enquiry (${ref})`,
-    NEW_RESOURCE_REQUEST: 'Your Neutrazine export catalogue',
+    NEW_QUOTE: `NutraGen Proforma Quote Confirmation (${ref})`,
+    NEW_SAMPLE_KIT: `NutraGen R&D Sample Kit Request (${ref})`,
+    NEW_CUSTOM_BLEND: `NutraGen Custom OEM Formulation Request (${ref})`,
+    NEW_ENQUIRY: `NutraGen B2B Trade Enquiry (${ref})`,
+    NEW_RESOURCE_REQUEST: 'Your NutraGen export catalogue',
   };
   const buyerName = esc(payload?.contactName || payload?.name || 'Partner');
 
@@ -72,9 +72,9 @@ export async function dispatchExportNotification(eventType, payload, attachments
         key: resendKey,
         from: resendFrom,
         to: payload.email,
-        subject: subjectMap[eventType] || 'Neutrazine Agrotec Notification',
+        subject: subjectMap[eventType] || 'NutraGen Agro Tech Notification',
         html: `<p>Dear ${buyerName},</p>
-          <p>Thank you for contacting <strong>Neutrazine Agrotec Private Limited</strong>.${ref ? ` Your request reference is <strong>${esc(ref)}</strong>.` : ''}</p>
+          <p>Thank you for contacting <strong>NutraGen Agro Tech Private Limited</strong>.${ref ? ` Your request reference is <strong>${esc(ref)}</strong>.` : ''}</p>
           ${extra}`,
         attachments,
       });

@@ -69,7 +69,7 @@ export default function InstallAppButton({ className = '' }) {
           <button type="button" aria-label="Close" onClick={() => setShowIosHint(false)} className="absolute right-3 top-3 text-cream/70 hover:text-white">
             <X className="h-4 w-4" />
           </button>
-          <div className="font-heading text-sm font-extrabold text-harvest">Install NutroGen on your device</div>
+          <div className="font-heading text-sm font-extrabold text-harvest">Install NutraGen on your device</div>
           <p className="mt-1.5 text-xs leading-relaxed">
             Tap <Share className="mx-0.5 inline h-3.5 w-3.5" /> <strong>Share</strong>, then choose <strong>Add to Home Screen</strong> to open the app full-screen.
           </p>

@@ -20,7 +20,7 @@ const VOLUME_PRESETS = [
 ];
 
 const PACKAGING_OPTIONS = [
-  { label: '200g', mult: 1.18, note: 'NutroGen Retail Pouch' },
+  { label: '200g', mult: 1.18, note: 'NutraGen Retail Pouch' },
   { label: '500g', mult: 1.12, note: 'Trial Foil' },
   { label: '1kg', mult: 1.06, note: 'Supplement Pouch' },
   { label: '5kg', mult: 1.02, note: 'Factory Drum' },
@@ -72,7 +72,7 @@ export default function QuoteCalculator({ products: allProducts, compactHeader =
 
   const cleanWa = String(siteConfig.whatsappNumber || '917984507975').replace(/\D/g, '');
   const waEstimateUrl = `https://wa.me/${cleanWa}?text=${encodeURIComponent(
-    `Hello NutroGen Export Desk, I configured an estimate for ${quantityKg} kg of ${product.name} (${packaging}, ${destination} / ${incoterm}) — Approx. Total ${formatPrice(total, 0)}. Please share formal PI.`
+    `Hello NutraGen Export Desk, I configured an estimate for ${quantityKg} kg of ${product.name} (${packaging}, ${destination} / ${incoterm}) — Approx. Total ${formatPrice(total, 0)}. Please share formal PI.`
   )}`;
 
   return (

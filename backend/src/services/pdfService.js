@@ -43,7 +43,7 @@ function drawHeader(doc, subtitle) {
     .fillColor('#FFFFFF')
     .font('Helvetica-Bold')
     .fontSize(18)
-    .text('NEUTRAZINE AGROTEC PRIVATE LIMITED', 48, 26);
+    .text('NUTRAGEN AGRO TECH PRIVATE LIMITED', 48, 26);
   doc
     .fillColor(BRAND.harvest)
     .font('Helvetica-Bold')
@@ -62,7 +62,7 @@ function drawFooter(doc) {
     .font('Helvetica')
     .fontSize(8)
     .text(
-      'Neutrazine Agrotec Private Limited (NutroGen Agro) • Mfg: 96, Main Choraha, Raipuria, Pali, Rajasthan • Corp: 8/B Jay Santoshi Appt., Opp. Jivan Park, N/H 8, Isanpur, Ahmedabad • +91 79845 07975',
+      'NutraGen Agro Tech Private Limited • Mfg: 96, Main Choraha, Raipuria, Pali, Rajasthan • Corp: 8/B Jay Santoshi Appt., Opp. Jivan Park, N/H 8, Isanpur, Ahmedabad • +91 79845 07975',
       48,
       y,
       { align: 'center', width: doc.page.width - 96 }
@@ -151,7 +151,7 @@ function buildProformaDocument(doc, quote, lang = 'en') {
 export function streamProformaPdf(res, quote, lang = 'en') {
   const doc = new PDFDocument({ size: 'A4', margin: 48 });
   res.setHeader('Content-Type', 'application/pdf');
-  res.setHeader('Content-Disposition', `attachment; filename="Neutrazine-Proforma-${quote.quoteCode}.pdf"`);
+  res.setHeader('Content-Disposition', `attachment; filename="NutraGen-Proforma-${quote.quoteCode}.pdf"`);
   doc.pipe(res);
   buildProformaDocument(doc, quote, lang);
   doc.end();
@@ -173,7 +173,7 @@ export function streamTdsPdf(res, product, lang = 'en') {
   const L = getLabels(lang);
   const doc = new PDFDocument({ size: 'A4', margin: 48 });
   res.setHeader('Content-Type', 'application/pdf');
-  res.setHeader('Content-Disposition', `attachment; filename="Neutrazine-TDS-${product.slug}.pdf"`);
+  res.setHeader('Content-Disposition', `attachment; filename="NutraGen-TDS-${product.slug}.pdf"`);
   doc.pipe(res);
 
   drawHeader(doc, `${L.tdsSub} • HS CODE: ${product.hsCode || '1211.90'}`);
@@ -222,7 +222,7 @@ export function streamTdsPdf(res, product, lang = 'en') {
 export function streamCompliancePdf(res, docInfo) {
   const doc = new PDFDocument({ size: 'A4', margin: 48 });
   res.setHeader('Content-Type', 'application/pdf');
-  res.setHeader('Content-Disposition', `attachment; filename="Neutrazine-Compliance-${docInfo.id}.pdf"`);
+  res.setHeader('Content-Disposition', `attachment; filename="NutraGen-Compliance-${docInfo.id}.pdf"`);
   doc.pipe(res);
 
   drawHeader(doc, `EXPORT COMPLIANCE SPECIMEN DOSSIER • ${docInfo.region}`);
@@ -258,7 +258,7 @@ export function streamCompliancePdf(res, docInfo) {
 export function streamCatalogPdf(res, products = []) {
   const doc = new PDFDocument({ size: 'A4', margin: 48 });
   res.setHeader('Content-Type', 'application/pdf');
-  res.setHeader('Content-Disposition', 'attachment; filename="Neutrazine-Export-Catalogue.pdf"');
+  res.setHeader('Content-Disposition', 'attachment; filename="NutraGen-Export-Catalogue.pdf"');
   doc.pipe(res);
 
   drawHeader(doc, 'EXPORT PRODUCT CATALOGUE • ORGANIC BOTANICALS, EXTRACTS, SPICES, TEAS & SEEDS');

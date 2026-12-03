@@ -20,7 +20,7 @@ function mk(p) {
     { name: 'Standard Export Grade', multiplier: 1.0, potencyNote: 'Batch COA included' },
     { name: 'Premium Organic Grade', multiplier: 1.18, potencyNote: 'Tighter specification' },
   ];
-  common.metaTitle = p.metaTitle || `${p.name} Bulk Exporter | Neutrazine Agrotec`;
+  common.metaTitle = p.metaTitle || `${p.name} Bulk Exporter | NutraGen Agro Tech`;
   common.metaDescription = p.metaDescription || p.shortDescription;
   return common;
 }
@@ -60,7 +60,7 @@ export const EXTRA_PRODUCTS = [
     shortDescription: 'High-purity Curcumin extract standardized to 95% curcuminoids for joint and antioxidant formulations.',
     description:
       'Crystallized Curcumin extract from Curcuma longa rhizomes, standardized to 95% total curcuminoids by HPLC. Used in capsules, tablets and fortified foods; supplied with solvent-residue data.',
-    image: '/images/nutrogen-flyer.webp',
+    image: '/images/nutragen-flyer.webp',
     imageAlt: 'Organic Turmeric Curcumin extract',
     moqKg: 10,
     pricePerKg: 9800,

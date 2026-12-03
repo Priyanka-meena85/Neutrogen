@@ -55,7 +55,7 @@ export default function WhyNeutrazine() {
           Built for Global Compliance
         </span>
         <h2 className="mt-3 font-heading text-3xl font-extrabold text-forest sm:text-4xl">
-          Why International Brands Source Organic Botanicals From Neutrazine
+          Why International Brands Source Organic Botanicals From NutraGen
         </h2>
         <p className="mt-3 text-base text-charcoal-muted">
           Six quality &amp; export pillars engineered for supplement formulators, functional drink

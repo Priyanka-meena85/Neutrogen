@@ -7,16 +7,16 @@ const IMAGE_BY_ROUTE = [
   ['/process', '/images/moringa-powder.webp', 'Shade-dried organic Moringa leaf powder'],
   ['/quality', '/images/ashwagandha-powder.webp', 'Batch-tested organic Ashwagandha root powder'],
   ['/blog', '/images/safed-musli-powder.webp', 'Organic Safed Musli powder'],
-  ['/contact', '/images/moringa-capsules.webp', 'NutroGen Moringa capsules'],
-  ['/bulk-quote', '/images/nutrogen-flyer.webp', 'NutroGen Agro organic product range'],
-  ['/products', '/images/nutrogen-flyer.webp', 'NutroGen Agro organic product range'],
+  ['/contact', '/images/moringa-capsules.webp', 'NutraGen Moringa capsules'],
+  ['/bulk-quote', '/images/nutragen-flyer.webp', 'NutraGen Agro organic product range'],
+  ['/products', '/images/nutragen-flyer.webp', 'NutraGen Agro organic product range'],
 ];
 
 export default function PageHero({ eyebrow, title, subtitle, stats = [], children, image, imageAlt }) {
   const { pathname } = useLocation();
   const match = IMAGE_BY_ROUTE.find(([route]) => pathname.startsWith(route));
-  const src = image || (match ? match[1] : '/images/nutrogen-flyer.webp');
-  const alt = imageAlt || (match ? match[2] : 'NutroGen Agro organic products');
+  const src = image || (match ? match[1] : '/images/nutragen-flyer.webp');
+  const alt = imageAlt || (match ? match[2] : 'NutraGen Agro organic products');
 
   return (
     <section className="bg-emerald-rich relative overflow-hidden text-white">

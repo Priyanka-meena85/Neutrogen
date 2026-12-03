@@ -48,14 +48,14 @@ export default function BlogListPage() {
   return (
     <main>
       <SeoHead
-        title="Neutrazine Journal — Learn, Source & Grow | Dehydrated Foods B2B Blog"
+        title="NutraGen Journal — Learn, Source & Grow | Dehydrated Foods B2B Blog"
         description="Practical guides on dehydrated vegetables, fruit powders, commercial kitchen savings, storage SOPs, and Indian agro exports."
         ogImage={siteConfig.defaultOgImage}
       />
 
       <PageHero
         eyebrow="B2B Knowledge Hub"
-        title="Neutrazine Journal — Learn, Source & Grow"
+        title="NutraGen Journal — Learn, Source & Grow"
         subtitle="Actionable guides for hotel chefs, spice manufacturers, food processors, and global agro importers."
         stats={[
           { label: 'Articles', value: pagination.total || '6+' },

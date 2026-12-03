@@ -83,7 +83,7 @@ export default function CategoryPage() {
         subtitle={cat.description}
         stats={[
           { label: 'SKUs in category', value: loading ? '…' : items.length },
-          { label: 'MOQ from', value: minMoq ? `${minMoq} kg` : '25 kg' },
+          { label: 'MOQ from', value: minMoq ? `${minMoq} kg` : '10 kg' },
           { label: 'Forms', value: forms.length > 1 ? forms.length - 1 : 1 },
           { label: 'Documents', value: 'COA • TDS' },
         ]}

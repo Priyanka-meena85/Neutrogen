@@ -6,6 +6,7 @@ import MobileQuickBar from './components/MobileQuickBar';
 import CookieConsent from './components/CookieConsent';
 import { ScrollProgress, SmoothScroll } from './components/motion';
 import HomePage from './pages/HomePage';
+import ErrorBoundary from './components/ErrorBoundary';
 
 const QuoteDrawer = lazy(() => import('./components/QuoteDrawer'));
 const SampleKitModal = lazy(() => import('./components/SampleKitModal'));
@@ -26,6 +27,7 @@ const CategoriesPage = lazy(() => import('./pages/CategoriesPage'));
 const CategoryPage = lazy(() => import('./pages/CategoryPage'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
 const LegalPage = lazy(() => import('./pages/LegalPage'));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
 function RouteLoader() {
   return (
@@ -37,7 +39,8 @@ function RouteLoader() {
 
 function Shell() {
   // The Admin CRM is a standalone workspace: hide public-site chrome there.
-  const isAdmin = useLocation().pathname.startsWith('/admin');
+  const { pathname } = useLocation();
+  const isAdmin = pathname.startsWith('/admin');
   return (
         <div className={`min-h-screen text-charcoal ${isAdmin ? 'bg-[#F3F6F4]' : 'bg-cream pb-20 sm:pb-0'}`}>
           <SmoothScroll />
@@ -51,7 +54,7 @@ function Shell() {
           </a>
           <Suspense fallback={<RouteLoader />}>
             <div id="main-content" tabIndex={-1} className="outline-none">
-            <Routes>
+            <ErrorBoundary key={pathname}><Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/products" element={<ProductsPage />} />
               <Route path="/products/:slug" element={<ProductDetailPage />} />
@@ -68,7 +71,8 @@ function Shell() {
               <Route path="/privacy" element={<LegalPage />} />
               <Route path="/terms" element={<LegalPage />} />
               <Route path="/admin" element={<AdminPage />} />
-            </Routes>
+              <Route path="*" element={<NotFoundPage />} />
+            </Routes></ErrorBoundary>
             </div>
           </Suspense>
           {!isAdmin && (

@@ -67,7 +67,7 @@ export function HomeWhy() {
     <section className="bg-forest-dark py-16 text-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
-          <span className="inline-block rounded-full border border-harvest/50 px-4 py-1 text-xs font-bold uppercase tracking-wider text-[#F1D98A]">Why NutroGen Agro</span>
+          <span className="inline-block rounded-full border border-harvest/50 px-4 py-1 text-xs font-bold uppercase tracking-wider text-[#F1D98A]">Why NutraGen Agro</span>
           <h2 className="mt-3 font-heading text-3xl font-extrabold sm:text-4xl">New brand. Serious standards.</h2>
           <p className="mt-3 text-base text-cream/80">We may be new, but every decision is made to earn a long-term buyer relationship.</p>
         </div>

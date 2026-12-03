@@ -100,7 +100,7 @@ export default function BuyerPortalPage() {
   return (
     <main>
       <SeoHead
-        title="International B2B Buyer Portal | Neutrazine Agrotec"
+        title="International B2B Buyer Portal | NutraGen Agro Tech"
         description="Sign in to track your bulk botanical quotes, download official Proforma PDFs, monitor R&D sample dispatches, and trigger 1-click reorders."
       />
 

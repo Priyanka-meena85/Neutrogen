@@ -1,7 +1,7 @@
 {
   "name": "neutrazine-agrotec-backend",
   "version": "1.0.0",
-  "description": "Secure B2B backend API, SEO engine, and Admin CMS for Neutrazine Agrotec Private Limited",
+  "description": "Secure B2B backend API, SEO engine, and Admin CMS for NutraGen Agro Tech Private Limited",
   "main": "src/server.js",
   "type": "module",
   "scripts": {

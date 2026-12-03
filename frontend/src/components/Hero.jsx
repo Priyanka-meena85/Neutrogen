@@ -35,7 +35,7 @@ export default function Hero() {
             </h1>
 
             <p style={{ animationDelay: '0.24s' }} className="nz-rise mt-5 max-w-2xl text-base leading-relaxed text-cream/90 sm:text-lg">
-              NutroGen Agro by Neutrazine Agrotec brings farm-traceable moringa, ashwagandha, turmeric, superfood powders, extracts, spices and teas straight from India to your formulation — fresh brand, clean-label standards, personal service.
+              NutraGen Agro Tech brings farm-traceable moringa, ashwagandha, turmeric, superfood powders, extracts, spices and teas straight from India to your formulation — fresh brand, clean-label standards, personal service.
             </p>
 
             <div style={{ animationDelay: '0.36s' }} className="nz-rise mt-7 flex flex-col gap-3 sm:flex-row">
@@ -73,7 +73,7 @@ export default function Hero() {
               <div className="gold-frame nz-float absolute left-0 top-[8%] w-[60%] overflow-hidden rounded-[2rem] bg-cream shadow-elevated">
                 <SmartImage
                   src="/images/moringa-powder.webp"
-                  alt="NutroGen Agro Moringa Leaf Powder pouch with a bowl of green powder"
+                  alt="NutraGen Agro Moringa Leaf Powder pouch with a bowl of green powder"
                   eager
                   width={640}
                   height={800}
@@ -85,12 +85,12 @@ export default function Hero() {
               </div>
               {/* Secondary: ashwagandha */}
               <div style={{ animationDelay: '-2s' }} className="gold-frame nz-float absolute right-0 top-0 w-[38%] overflow-hidden rounded-3xl bg-cream shadow-elevated">
-                <SmartImage src="/images/ashwagandha-powder.webp" alt="NutroGen Agro Ashwagandha Powder pouch with roots" width={400} height={400} className="aspect-square w-full object-cover" />
+                <SmartImage src="/images/ashwagandha-powder.webp" alt="NutraGen Agro Ashwagandha Powder pouch with roots" width={400} height={400} className="aspect-square w-full object-cover" />
                 <span className="absolute inset-x-2 bottom-2 rounded-full bg-forest-dark/85 px-2 py-1 text-center text-[10px] font-bold text-[#F1D98A] backdrop-blur">Ashwagandha</span>
               </div>
               {/* Secondary: safed musli */}
               <div style={{ animationDelay: '-4s' }} className="gold-frame nz-float absolute bottom-[4%] right-[4%] w-[44%] overflow-hidden rounded-3xl bg-cream shadow-elevated">
-                <SmartImage src="/images/safed-musli-powder.webp" alt="NutroGen Agro Safed Musli Powder pouch with roots" width={440} height={440} className="aspect-square w-full object-cover" />
+                <SmartImage src="/images/safed-musli-powder.webp" alt="NutraGen Agro Safed Musli Powder pouch with roots" width={440} height={440} className="aspect-square w-full object-cover" />
                 <span className="absolute inset-x-2 bottom-2 rounded-full bg-forest-dark/85 px-2 py-1 text-center text-[10px] font-bold text-[#F1D98A] backdrop-blur">Safed Musli</span>
               </div>
               <div className="absolute bottom-[6%] left-[2%] inline-flex items-center gap-2 rounded-2xl border border-harvest/60 bg-forest-dark px-3.5 py-2.5 text-[11px] font-bold text-white shadow-elevated">

@@ -9,7 +9,7 @@ export default function WhatsAppButton() {
 
   const cleanPhone = String(siteConfig.whatsappNumber || '917984507975').replace(/\D/g, '');
   const message = encodeURIComponent(
-    'Hello NutroGen Agro / Neutrazine Agrotec Team, I would like bulk pricing / sample details for Moringa, Ashwagandha & Safed Musli.'
+    'Hello NutraGen Agro Tech Team, I would like bulk pricing / sample details for Moringa, Ashwagandha & Safed Musli.'
   );
 
   return (
@@ -19,7 +19,7 @@ export default function WhatsAppButton() {
           <div className="flex items-center justify-between border-b border-forest/10 pb-2.5">
             <div>
               <p className="font-heading text-xs font-extrabold text-forest">
-                NutroGen Export Desk
+                NutraGen Export Desk
               </p>
               <p className="text-[11px] font-medium text-leaf">
                 Live WhatsApp &amp; RFQ Support
@@ -90,7 +90,7 @@ export default function WhatsAppButton() {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        aria-label="Open NutroGen Export Desk & WhatsApp"
+        aria-label="Open NutraGen Export Desk & WhatsApp"
         title="WhatsApp & Export Support (+91 79845 07975)"
         className="relative flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-elevated transition hover:scale-105"
       >

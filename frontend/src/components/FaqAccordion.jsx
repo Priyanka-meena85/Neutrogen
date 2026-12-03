@@ -12,7 +12,7 @@ const FAQS = [
   },
   {
     q: 'What is your Minimum Order Quantity (MOQ) and can we order Air-Freight samples?',
-    a: 'Standard bulk MOQ starts at 25 kg to 50 kg per botanical SKU. International R&D teams can request 500g evaluation sample kits with full batch COAs dispatched globally via DHL/FedEx Air Express within 3–5 business days.',
+    a: 'Bulk MOQ starts at 10 kg for most powders (25–100 kg for extracts and capsules). International R&D teams can request 500g evaluation sample kits with full batch COAs dispatched globally via DHL/FedEx Air Express within 3–5 business days.',
   },
   {
     q: 'What shelf life and packaging formats do you offer for global export?',

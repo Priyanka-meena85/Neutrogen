@@ -21,13 +21,13 @@ export const INITIAL_BLOGS = [
 
 Known globally as the "Miracle Tree," *Moringa oleifera* has moved well beyond niche health stores into mainstream functional beverages, plant-protein shakes, green superfood sachets, and daily multivitamins across North America, Europe, and the Middle East.
 
-Yet for international importers, buying Moringa at scale carries clear quality risks: dull olive-brown leaves scorched during sun drying, high microbial counts, or heavy metal accumulation from contaminated soil. At **Neutrazine Agrotec Private Limited**, we engineer every export batch to pass stringent **USDA Organic, EU Organic, and USP heavy-metal thresholds** right at origin.
+Yet for international importers, buying Moringa at scale carries clear quality risks: dull olive-brown leaves scorched during sun drying, high microbial counts, or heavy metal accumulation from contaminated soil. At **NutraGen Agro Tech Private Limited**, we engineer every export batch to pass stringent **USDA Organic, EU Organic, and USP heavy-metal thresholds** right at origin.
 
 ## 1. Shade Drying vs. Direct Sun Drying (Chlorophyll Retention)
 
 UV sunlight rapidly degrades chlorophyll and heat-sensitive Vitamin A/E, turning vibrant emerald leaves into lifeless brown dust.
 
-- **Temperature Ceiling:** Neutrazine dries fresh triple-washed leaves in enclosed dehumidified chambers below **42°C**.
+- **Temperature Ceiling:** NutraGen dries fresh triple-washed leaves in enclosed dehumidified chambers below **42°C**.
 - **Color Benchmark:** Vivid emerald green powder with clean grassy aroma and zero burnt notes.
 - **Mesh Granulation:** Air-swept cryo-milling yields silky **100 to 120 mesh** powder that suspends smoothly in cold smoothies and RTD beverages without gritty sediment.
 
@@ -45,7 +45,7 @@ To clear customs seamlessly into the US, European Union, or UK, every shipment r
 
 ## 3. Packaging to Protect Potency in Ocean Transit
 
-Moringa’s natural polyphenols and chlorophyll oxidize rapidly when exposed to oxygen and humidity. All Neutrazine 25kg bulk export cartons feature **80-micron food-grade opaque liners**, optional nitrogen flushing, and 5-ply moisture-barrier cartons stacked on ISPM-15 heat-treated pallets.`,
+Moringa’s natural polyphenols and chlorophyll oxidize rapidly when exposed to oxygen and humidity. All NutraGen 25kg bulk export cartons feature **80-micron food-grade opaque liners**, optional nitrogen flushing, and 5-ply moisture-barrier cartons stacked on ISPM-15 heat-treated pallets.`,
   },
   {
     title: 'Ashwagandha Root Powder B2B Sourcing: Standardizing Withanolides for Global Brands',
@@ -75,7 +75,7 @@ Procurement directors for US and European supplement brands must watch for three
 
 Some low-cost brokers spike Ashwagandha root powder with cheaper Ashwagandha leaves to artificially inflate crude "Withanolide" readings. Certain European and USP monographs specifically restrict **Withaferin A** levels associated with aerial leaf parts and mandate **root-only material**.
 
-At **Neutrazine Agrotec**, our Neemuch and Mandsaur contract harvests undergo **botanical microscopy and HPLC profiling** to certify 100% pure *Withania somnifera* root—never leaves or stems.
+At **NutraGen Agro Tech**, our Neemuch and Mandsaur contract harvests undergo **botanical microscopy and HPLC profiling** to certify 100% pure *Withania somnifera* root—never leaves or stems.
 
 ## 2. Nagori Cultivar & HPLC Standardization
 
@@ -87,7 +87,7 @@ Indian Nagori Ashwagandha roots are prized globally for their plump starchy text
 
 ## 3. Steam Sterilization (Zero Ethylene Oxide)
 
-The European Union enforces strict zero-tolerance limits on Ethylene Oxide (EtO) residues in botanicals. Neutrazine utilizes validated **superheated steam sterilization**, reducing Total Plate Count (TPC), yeast, and mold to USP/Ph.Eur. limits while keeping the product 100% organic and chemical-free.`,
+The European Union enforces strict zero-tolerance limits on Ethylene Oxide (EtO) residues in botanicals. NutraGen utilizes validated **superheated steam sterilization**, reducing Total Plate Count (TPC), yeast, and mold to USP/Ph.Eur. limits while keeping the product 100% organic and chemical-free.`,
   },
   {
     title: 'How to Store Organic Botanicals & Superfood Powders for 18+ Months Without Potency Loss',
@@ -111,7 +111,7 @@ The European Union enforces strict zero-tolerance limits on Ethylene Oxide (EtO)
 
 Organic botanicals and superfood powders carry living phytonutrients—chlorophyll in Moringa and Wheatgrass, curcuminoids in Turmeric, betalains in Beetroot, and volatile gingerols in Ginger. Unlike synthetic vitamins, natural botanicals respond sensitively to warehouse microclimates.
 
-Every Neutrazine bulk shipment leaves our plant below **5% residual moisture** inside barrier-sealed liners. Maintaining label-claim potency for 18 to 24 months in your facility depends on four disciplined practices.
+Every NutraGen bulk shipment leaves our plant below **5% residual moisture** inside barrier-sealed liners. Maintaining label-claim potency for 18 to 24 months in your facility depends on four disciplined practices.
 
 ## 1. Relative Humidity Below 55%
 
@@ -163,7 +163,7 @@ Botanicals produce secondary metabolites (such as Withanolides and Curcuminoids)
 
 ## 2. Farm-to-Batch Traceability (No Middleman Blending)
 
-Historically, fragmented mandi auctions mixed crops from dozens of unverified farms, causing inconsistent pesticide MRL results. Modern B2B manufacturers like **Neutrazine Agrotec Private Limited** operate direct contract grower clusters with full lot traceability—meaning batch code \`NZ-2026-1124\` maps straight back to the exact harvest block, drying cycle, and lab report.
+Historically, fragmented mandi auctions mixed crops from dozens of unverified farms, causing inconsistent pesticide MRL results. Modern B2B manufacturers like **NutraGen Agro Tech Private Limited** operate direct contract grower clusters with full lot traceability—meaning batch code \`NZ-2026-1124\` maps straight back to the exact harvest block, drying cycle, and lab report.
 
 ## 3. Ready-to-Formulate Consistency
 
@@ -191,7 +191,7 @@ Whether your production line fills vegan HPMC capsules, extrudes protein bars, o
 
 Standard supermarket turmeric averages just **1.8% to 2.5% curcumin**—fine for color in curry, but insufficient for clinical-grade golden lattes, immunity shots, and joint-support supplements.
 
-**Neutrazine Organic Lakadong Turmeric** naturally delivers **5.0% to 6.2% curcuminoids** without solvent extraction, offering clean-label organic potency in whole-root powder form.
+**NutraGen Organic Lakadong Turmeric** naturally delivers **5.0% to 6.2% curcuminoids** without solvent extraction, offering clean-label organic potency in whole-root powder form.
 
 ## Key Quality Specifications Global Buyers Should Require
 
@@ -204,7 +204,7 @@ Standard supermarket turmeric averages just **1.8% to 2.5% curcumin**—fine for
 
 ## Why Cool-Milling Matters for Ginger & Turmeric
 
-Traditional hammer mills run hot, driving off volatile **turmerones** and **zingiberene** that give golden milk and ginger shots their signature therapeutic warmth. Neutrazine uses temperature-monitored air-swept milling to lock in natural essential oils while delivering free-flowing 80–100 mesh granulation.`,
+Traditional hammer mills run hot, driving off volatile **turmerones** and **zingiberene** that give golden milk and ginger shots their signature therapeutic warmth. NutraGen uses temperature-monitored air-swept milling to lock in natural essential oils while delivering free-flowing 80–100 mesh granulation.`,
   },
   {
     title: 'Dehydrated Organic Vegetables vs Fresh: Clean-Label Economics for Global Food Brands',
@@ -214,7 +214,7 @@ Traditional hammer mills run hot, driving off volatile **turmerones** and **zing
     coverImageAlt: 'Certified organic dehydrated spinach, beetroot, onion, and garlic powders',
     excerpt:
       'How clean-label meal brands, infant food makers, and plant-based processors use organic beetroot, spinach, onion, and garlic powders to cut freight and eliminate waste.',
-    author: 'Neutrazine Botanical Research Team',
+    author: 'NutraGen Botanical Research Team',
     readingTime: '5 min read',
     status: 'Published',
     publishDate: '2026-10-12T09:15:00.000Z',

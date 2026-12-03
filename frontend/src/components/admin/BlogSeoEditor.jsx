@@ -33,7 +33,7 @@ export default function BlogSeoEditor({ initialBlog, token, onSaved, onCancel })
     excerpt: initialBlog?.excerpt || '',
     content: initialBlog?.content || '## Key Industry Overview\n\nWrite your B2B article here...',
     tagsText: (initialBlog?.tags || []).join(', '),
-    author: initialBlog?.author || 'Neutrazine Agro Research Team',
+    author: initialBlog?.author || 'NutraGen Agro Research Team',
     status: initialBlog?.status || 'Draft',
     scheduleDate: initialBlog?.scheduleDate ? initialBlog.scheduleDate.slice(0, 16) : '',
     metaTitle: initialBlog?.metaTitle || '',
@@ -87,7 +87,7 @@ export default function BlogSeoEditor({ initialBlog, token, onSaved, onCancel })
   const effectiveMetaDesc = form.metaDescription || form.excerpt;
   const effectiveCanonical =
     form.canonicalUrl ||
-    `${(import.meta.env.VITE_SITE_URL || 'https://neutrazineagrotec.com').replace(/\/$/, '')}/blog/${form.slug || 'article-slug'}`;
+    `${(import.meta.env.VITE_SITE_URL || 'https://project-neutro.vercel.app').replace(/\/$/, '')}/blog/${form.slug || 'article-slug'}`;
 
   const seoAudit = useMemo(() => {
     const titleLen = effectiveMetaTitle.length;

@@ -12,7 +12,7 @@ export default function ShadeDrySlider() {
             Visual Potency Proof
           </span>
           <h2 className="mt-3 font-heading text-2xl font-extrabold text-forest sm:text-3xl">
-            NutroGen Shade-Dried (&lt;42°C) vs. Sun-Dried Powder
+            NutraGen Shade-Dried (&lt;42°C) vs. Sun-Dried Powder
           </h2>
           <p className="mx-auto mt-2 max-w-2xl text-sm text-charcoal-muted">
             Drag the comparison slider below to inspect how enclosed low-temperature dehydration
@@ -39,7 +39,7 @@ export default function ShadeDrySlider() {
             </div>
           </div>
 
-          {/* Left Side Clipped: NutroGen Shade-Dried Emerald */}
+          {/* Left Side Clipped: NutraGen Shade-Dried Emerald */}
           <div
             style={{ width: `${splitPct}%` }}
             className="absolute inset-y-0 left-0 overflow-hidden bg-gradient-to-br from-[#197843] via-[#0B3D2E] to-[#2A8F65]"
@@ -48,7 +48,7 @@ export default function ShadeDrySlider() {
               <div className="max-w-xs rounded-2xl bg-black/25 p-4 backdrop-blur-sm">
                 <div className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#7CF5AE]">
                   <ThermometerSnowflake className="h-4 w-4" />
-                  NutroGen Enclosed Shade-Drying (&lt;42°C)
+                  NutraGen Enclosed Shade-Drying (&lt;42°C)
                 </div>
                 <ul className="mt-2 space-y-1 text-xs text-cream/95">
                   <li>✓ Vivid emerald-green chlorophyll retention (96%)</li>
@@ -57,7 +57,7 @@ export default function ShadeDrySlider() {
                 </ul>
               </div>
               <div className="text-xs font-extrabold uppercase tracking-wider text-harvest">
-                NutroGen Agro Export Grade
+                NutraGen Agro Export Grade
               </div>
             </div>
           </div>

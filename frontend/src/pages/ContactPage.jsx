@@ -29,8 +29,8 @@ export default function ContactPage() {
   return (
     <main>
       <SeoHead
-        title="Contact Export Desk & Order $99 R&D Sample Kit | Neutrazine Agrotec"
-        description="Contact Neutrazine Agrotec Private Limited for bulk organic botanical quotes, DHL Express R&D sample boxes, and private-label inquiries."
+        title="Contact Export Desk & Order $99 R&D Sample Kit | NutraGen Agro Tech"
+        description="Contact NutraGen Agro Tech Private Limited for bulk organic botanical quotes, DHL Express R&D sample boxes, and private-label inquiries."
         ogImage={siteConfig.defaultOgImage}
       />
 
@@ -42,7 +42,7 @@ export default function ContactPage() {
           { label: 'Response', value: '< 4 hrs' },
           { label: 'Regions', value: 'USA • EU • GCC' },
           { label: 'Samples', value: '$99 / 5 SKUs' },
-          { label: 'MOQ', value: '25 kg' },
+          { label: 'MOQ', value: '10 kg' },
         ]}
       />
       <ContactCards siteConfig={siteConfig} />

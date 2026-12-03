@@ -80,7 +80,7 @@ export default function FarmAndQuality() {
           <div className="relative overflow-hidden rounded-3xl">
             <SmartImage
               src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=680&fm=webp&q=72"
-              alt="Certified organic farms cultivating Moringa and Ashwagandha for Neutrazine Agrotec"
+              alt="Certified organic farms cultivating Moringa and Ashwagandha for NutraGen Agro Tech"
               className="h-72 w-full object-cover sm:h-96"
             />
             <div className="absolute bottom-4 left-4 rounded-2xl bg-forest/95 px-4 py-3 text-white shadow-lg">
@@ -105,7 +105,7 @@ export default function FarmAndQuality() {
           </h2>
           <p className="mt-4 text-base leading-relaxed text-charcoal-muted">
             International supplement and superfood brands require unbroken proof of purity.
-            Neutrazine Agrotec partners directly with NPOP &amp; USDA-audited grower cooperatives so
+            NutraGen Agro Tech partners directly with NPOP &amp; USDA-audited grower cooperatives so
             every batch of Moringa, Ashwagandha, and Turmeric is traceable to its exact harvest
             plot.
           </p>

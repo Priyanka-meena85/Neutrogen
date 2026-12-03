@@ -21,7 +21,7 @@ export const TRANSLATIONS = {
     heroTitleHighlight: 'Moringa, Ashwagandha & Superfoods.',
     heroTitleSuffix: 'Built for Global B2B.',
     heroSubtext:
-      'Neutrazine Agrotec Private Limited is an export-ready Indian manufacturer of certified organic Moringa leaf powder, leaf-free Ashwagandha root, Lakadong Turmeric, and clean-label dehydrated superfoods—steam-sterilized, heavy-metal screened, and backed by batch COAs.',
+      'NutraGen Agro Tech Private Limited is an export-ready Indian manufacturer of certified organic Moringa leaf powder, leaf-free Ashwagandha root, Lakadong Turmeric, and clean-label dehydrated superfoods—steam-sterilized, heavy-metal screened, and backed by batch COAs.',
     ctaExplore: 'Explore Organic Range',
     ctaQuote: 'Get Export Quote',
     ctaSampleKit: 'Order $99 Sample Kit',
@@ -56,7 +56,7 @@ export const TRANSLATIONS = {
     heroTitleHighlight: 'Moringa, Ashwagandha & Superfoods.',
     heroTitleSuffix: 'Für den Globalen B2B-Markt.',
     heroSubtext:
-      'Neutrazine Agrotec Private Limited ist ein exportfertiger indischer Hersteller von zertifiziertem Bio-Moringa-Blattpulver, reinem Ashwagandha-Wurzelpulver, Lakadong-Kurkuma und dehydrierten Superfoods—dampfsterilisiert (EtO-frei) und schwermetallgeprüft.',
+      'NutraGen Agro Tech Private Limited ist ein exportfertiger indischer Hersteller von zertifiziertem Bio-Moringa-Blattpulver, reinem Ashwagandha-Wurzelpulver, Lakadong-Kurkuma und dehydrierten Superfoods—dampfsterilisiert (EtO-frei) und schwermetallgeprüft.',
     ctaExplore: 'Bio-Sortiment Entdecken',
     ctaQuote: 'Export-Angebot',
     ctaSampleKit: '$99 Musterpaket Bestellen',
@@ -126,7 +126,7 @@ export const TRANSLATIONS = {
     heroTitleHighlight: 'Moringa, Ashwagandha y Superalimentos.',
     heroTitleSuffix: 'Listos para B2B Global.',
     heroSubtext:
-      'Neutrazine Agrotec Private Limited es un fabricante indio exportador de Moringa orgánica certificada, raíz de Ashwagandha pura, cúrcuma Lakadong y superalimentos deshidratados—esterilizados al vapor sin EtO y con certificados COA.',
+      'NutraGen Agro Tech Private Limited es un fabricante indio exportador de Moringa orgánica certificada, raíz de Ashwagandha pura, cúrcuma Lakadong y superalimentos deshidratados—esterilizados al vapor sin EtO y con certificados COA.',
     ctaExplore: 'Explorar Catálogo',
     ctaQuote: 'Cotizar Exportación',
     ctaSampleKit: 'Pedir Kit de Muestras ($99)',

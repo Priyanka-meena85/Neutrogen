@@ -55,14 +55,14 @@ export default function DistributorMarginCalc() {
               200g Pouch &amp; 60-Caps Distributor Margin Calculator
             </h2>
             <p className="mt-2 text-sm text-charcoal-muted">
-              Evaluating NutroGen Agro finished retail packs for pharmacies, health stores, Amazon,
+              Evaluating NutraGen Agro finished retail packs for pharmacies, health stores, Amazon,
               or regional distribution? Estimate your wholesale unit cost and net retail profit.
             </p>
           </div>
 
           <div>
             <label className="block text-xs font-bold uppercase tracking-wider text-forest">
-              1. Select NutroGen Retail SKU
+              1. Select NutraGen Retail SKU
             </label>
             <div className="mt-2 grid gap-2 sm:grid-cols-2">
               {RETAIL_FORMATS.map((item, idx) => (

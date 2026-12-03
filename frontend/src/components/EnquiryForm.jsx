@@ -57,7 +57,7 @@ export default function EnquiryForm({ products = [] }) {
               Request Samples or Custom Bulk Contracts
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-cream/80">
-              Speak directly with Neutrazine Agrotec Private Limited’s procurement &amp; export
+              Speak directly with NutraGen Agro Tech Private Limited’s procurement &amp; export
               specialists for annual rate locks, custom mesh sizing, or private-label orders.
             </p>
 

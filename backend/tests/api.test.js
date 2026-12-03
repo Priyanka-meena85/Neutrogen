@@ -408,7 +408,7 @@ test('LLMS.txt, Bing Verification, SSRF Protection, CSRF, BOLA/IDOR & TOTP MFA w
   const llmsRes = await fetch(`${baseUrl}/llms.txt`);
   assert.equal(llmsRes.status, 200);
   const llmsText = await llmsRes.text();
-  assert.match(llmsText, /Neutrazine Agrotec Private Limited/);
+  assert.match(llmsText, /NutraGen Agro Tech Private Limited/);
   assert.match(llmsText, /\/products\//);
 
   // 2. SSRF block check on Admin SEO & Blog URLs
@@ -416,7 +416,7 @@ test('LLMS.txt, Bing Verification, SSRF Protection, CSRF, BOLA/IDOR & TOTP MFA w
     method: 'PUT',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${adminToken}` },
     body: JSON.stringify({
-      siteTitle: 'Neutrazine Agrotec Pvt Ltd',
+      siteTitle: 'NutraGen Agro Tech Pvt Ltd',
       siteDescription: 'Organic Botanicals Exporter from India',
       defaultOgImage: 'http://169.254.169.254/latest/meta-data/',
       robotsTxt: 'User-agent: *\nAllow: /',

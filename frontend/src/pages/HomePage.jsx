@@ -34,7 +34,7 @@ export default function HomePage() {
       {
         '@context': 'https://schema.org',
         '@type': 'Organization',
-        name: 'Neutrazine Agrotec Private Limited',
+        name: 'NutraGen Agro Tech Private Limited',
         url: siteUrl,
         slogan: 'Preserving Nature. Delivering Quality.',
         description: siteConfig.siteDescription,

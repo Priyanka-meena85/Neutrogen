@@ -56,13 +56,14 @@ export default function SeoHead({
     if (title) upsertMeta('property', 'og:title', title);
     if (description) upsertMeta('property', 'og:description', description);
     upsertMeta('property', 'og:url', fullCanonical);
-    if (ogImage) upsertMeta('property', 'og:image', ogImage);
-    upsertMeta('property', 'og:site_name', 'Neutrazine Agrotec Private Limited');
+    const absImage = ogImage && ogImage.startsWith('/') ? `${siteUrl}${ogImage}` : ogImage;
+    if (absImage) upsertMeta('property', 'og:image', absImage);
+    upsertMeta('property', 'og:site_name', 'NutraGen Agro Tech Private Limited');
 
     upsertMeta('name', 'twitter:card', 'summary_large_image');
     if (title) upsertMeta('name', 'twitter:title', title);
     if (description) upsertMeta('name', 'twitter:description', description);
-    if (ogImage) upsertMeta('name', 'twitter:image', ogImage);
+    if (absImage) upsertMeta('name', 'twitter:image', absImage);
 
     if (gscVerificationCode) {
       upsertMeta('name', 'google-site-verification', gscVerificationCode);

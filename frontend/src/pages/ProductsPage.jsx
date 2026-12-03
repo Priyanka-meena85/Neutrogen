@@ -30,7 +30,7 @@ export default function ProductsPage() {
   return (
     <main>
       <SeoHead
-        title="Organic Moringa, Ashwagandha & Superfoods Catalogue | Neutrazine Agrotec"
+        title="Organic Moringa, Ashwagandha & Superfoods Catalogue | NutraGen Agro Tech"
         description="Browse USDA & EU Organic certified Moringa, Ashwagandha, Lakadong Turmeric, Tulsi, Amla, and dehydrated vegetables with TDS PDFs."
         ogImage={siteConfig.defaultOgImage}
       />
@@ -41,7 +41,7 @@ export default function ProductsPage() {
         subtitle="Filter by botanical category, form, or end-use application, and compare up to 3 SKUs side-by-side before downloading Technical Data Sheets (PDF)."
         stats={[
           { label: 'Live SKUs', value: loading ? '...' : products.length || '12+' },
-          { label: 'MOQ from', value: '25 kg' },
+          { label: 'MOQ from', value: '10 kg' },
           { label: 'Shelf life', value: '18-24 mo' },
           { label: 'Batch COA', value: 'Included' },
         ]}

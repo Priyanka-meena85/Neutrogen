@@ -2,7 +2,7 @@ export const INITIAL_PRODUCTS = [
   {
     name: 'Moringa Capsules (60 Caps / Bulk OEM)',
     botanicalName: 'Moringa oleifera',
-    slug: 'nutrogen-moringa-capsules',
+    slug: 'nutragen-moringa-capsules',
     category: 'Superfoods',
     form: 'Capsules',
     hsCode: '1211.90.29',
@@ -10,15 +10,15 @@ export const INITIAL_PRODUCTS = [
     certifications: ['100% Organic', 'Pure Natural', 'Lab Tested', 'USDA / EU Organic Ready'],
     applications: ['Capsules & Tablets', 'Gummies & Functional Foods'],
     gradeOptions: [
-      { name: '60-Caps Retail Bottle (500mg HPMC)', multiplier: 1.0, potencyNote: 'NutroGen Agro Ready Retail' },
+      { name: '60-Caps Retail Bottle (500mg HPMC)', multiplier: 1.0, potencyNote: 'NutraGen Agro Ready Retail' },
       { name: 'Bulk Unlabeled Capsules (10,000+ Caps)', multiplier: 0.85, potencyNote: 'OEM Private Label Grade' },
     ],
     shortDescription:
-      'NutroGen Agro flagship 60-count vegetarian Moringa capsules filled with 100% shade-dried organic Moringa leaf powder—zero binders or fillers.',
+      'NutraGen Agro flagship 60-count vegetarian Moringa capsules filled with 100% shade-dried organic Moringa leaf powder—zero binders or fillers.',
     description:
       'Manufactured at our Raipuria (Pali, Rajasthan) facility using pure shade-dried Moringa oleifera leaf powder encapsulated in 500mg vegan HPMC shells. Ideal for retail wellness distributors, pharmacies, and international private-label supplement brands.',
     image: '/images/moringa-capsules.webp',
-    imageAlt: 'NutroGen Agro Moringa Capsules 60 count bottle and organic superfoods',
+    imageAlt: 'NutraGen Agro Moringa Capsules 60 count bottle and organic superfoods',
     translations: {
       de: {
         name: 'Bio-Moringa Kapseln (60 Stk. / Bulk OEM)',
@@ -47,7 +47,7 @@ export const INITIAL_PRODUCTS = [
     packagingOptions: ['200g', '500g', '1kg', '5kg', '25kg Bulk'],
     inStock: true,
     featured: true,
-    metaTitle: 'NutroGen Organic Moringa Capsules Bulk & OEM | Neutrazine Agrotec',
+    metaTitle: 'NutraGen Organic Moringa Capsules Bulk & OEM | NutraGen Agro Tech',
     metaDescription:
       '100% pure organic Moringa oleifera 500mg vegan capsules (60 count & bulk OEM). Lab tested, zero fillers, manufactured in Pali, Rajasthan.',
   },
@@ -67,11 +67,11 @@ export const INITIAL_PRODUCTS = [
       { name: 'Tea-Bag Cut (TBC 2–4mm)', multiplier: 1.08, potencyNote: 'Whole Leaf Infusion Cut' },
     ],
     shortDescription:
-      'Vibrant emerald-green shade-dried NutroGen Agro Moringa leaf powder (200g retail pouch to 25kg bulk export liners).',
+      'Vibrant emerald-green shade-dried NutraGen Agro Moringa leaf powder (200g retail pouch to 25kg bulk export liners).',
     description:
       'Harvested from pesticide-free regenerative farms and processed at our Raipuria, Pali unit. Triple-washed, shade-dehydrated below 42°C, and cryo-milled to preserve chlorophyll, amino acids, calcium, and iron. EtO-free and screened for heavy metals.',
     image: '/images/moringa-powder.webp',
-    imageAlt: 'Vibrant green Organic Moringa Leaf Powder by NutroGen Agro',
+    imageAlt: 'Vibrant green Organic Moringa Leaf Powder by NutraGen Agro',
     translations: {
       de: {
         name: 'Bio-Moringa Blattpulver (100 Mesh)',
@@ -100,7 +100,7 @@ export const INITIAL_PRODUCTS = [
     packagingOptions: ['200g', '500g', '1kg', '5kg', '25kg Bulk'],
     inStock: true,
     featured: true,
-    metaTitle: 'Organic Moringa Leaf Powder Bulk Exporter India | NutroGen Agro',
+    metaTitle: 'Organic Moringa Leaf Powder Bulk Exporter India | NutraGen Agro',
     metaDescription:
       'USDA & EU Organic certified Moringa oleifera leaf powder in 200g pouches and 25kg bulk packs. Shade-dried, 100-mesh, heavy-metal tested.',
   },
@@ -124,7 +124,7 @@ export const INITIAL_PRODUCTS = [
     description:
       'Cultivated in Rajasthan and Madhya Pradesh without synthetic inputs. Strictly 100% pure peeled root (zero leaf adulteration), steam-sterilized (EtO-free), and HPLC-verified for natural Withanolides for US, EU, and GCC nutraceutical brands.',
     image: '/images/ashwagandha-powder.webp',
-    imageAlt: 'Pure Organic Ashwagandha Root Powder by NutroGen Agro',
+    imageAlt: 'Pure Organic Ashwagandha Root Powder by NutraGen Agro',
     translations: {
       de: {
         name: 'Bio-Ashwagandha Wurzelpulver (>2,5% Withanolide)',
@@ -153,7 +153,7 @@ export const INITIAL_PRODUCTS = [
     packagingOptions: ['200g', '500g', '1kg', '5kg', '25kg Bulk'],
     inStock: true,
     featured: true,
-    metaTitle: 'Organic Ashwagandha Root Powder Bulk Supplier | NutroGen Agro',
+    metaTitle: 'Organic Ashwagandha Root Powder Bulk Supplier | NutraGen Agro',
     metaDescription:
       'Export-grade USDA & EU Organic Withania somnifera root powder. Leaf-free Nagori cultivar with HPLC COA for nutraceutical brands.',
   },
@@ -176,7 +176,7 @@ export const INITIAL_PRODUCTS = [
     description:
       'Cultivated in Rajasthan and Madhya Pradesh, hand-peeled, gently low-temperature dehydrated, and cool-milled into creamy-white 100-mesh powder. High in natural steroidal saponins for global men’s health, adaptogenic protein blends, and Ayurvedic formulations.',
     image: '/images/safed-musli-powder.webp',
-    imageAlt: 'Pure Organic Safed Musli Powder by NutroGen Agro',
+    imageAlt: 'Pure Organic Safed Musli Powder by NutraGen Agro',
     translations: {
       de: {
         name: 'Bio-Safed Musli Wurzelpulver (38%+ Saponine)',
@@ -205,7 +205,7 @@ export const INITIAL_PRODUCTS = [
     packagingOptions: ['200g', '500g', '1kg', '5kg', '25kg Bulk'],
     inStock: true,
     featured: true,
-    metaTitle: 'Organic Safed Musli Powder Bulk Exporter India | NutroGen Agro',
+    metaTitle: 'Organic Safed Musli Powder Bulk Exporter India | NutraGen Agro',
     metaDescription:
       '100% pure peeled Chlorophytum borivilianum Safed Musli root powder rich in saponins. Available in 200g retail pouches & 25kg bulk.',
   },
@@ -243,7 +243,7 @@ export const INITIAL_PRODUCTS = [
     packagingOptions: ['200g', '500g', '1kg', '5kg', '25kg Bulk'],
     inStock: true,
     featured: false,
-    metaTitle: 'High-Curcumin Organic Turmeric Powder Exporter | Neutrazine Agrotec',
+    metaTitle: 'High-Curcumin Organic Turmeric Powder Exporter | NutraGen Agro Tech',
     metaDescription:
       'Bulk 5%+ curcumin organic Lakadong & Erode turmeric powder. Lead-free, EtO-free, USDA & EU Organic certified.',
   },
@@ -282,7 +282,7 @@ export const INITIAL_PRODUCTS = [
     packagingOptions: ['200g', '500g', '1kg', '5kg', '25kg Bulk'],
     inStock: true,
     featured: false,
-    metaTitle: 'Organic Tulsi Holy Basil Powder Bulk | Neutrazine Agrotec',
+    metaTitle: 'Organic Tulsi Holy Basil Powder Bulk | NutraGen Agro Tech',
     metaDescription:
       'Export-grade organic Ocimum sanctum Tulsi leaf powder and tea-bag cut for global herbal tea and wellness brands.',
   },
@@ -320,7 +320,7 @@ export const INITIAL_PRODUCTS = [
     packagingOptions: ['200g', '500g', '1kg', '5kg', '25kg Bulk'],
     inStock: true,
     featured: false,
-    metaTitle: 'Organic Amla Powder Bulk Exporter India | Neutrazine Agrotec',
+    metaTitle: 'Organic Amla Powder Bulk Exporter India | NutraGen Agro Tech',
     metaDescription:
       'Cold-dehydrated USDA & EU Organic Amla fruit powder high in natural Vitamin C for supplements and herbal cosmetics.',
   },
@@ -358,7 +358,7 @@ export const INITIAL_PRODUCTS = [
     packagingOptions: ['200g', '500g', '1kg', '5kg', '25kg Bulk'],
     inStock: true,
     featured: false,
-    metaTitle: 'Organic Wheatgrass Powder Bulk Manufacturer | Neutrazine Agrotec',
+    metaTitle: 'Organic Wheatgrass Powder Bulk Manufacturer | NutraGen Agro Tech',
     metaDescription:
       'Cold-dried 120-mesh organic wheatgrass powder harvested before jointing stage. Vibrant chlorophyll for global greens brands.',
   },
@@ -396,7 +396,7 @@ export const INITIAL_PRODUCTS = [
     packagingOptions: ['200g', '500g', '1kg', '5kg', '25kg Bulk'],
     inStock: true,
     featured: false,
-    metaTitle: 'Organic Beetroot Powder Bulk Supplier | Neutrazine Agrotec',
+    metaTitle: 'Organic Beetroot Powder Bulk Supplier | NutraGen Agro Tech',
     metaDescription:
       'Nitrate-rich USDA & EU Organic beetroot powder for sports nutrition, clean-label coloring, and functional beverages.',
   },
@@ -434,7 +434,7 @@ export const INITIAL_PRODUCTS = [
     packagingOptions: ['200g', '500g', '1kg', '5kg', '25kg Bulk'],
     inStock: true,
     featured: false,
-    metaTitle: 'Organic Ginger Powder Bulk Exporter | Neutrazine Agrotec',
+    metaTitle: 'Organic Ginger Powder Bulk Exporter | NutraGen Agro Tech',
     metaDescription:
       'High-gingerol USDA & EU Organic ginger root powder. EtO-free for teas, nutraceuticals, and organic foods.',
   },
@@ -469,7 +469,7 @@ export const INITIAL_PRODUCTS = [
     packagingOptions: ['200g', '500g', '1kg', '5kg', '25kg Bulk'],
     inStock: true,
     featured: false,
-    metaTitle: 'Organic Spinach Powder Bulk Supplier | Neutrazine Agrotec',
+    metaTitle: 'Organic Spinach Powder Bulk Supplier | NutraGen Agro Tech',
     metaDescription:
       '100% pure organic dehydrated spinach leaf powder with <4.5% moisture for green pasta, baby food & superfood blends.',
   },
@@ -507,7 +507,7 @@ export const INITIAL_PRODUCTS = [
     packagingOptions: ['200g', '500g', '1kg', '5kg', '25kg Bulk'],
     inStock: true,
     featured: false,
-    metaTitle: 'Organic Dehydrated Onion Flakes Exporter | Neutrazine Agrotec',
+    metaTitle: 'Organic Dehydrated Onion Flakes Exporter | NutraGen Agro Tech',
     metaDescription:
       'USDA & EU Organic dehydrated onion flakes with 1:10 yield and <4.5% moisture for global food brands.',
   },

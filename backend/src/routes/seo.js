@@ -96,7 +96,7 @@ router.get('/robots.txt', async (_req, res, next) => {
   }
 });
 
-// LLMS.txt — Proposed markdown specification to help AI tools parse Neutrazine / NutroGen Agro entities
+// LLMS.txt — Proposed markdown specification to help AI tools parse NutraGen / NutraGen Agro entities
 router.get('/llms.txt', async (_req, res, next) => {
   try {
     const [products, settings] = await Promise.all([
@@ -111,7 +111,7 @@ router.get('/llms.txt', async (_req, res, next) => {
       )
       .join('\n');
 
-    const content = `# Neutrazine Agrotec Private Limited (NutroGen Agro)
+    const content = `# NutraGen Agro Tech Private Limited
 
 > Preserving Nature. Delivering Quality. From Farm to Wellness. Indian manufacturer & exporter of USDA/EU Organic botanical powders, capsules, superfoods, and dehydrated vegetables.
 

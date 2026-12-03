@@ -12,7 +12,7 @@ const FALLBACK_SVG =
         </linearGradient>
       </defs>
       <rect width="800" height="560" fill="url(#g)"/>
-      <text x="50%" y="48%" text-anchor="middle" fill="#FFF8EC" font-family="sans-serif" font-weight="700" font-size="30">NEUTRAZINE AGROTEC</text>
+      <text x="50%" y="48%" text-anchor="middle" fill="#FFF8EC" font-family="sans-serif" font-weight="700" font-size="30">NUTRAGEN AGRO TECH</text>
       <text x="50%" y="56%" text-anchor="middle" fill="#C9A227" font-family="sans-serif" font-weight="600" font-size="18">Preserving Nature. Delivering Quality.</text>
     </svg>`
   );
@@ -30,7 +30,7 @@ export default function SmartImage({
   return (
     <img
       src={imgSrc}
-      alt={alt || 'Neutrazine Agrotec organic ingredient'}
+      alt={alt || 'NutraGen Agro Tech organic ingredient'}
       loading={eager ? 'eager' : 'lazy'}
       fetchpriority={eager ? 'high' : 'low'}
       decoding="async"

@@ -129,7 +129,7 @@ export default function ProcessStepper() {
             </h2>
           </div>
           <p className="max-w-md text-sm text-cream/80">
-            Click any stage to inspect how Neutrazine safeguards chlorophyll, Withanolides, and
+            Click any stage to inspect how NutraGen safeguards chlorophyll, Withanolides, and
             EU/US organic compliance from farm to port.
           </p>
         </div>

@@ -9,7 +9,7 @@ import Footer from '../components/Footer';
 const UPDATED = '3 December 2026';
 
 function buildDocs(siteConfig) {
-  const company = 'Neutrazine Agrotec Private Limited (NutroGen Agro)';
+  const company = 'NutraGen Agro Tech Private Limited';
   const email = siteConfig.contactEmail || 'exports@neutrazineagrotec.com';
   return {
     '/privacy': {
@@ -38,7 +38,7 @@ function buildDocs(siteConfig) {
         ['Quotations and orders', 'Quotations state their validity, price basis (for example FOB or CIF), MOQ, payment terms and lead time. A contract is formed only when both parties confirm the order in writing. Prices exclude duties, taxes and charges in the destination country unless stated.'],
         ['Samples', 'Sample kits are provided for evaluation. Sample fees, shipping and any refund or credit against a first order are as stated at the time of request.'],
         ['Quality and documents', 'Goods are supplied to the agreed specification with a batch certificate of analysis. Claims about quality or quantity must be notified in writing within the period stated in the order terms, with batch details and supporting evidence.'],
-        ['Intellectual property', 'Site content, text, images and the NutroGen Agro / Neutrazine names and logos belong to us or our licensors and may not be reused without permission. Private-label artwork you supply remains yours.'],
+        ['Intellectual property', 'Site content, text, images and the NutraGen Agro / NutraGen names and logos belong to us or our licensors and may not be reused without permission. Private-label artwork you supply remains yours.'],
         ['Acceptable use', 'Do not attempt to disrupt or gain unauthorised access to the website, scrape it at scale, or submit false or unlawful information.'],
         ['Liability', 'To the extent permitted by law, we are not liable for indirect or consequential loss arising from use of the website. Nothing limits liability that cannot be limited by law.'],
         ['Governing law', 'Unless a signed contract says otherwise, these terms are governed by the laws of India, and the courts at our registered office have jurisdiction.'],
@@ -60,7 +60,7 @@ export default function LegalPage() {
 
   return (
     <main>
-      <SeoHead title={`${doc.title} | Neutrazine Agrotec`} description={doc.subtitle} ogImage={siteConfig.defaultOgImage} />
+      <SeoHead title={`${doc.title} | NutraGen Agro Tech`} description={doc.subtitle} ogImage={siteConfig.defaultOgImage} />
       <PageHero eyebrow="Legal" title={doc.title} subtitle={doc.subtitle} />
       <article className="mx-auto max-w-3xl px-4 py-14 sm:px-6">
         <p className="text-xs font-bold uppercase tracking-wider text-harvest-dark">Last updated {UPDATED}</p>

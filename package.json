@@ -1,9 +1,9 @@
 {
-  "name": "nutrogen-agrotec-platform",
+  "name": "nutragen-agrotec-platform",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "NutroGen Agro (Neutrazine Agrotec Pvt. Ltd.) — Full-Stack B2B Botanical Export & OEM Platform",
+  "description": "NutraGen Agro (NutraGen Agro Tech) — Full-Stack B2B Botanical Export & OEM Platform",
   "engines": {
     "node": "22.x"
   },

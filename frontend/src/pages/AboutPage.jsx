@@ -36,14 +36,14 @@ export default function AboutPage() {
   return (
     <main>
       <SeoHead
-        title="About Neutrazine Agrotec — Organic Botanical Manufacturer & Exporter"
-        description="Learn about our farm-to-export process, facilities, quality commitments and the team behind NutroGen Agro."
+        title="About NutraGen Agro Tech — Organic Botanical Manufacturer & Exporter"
+        description="Learn about our farm-to-export process, facilities, quality commitments and the team behind NutraGen Agro."
         ogImage={siteConfig.defaultOgImage}
       />
       <PageHero
         eyebrow="About us"
         title="From organic farms in India to formulators worldwide"
-        subtitle="Neutrazine Agrotec Private Limited (NutroGen Agro) manufactures and exports certified-organic botanical powders, extracts, spices, teas and superfoods for supplement, food and beverage brands."
+        subtitle="NutraGen Agro Tech Private Limited manufactures and exports certified-organic botanical powders, extracts, spices, teas and superfoods for supplement, food and beverage brands."
         stats={[
           { label: 'Brand promise', value: 'Preserving Nature' },
           { label: 'Plant', value: 'Pali, Rajasthan' },

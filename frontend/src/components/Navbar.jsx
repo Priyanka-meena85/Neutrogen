@@ -115,10 +115,10 @@ export default function Navbar() {
             </span>
             <div className="leading-tight whitespace-nowrap">
               <span className="block font-heading text-sm font-extrabold tracking-wide text-forest sm:text-base">
-                NEUTRAZINE AGROTEC
+                NUTRAGEN AGRO TECH
               </span>
               <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-charcoal-muted">
-                PVT. LTD. • NUTROGEN AGRO
+                PRIVATE LIMITED
               </span>
             </div>
           </Link>

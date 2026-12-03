@@ -894,7 +894,7 @@ router.post('/products', requireRole('export_sales'), async (req, res, next) => 
     const created = await db.products.create({
       ...data,
       slug,
-      metaTitle: data.metaTitle || `${data.name} Bulk Supplier | Neutrazine Agrotec`,
+      metaTitle: data.metaTitle || `${data.name} Bulk Supplier | NutraGen Agro Tech`,
       metaDescription: data.metaDescription || data.shortDescription,
     });
 

@@ -11,7 +11,7 @@ const TERMS = [
   ['Payment', 'Confirmed on the proforma invoice'],
   ['Lead time', 'Quoted per order on the proforma'],
   ['Export GST', '0% under LUT'],
-  ['MOQ', '25 kg to 20ft FCL'],
+  ['MOQ', '10 kg to 20ft FCL'],
 ];
 
 export default function QuoteSteps() {

@@ -39,7 +39,7 @@ export default function CategoriesPage() {
     () => ({
       '@context': 'https://schema.org',
       '@type': 'ItemList',
-      name: 'Neutrazine Agrotec product categories',
+      name: 'NutraGen Agro Tech product categories',
       itemListElement: CATEGORIES.map((c, i) => ({
         '@type': 'ListItem',
         position: i + 1,
@@ -53,7 +53,7 @@ export default function CategoriesPage() {
   return (
     <main>
       <SeoHead
-        title="Product Categories — Botanicals, Extracts, Spices, Teas & Seeds | Neutrazine"
+        title="Product Categories — Botanicals, Extracts, Spices, Teas & Seeds | NutraGen"
         description="Browse all organic ingredient categories: botanicals, superfoods, herbal extracts, spices, herbal teas, seeds and more."
         ogImage={siteConfig.defaultOgImage}
         schema={schema}

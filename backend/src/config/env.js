@@ -68,13 +68,15 @@ const resolvedSiteUrl = (
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : process.env.VERCEL_URL
       ? `https://${process.env.VERCEL_URL}`
-      : 'http://localhost:6472')
+      : IS_SERVERLESS
+        ? 'https://project-neutro.vercel.app'
+        : 'http://localhost:6472')
 ).replace(/\/$/, '');
 
 const fallbackSecret = IS_SERVERLESS
   ? crypto
       .createHmac('sha256', process.env.VERCEL_PROJECT_ID || process.pid.toString())
-      .update(process.env.VERCEL_DEPLOYMENT_ID || 'nutrogen-ephemeral-vercel')
+      .update(process.env.VERCEL_DEPLOYMENT_ID || 'nutragen-ephemeral-vercel')
       .digest('hex')
   : 'dev-only-neutrazine-ephemeral-secret-do-not-use-in-prod';
 
@@ -102,7 +104,7 @@ export const env = {
     /\/$/,
     ''
   ),
-  adminName: process.env.ADMIN_NAME || 'Neutrazine Super Admin',
+  adminName: process.env.ADMIN_NAME || 'NutraGen Super Admin',
   adminEmail: (process.env.ADMIN_EMAIL || 'admin@neutrazineagrotec.com').toLowerCase(),
   // Plaintext only when explicitly provided via env; otherwise the built-in bcrypt hash is used.
   adminPassword: process.env.ADMIN_PASSWORD || '',

@@ -440,7 +440,7 @@ export default function AdminPage() {
     e.preventDefault();
     const payload = {
       ...productForm,
-      imageAlt: productForm.imageAlt || `${productForm.name} by Neutrazine Agrotec`,
+      imageAlt: productForm.imageAlt || `${productForm.name} by NutraGen Agro Tech`,
       uses: editingProduct?.uses || ['Capsules & Tablets', 'Functional Beverages'],
       packagingOptions: editingProduct?.packagingOptions || ['500g', '1kg', '5kg', '25kg Bulk'],
       applications: editingProduct?.applications || ['Capsules & Tablets'],
@@ -553,7 +553,7 @@ export default function AdminPage() {
   if (!admin) {
     return (
       <main className="flex min-h-[82vh] items-center justify-center px-4 py-12">
-        <SeoHead title="Admin Login | Neutrazine Agrotec Pvt. Ltd." />
+        <SeoHead title="Admin Login | NutraGen Agro Tech Pvt. Ltd." />
         <div className="w-full max-w-md rounded-3xl border border-forest/15 bg-white p-8 shadow-elevated">
           <div className="flex items-center gap-3">
             <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-forest text-harvest">
@@ -561,7 +561,7 @@ export default function AdminPage() {
             </span>
             <div>
               <h1 className="font-heading text-xl font-extrabold text-forest">
-                Neutrazine Admin &amp; SEO CMS
+                NutraGen Admin &amp; SEO CMS
               </h1>
               <p className="text-xs text-charcoal-muted">JWT + Role-Based Access Control</p>
             </div>
@@ -659,7 +659,7 @@ export default function AdminPage() {
 
   return (
     <div className="min-h-screen lg:flex">
-      <SeoHead title="Admin CRM | Neutrazine Agrotec" />
+      <SeoHead title="Admin CRM | NutraGen Agro Tech" />
 
       {/* Sidebar */}
       <aside
@@ -667,7 +667,7 @@ export default function AdminPage() {
       >
         <div className="flex items-center justify-between px-5 py-5">
           <div>
-            <div className="font-heading text-lg font-extrabold leading-none">NutroGen <span className="text-harvest">CRM</span></div>
+            <div className="font-heading text-lg font-extrabold leading-none">NutraGen <span className="text-harvest">CRM</span></div>
             <div className="mt-1 text-[10px] font-bold uppercase tracking-widest text-cream/60">Export Command Center</div>
           </div>
           <button type="button" className="lg:hidden" onClick={() => setMenuOpen(false)} aria-label="Close menu">

@@ -64,7 +64,7 @@ const blogSchema = new mongoose.Schema(
     excerpt: { type: String, required: true },
     content: { type: String, required: true },
     tags: [{ type: String }],
-    author: { type: String, default: 'Neutrazine Botanical Research Team' },
+    author: { type: String, default: 'NutraGen Botanical Research Team' },
     readingTime: { type: String, default: '5 min read' },
     status: { type: String, enum: ['Published', 'Draft'], default: 'Published' },
     publishDate: { type: Date, default: Date.now },

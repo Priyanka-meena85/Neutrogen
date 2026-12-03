@@ -211,9 +211,9 @@ router.get('/seo/public', async (_req, res, next) => {
   try {
     const settings = await db.seoSettings.findOne({ key: 'global' });
     res.json({
-      siteTitle: settings?.siteTitle || 'Neutrazine Agrotec Private Limited | Organic Botanicals',
+      siteTitle: settings?.siteTitle || 'NutraGen Agro Tech Private Limited | Organic Botanicals',
       siteDescription: settings?.siteDescription || '',
-      defaultOgImage: settings?.defaultOgImage || '/images/nutrogen-flyer.webp',
+      defaultOgImage: settings?.defaultOgImage || '/images/nutragen-flyer.webp',
       googleAnalyticsId: settings?.googleAnalyticsId || '',
       gscVerificationCode: settings?.gscVerificationCode || '',
       bingVerificationCode: settings?.bingVerificationCode || '',
@@ -245,7 +245,7 @@ router.get('/categories', async (_req, res, next) => {
         ...c,
         productCount: items.length,
         sampleProducts: items.slice(0, 3).map((p) => ({ name: p.name, slug: p.slug, image: p.image })),
-        image: items[0]?.image || '/images/nutrogen-flyer.webp',
+        image: items[0]?.image || '/images/nutragen-flyer.webp',
         minMoqKg: items.length ? Math.min(...items.map((p) => Number(p.moqKg || 0)).filter(Boolean)) : null,
       };
     });
@@ -623,7 +623,7 @@ router.post('/quote', submissionRateLimiter, verifyTurnstileIfEnabled, async (re
       'NEW_QUOTE',
       created,
       proformaBuffer
-        ? [{ filename: `Neutrazine-Proforma-${created.quoteCode}.pdf`, content: proformaBuffer }]
+        ? [{ filename: `NutraGen-Proforma-${created.quoteCode}.pdf`, content: proformaBuffer }]
         : []
     );
     emitAdminEvent('NEW_QUOTE', `New Quote ${created.quoteCode} (${created.companyName})`, created);
@@ -699,7 +699,7 @@ router.post('/sample-kit/checkout', submissionRateLimiter, async (req, res, next
       const formBody = new URLSearchParams({
         mode: 'payment',
         'line_items[0][price_data][currency]': 'usd',
-        'line_items[0][price_data][product_data][name]': `NutroGen Agro 5-SKU R&D Sample Box (${sampleCode})`,
+        'line_items[0][price_data][product_data][name]': `NutraGen Agro 5-SKU R&D Sample Box (${sampleCode})`,
         'line_items[0][price_data][unit_amount]': '9900',
         'line_items[0][quantity]': '1',
         success_url: `${process.env.SITE_URL || 'http://localhost:6472'}/contact?paid=${sampleCode}`,

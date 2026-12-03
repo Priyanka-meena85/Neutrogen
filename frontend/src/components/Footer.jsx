@@ -21,7 +21,7 @@ export default function Footer({ latestBlogs = [] }) {
               </span>
               <div>
                 <div className="font-heading text-base font-extrabold text-white">
-                  NEUTRAZINE AGROTEC
+                  NUTRAGEN AGRO TECH
                 </div>
                 <div className="text-[10px] font-semibold uppercase tracking-widest text-harvest">
                   Private Limited
@@ -60,7 +60,7 @@ export default function Footer({ latestBlogs = [] }) {
               </li>
               <li>
                 <Link to="/about" className="hover:text-white">
-                  About Neutrazine
+                  About NutraGen
                 </Link>
               </li>
               <li>
@@ -85,7 +85,7 @@ export default function Footer({ latestBlogs = [] }) {
               </li>
               <li>
                 <Link to="/blog" className="hover:text-white">
-                  Neutrazine Journal (Blog)
+                  NutraGen Journal (Blog)
                 </Link>
               </li>
               <li>
@@ -142,7 +142,7 @@ export default function Footer({ latestBlogs = [] }) {
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/15 pt-6 text-xs text-cream/70 sm:flex-row">
-          <p>© 2026 Neutrazine Agrotec Private Limited. All Rights Reserved.</p>
+          <p>© 2026 NutraGen Agro Tech Private Limited. All Rights Reserved.</p>
           <div className="flex flex-wrap gap-4">
             <Link to="/privacy" className="hover:text-white">Privacy</Link>
             <Link to="/terms" className="hover:text-white">Terms</Link>

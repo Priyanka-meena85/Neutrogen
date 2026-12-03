@@ -1,4 +1,4 @@
--- Neutrazine Agrotec / NutroGen Agro — Supabase / PostgreSQL Row-Level Security (RLS) Migration
+-- NutraGen Agro Tech / NutraGen Agro — Supabase / PostgreSQL Row-Level Security (RLS) Migration
 -- Ensures buyers can ONLY access their own records, while only service/admin roles manage operational tables.
 
 ALTER TABLE public.buyer_users ENABLE ROW LEVEL SECURITY;

@@ -25,8 +25,8 @@ export default function ProcessPage() {
   return (
     <main>
       <SeoHead
-        title="8-Stage Organic Dehydration & EtO-Free Steam Sterilization | Neutrazine"
-        description="Inside Neutrazine Agrotec's shade-drying chambers, EtO-free steam sterilization, cryo-milling, and HPLC/ICP-MS quality control pipeline."
+        title="8-Stage Organic Dehydration & EtO-Free Steam Sterilization | NutraGen"
+        description="Inside NutraGen Agro Tech's shade-drying chambers, EtO-free steam sterilization, cryo-milling, and HPLC/ICP-MS quality control pipeline."
         ogImage={siteConfig.defaultOgImage}
       />
 

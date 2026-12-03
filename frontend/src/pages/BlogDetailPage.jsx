@@ -91,11 +91,11 @@ export default function BlogDetailPage() {
         image: blog.ogImage || blog.coverImage,
         author: {
           '@type': 'Person',
-          name: blog.author || 'Neutrazine Agro Research Team',
+          name: blog.author || 'NutraGen Agro Research Team',
         },
         publisher: {
           '@type': 'Organization',
-          name: 'Neutrazine Agrotec Private Limited',
+          name: 'NutraGen Agro Tech Private Limited',
         },
         datePublished: blog.publishDate || blog.createdAt,
         dateModified: blog.updatedAt || blog.publishDate,
@@ -146,7 +146,7 @@ export default function BlogDetailPage() {
           className="mt-6 inline-flex items-center gap-2 rounded-full bg-forest px-6 py-3 text-xs font-bold text-white"
         >
           <ArrowLeft className="h-4 w-4" />
-          Back to Neutrazine Journal
+          Back to NutraGen Journal
         </Link>
       </div>
     );
@@ -165,7 +165,7 @@ export default function BlogDetailPage() {
         style={{ width: `${readProgress}%` }}
       />
       <SeoHead
-        title={blog.metaTitle || `${blog.title} | Neutrazine Journal`}
+        title={blog.metaTitle || `${blog.title} | NutraGen Journal`}
         description={blog.metaDescription || blog.excerpt}
         canonical={blog.canonicalUrl}
         ogType="article"
@@ -179,7 +179,7 @@ export default function BlogDetailPage() {
           className="inline-flex items-center gap-1.5 text-xs font-bold text-leaf hover:underline"
         >
           <ArrowLeft className="h-4 w-4" />
-          Back to Neutrazine Journal
+          Back to NutraGen Journal
         </Link>
 
         {/* Header */}

@@ -24,7 +24,7 @@ export default function QualityPage() {
   return (
     <main>
       <SeoHead
-        title="USDA/EU Organic Compliance Vault & Batch Traceability | Neutrazine"
+        title="USDA/EU Organic Compliance Vault & Batch Traceability | NutraGen"
         description="Verify batch COA codes, inspect global sea/air transit corridors, and download USDA NOP, EU TRACES TC, Halal, and APEDA compliance dossiers."
         ogImage={siteConfig.defaultOgImage}
       />
