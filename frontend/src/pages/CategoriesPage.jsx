@@ -6,7 +6,6 @@ import { CATEGORIES, categoryIcon, productsInCategory } from '../lib/categories'
 import { useQuote } from '../context/QuoteContext';
 import SeoHead from '../components/SeoHead';
 import PageHero from '../components/PageHero';
-import SmartImage from '../components/SmartImage';
 import Footer from '../components/Footer';
 
 export default function CategoriesPage() {
@@ -96,21 +95,24 @@ export default function CategoriesPage() {
                 to={`/category/${cat.slug}`}
                 className="group flex flex-col overflow-hidden rounded-3xl border border-forest/10 bg-white shadow-soft transition duration-300 hover:-translate-y-1.5 hover:shadow-elevated"
               >
-                <div className="bg-emerald-rich relative flex h-36 items-end justify-between p-5 text-white">
+                <div className="bg-emerald-rich relative isolate flex h-44 items-end justify-between overflow-hidden p-5 text-white">
+                  {items[0]?.image && (
+                    <img
+                      src={items[0].image}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      className="absolute inset-0 -z-10 h-full w-full object-cover opacity-90 transition duration-700 group-hover:scale-110"
+                    />
+                  )}
+                  <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-forest-dark/90 via-forest-dark/30 to-transparent" />
                   <span aria-hidden="true" className="bg-gold-gradient absolute inset-x-0 top-0 h-0.5" />
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-[#F1D98A] ring-1 ring-white/20 backdrop-blur">
-                    <Icon className="h-6 w-6" />
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/15 text-[#F1D98A] ring-1 ring-white/25 backdrop-blur">
+                    <Icon className="h-5 w-5" />
                   </span>
-                  <div className="flex -space-x-3">
-                    {items.slice(0, 3).map((p) => (
-                      <SmartImage
-                        key={p.slug}
-                        src={p.image}
-                        alt={p.name}
-                        className="h-11 w-11 rounded-full border-2 border-forest-dark object-cover"
-                      />
-                    ))}
-                  </div>
+                  <span className="rounded-full bg-forest-dark/80 px-3 py-1 text-[11px] font-bold text-[#F1D98A] backdrop-blur">
+                    {items.length || '—'} SKUs
+                  </span>
                 </div>
                 <div className="flex flex-1 flex-col p-5">
                   <h3 className="font-heading text-base font-extrabold text-forest">{cat.name}</h3>
@@ -119,7 +121,7 @@ export default function CategoriesPage() {
                   <div className="mt-auto flex items-center justify-between pt-4 text-xs font-bold text-forest">
                     <span className="inline-flex items-center gap-1.5">
                       <Boxes className="h-4 w-4 text-harvest" />
-                      {items.length || '—'} SKUs
+                      MOQ from {items.length ? Math.min(...items.map((p) => Number(p.moqKg) || 0).filter(Boolean)) || 10 : 10} kg
                     </span>
                     <span className="inline-flex items-center gap-1 text-leaf transition group-hover:gap-2">
                       Explore <ArrowRight className="h-4 w-4" />

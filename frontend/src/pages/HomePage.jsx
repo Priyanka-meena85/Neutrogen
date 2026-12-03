@@ -60,7 +60,7 @@ export default function HomePage() {
       />
       <Hero />
       <HomeStats />
-      <Reveal><HomeCategories /></Reveal>
+      <Reveal><HomeCategories products={products} /></Reveal>
       <Reveal><FeaturedProducts products={products} loading={loadingProducts} /></Reveal>
       <Reveal><HomeJourney /></Reveal>
       <Reveal><HomeLaunch /></Reveal>

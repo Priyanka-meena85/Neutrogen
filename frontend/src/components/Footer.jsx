@@ -4,6 +4,11 @@ import { resetConsent } from '../lib/consent';
 
 export default function Footer({ latestBlogs = [] }) {
   const { siteConfig } = useQuote();
+  // Show registration IDs only when they are real (never the seeded placeholder values).
+  const ids = [
+    ['GSTIN', siteConfig.gstPlaceholder],
+    ['CIN', siteConfig.cinPlaceholder],
+  ].filter(([, v]) => v && !/placeholder|0000/i.test(String(v)));
 
   return (
     <footer className="bg-forest pb-16 text-cream sm:pb-0">
@@ -24,17 +29,18 @@ export default function Footer({ latestBlogs = [] }) {
               </div>
             </div>
             <p className="mt-4 text-xs leading-relaxed text-cream/80">
-              Preserving Nature. Delivering Quality. Certified Indian exporter of Organic Moringa,
-              Ashwagandha, Lakadong Turmeric, Superfoods &amp; Dehydrated Botanicals.
+              Preserving Nature. Delivering Quality. Indian manufacturer and exporter of organic Moringa,
+              Ashwagandha, Turmeric, Superfoods &amp; Dehydrated Botanicals.
             </p>
-            <div className="mt-4 space-y-1 text-[11px] text-cream/70">
-              <div>
-                <strong>GSTIN:</strong> {siteConfig.gstPlaceholder}
+            {ids.length > 0 && (
+              <div className="mt-4 space-y-1 text-[11px] text-cream/70">
+                {ids.map(([label, value]) => (
+                  <div key={label}>
+                    <strong>{label}:</strong> {value}
+                  </div>
+                ))}
               </div>
-              <div>
-                <strong>CIN:</strong> {siteConfig.cinPlaceholder}
-              </div>
-            </div>
+            )}
           </div>
 
           <div>

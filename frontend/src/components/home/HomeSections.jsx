@@ -87,7 +87,23 @@ export function HomeStats() {
   );
 }
 
-export function HomeCategories() {
+// Pick a distinct product photo per category so the tiles do not repeat the same picture.
+function categoryImages(products) {
+  const used = new Set();
+  const out = {};
+  for (const c of CATEGORIES) {
+    const inCat = (products || []).filter((p) => p.category === c.name && p.image);
+    const pick = inCat.find((p) => !used.has(p.image)) || inCat[0];
+    if (pick) {
+      used.add(pick.image);
+      out[c.slug] = { src: pick.image, alt: pick.imageAlt || pick.name };
+    }
+  }
+  return out;
+}
+
+export function HomeCategories({ products = [] }) {
+  const images = categoryImages(products);
   return (
     <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-2xl text-center">
@@ -95,24 +111,37 @@ export function HomeCategories() {
         <h2 className="mt-3 font-heading text-3xl font-extrabold text-forest sm:text-4xl">Eight categories, one clean-label source</h2>
         <p className="mt-3 text-base text-charcoal-muted">Start with the ingredient family you formulate in — every category page has specs, MOQs and buyer FAQs.</p>
       </div>
-      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
         {CATEGORIES.map((c) => {
           const Icon = categoryIcon(c);
+          const img = images[c.slug];
           return (
             <Link
               key={c.slug}
               to={`/category/${c.slug}`}
-              className="group relative overflow-hidden rounded-3xl border border-forest/10 bg-white p-5 shadow-soft transition duration-300 hover:-translate-y-1.5 hover:shadow-elevated"
+              className="group relative isolate flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-3xl bg-emerald-rich shadow-soft transition duration-500 hover:-translate-y-1.5 hover:shadow-elevated"
             >
-              <span aria-hidden="true" className="bg-gold-gradient absolute inset-x-0 top-0 h-0.5 opacity-0 transition group-hover:opacity-100" />
-              <span className="bg-emerald-rich flex h-12 w-12 items-center justify-center rounded-2xl text-[#F1D98A]">
-                <Icon className="h-6 w-6" />
+              {img && (
+                <img
+                  src={img.src}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  className="absolute inset-0 -z-10 h-full w-full object-cover opacity-90 transition duration-700 group-hover:scale-110"
+                />
+              )}
+              <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-forest-dark via-forest-dark/55 to-transparent" />
+              <span aria-hidden="true" className="bg-gold-gradient absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 transition duration-500 group-hover:scale-x-100" />
+              <span className="absolute left-4 top-4 flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 text-[#F1D98A] ring-1 ring-white/25 backdrop-blur">
+                <Icon className="h-5 w-5" />
               </span>
-              <h3 className="mt-4 font-heading text-base font-extrabold text-forest">{c.name}</h3>
-              <p className="mt-1 text-xs text-charcoal-muted">{c.tagline}</p>
-              <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-leaf transition group-hover:gap-2">
-                Explore <ArrowRight className="h-3.5 w-3.5" />
-              </span>
+              <div className="p-4 sm:p-5">
+                <h3 className="font-heading text-base font-extrabold leading-tight text-white sm:text-lg">{c.name}</h3>
+                <p className="mt-1 line-clamp-2 text-[11px] leading-snug text-cream/80 sm:text-xs">{c.tagline}</p>
+                <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#F1D98A] transition-all group-hover:gap-2">
+                  Explore <ArrowRight className="h-3.5 w-3.5" />
+                </span>
+              </div>
             </Link>
           );
         })}

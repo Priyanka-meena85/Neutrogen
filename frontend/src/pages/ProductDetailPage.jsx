@@ -5,11 +5,13 @@ import {
   CheckCircle2,
   Droplets,
   FileDown,
+  FlaskConical,
   Layers,
   MapPin,
   Package,
   Plus,
   ShieldCheck,
+  Ship,
 } from 'lucide-react';
 import { apiRequest, getApiUrl } from '../lib/api';
 import { CATEGORIES } from '../lib/categories';
@@ -21,7 +23,7 @@ import Footer from '../components/Footer';
 
 export default function ProductDetailPage() {
   const { slug } = useParams();
-  const { addToBasket, formatPrice, lang, t, setDrawerOpen } = useQuote();
+  const { addToBasket, formatPrice, lang, t, setDrawerOpen, setSampleModalOpen } = useQuote();
   const [product, setProduct] = useState(null);
   const [blogs, setBlogs] = useState([]);
   const [related, setRelated] = useState([]);
@@ -132,13 +134,15 @@ export default function ProductDetailPage() {
       />
 
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
-        <Link
-          to="/products"
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-leaf hover:underline"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          Back to catalogue
-        </Link>
+        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs font-bold text-charcoal-muted">
+          <Link to="/" className="hover:text-forest">Home</Link>
+          <span aria-hidden="true">/</span>
+          <Link to="/products" className="hover:text-forest">Products</Link>
+          <span aria-hidden="true">/</span>
+          <Link to={`/category/${CATEGORIES.find((c) => c.name === product.category)?.slug || ''}`} className="hover:text-forest">{product.category}</Link>
+          <span aria-hidden="true">/</span>
+          <span className="text-forest">{product.name}</span>
+        </nav>
 
         <div className="mt-6 grid gap-10 rounded-3xl border border-forest/10 bg-white p-6 shadow-elevated sm:p-10 lg:grid-cols-12">
           <div className="space-y-4 lg:col-span-5">
@@ -305,6 +309,39 @@ export default function ProductDetailPage() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 pb-10 sm:px-6 lg:px-8">
+        <h2 className="font-heading text-xl font-extrabold text-forest">Included with every order</h2>
+        <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            [FlaskConical, 'Batch COA', 'Lab analysis for the exact lot you receive.'],
+            [FileDown, 'TDS & MSDS', 'Technical and safety data sheets, on request.'],
+            [Ship, 'Export documents', 'Invoice, packing list, phytosanitary, TRACES TC.'],
+            [Package, 'Flexible packing', 'Bulk, retail or private-label packing.'],
+          ].map(([Icon, title, text]) => (
+            <li key={title} className="rounded-2xl border border-forest/10 bg-white p-4 shadow-sm">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-forest text-harvest">
+                <Icon className="h-4 w-4" />
+              </span>
+              <div className="mt-3 text-sm font-extrabold text-forest">{title}</div>
+              <p className="mt-1 text-xs leading-relaxed text-charcoal-muted">{text}</p>
+            </li>
+          ))}
+        </ul>
+        <div className="bg-emerald-rich mt-5 flex flex-col items-start justify-between gap-4 rounded-3xl p-6 text-white sm:flex-row sm:items-center">
+          <div>
+            <div className="font-heading text-lg font-extrabold">Want to test before you commit?</div>
+            <p className="mt-1 text-sm text-cream/85">Request a sample of {product.name} with its batch COA.</p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setSampleModalOpen(true)}
+            className="bg-gold-gradient rounded-full px-6 py-3 font-heading text-sm font-extrabold text-forest-dark shadow-soft transition hover:brightness-110"
+          >
+            Request a sample
+          </button>
         </div>
       </section>
 

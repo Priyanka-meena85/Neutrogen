@@ -67,19 +67,38 @@ export default function Hero() {
             </ul>
           </div>
 
-          <div style={{ animationDelay: '0.3s' }} className="nz-rise relative lg:col-span-5">
-            <div className="gold-frame relative overflow-hidden rounded-[2rem] bg-white shadow-elevated">
-              <SmartImage
-                src="/images/nutrogen-flyer.webp"
-                alt="NutroGen Agro Organic Moringa Capsules, Moringa Leaf Powder, Ashwagandha Powder and Safed Musli Powder"
-                eager
-                width={960}
-                height={600}
-                className="aspect-[4/5] w-full object-cover object-center sm:aspect-[16/12] lg:aspect-[4/5]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-forest-dark/85 via-transparent to-transparent" />
-              <div className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-forest-dark/85 px-3 py-1.5 text-[11px] font-bold text-[#F1D98A] ring-1 ring-harvest/50 backdrop-blur">
-                <Leaf className="h-3.5 w-3.5" /> Launch collection 2026
+          <div style={{ animationDelay: '0.3s' }} className="nz-rise relative mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
+            <div className="relative aspect-[5/5.4] w-full">
+              {/* Hero product: moringa */}
+              <div className="gold-frame nz-float absolute left-0 top-[8%] w-[60%] overflow-hidden rounded-[2rem] bg-cream shadow-elevated">
+                <SmartImage
+                  src="/images/moringa-powder.webp"
+                  alt="NutroGen Agro Moringa Leaf Powder pouch with a bowl of green powder"
+                  eager
+                  width={640}
+                  height={800}
+                  className="aspect-[4/5] w-full object-cover"
+                />
+                <span className="absolute inset-x-3 bottom-3 rounded-full bg-forest-dark/85 px-3 py-1.5 text-center text-[11px] font-bold text-[#F1D98A] backdrop-blur">
+                  Moringa leaf powder
+                </span>
+              </div>
+              {/* Secondary: ashwagandha */}
+              <div style={{ animationDelay: '-2s' }} className="gold-frame nz-float absolute right-0 top-0 w-[38%] overflow-hidden rounded-3xl bg-cream shadow-elevated">
+                <SmartImage src="/images/ashwagandha-powder.webp" alt="NutroGen Agro Ashwagandha Powder pouch with roots" width={400} height={400} className="aspect-square w-full object-cover" />
+                <span className="absolute inset-x-2 bottom-2 rounded-full bg-forest-dark/85 px-2 py-1 text-center text-[10px] font-bold text-[#F1D98A] backdrop-blur">Ashwagandha</span>
+              </div>
+              {/* Secondary: safed musli */}
+              <div style={{ animationDelay: '-4s' }} className="gold-frame nz-float absolute bottom-[4%] right-[4%] w-[44%] overflow-hidden rounded-3xl bg-cream shadow-elevated">
+                <SmartImage src="/images/safed-musli-powder.webp" alt="NutroGen Agro Safed Musli Powder pouch with roots" width={440} height={440} className="aspect-square w-full object-cover" />
+                <span className="absolute inset-x-2 bottom-2 rounded-full bg-forest-dark/85 px-2 py-1 text-center text-[10px] font-bold text-[#F1D98A] backdrop-blur">Safed Musli</span>
+              </div>
+              <div className="absolute bottom-[6%] left-[2%] inline-flex items-center gap-2 rounded-2xl border border-harvest/60 bg-forest-dark px-3.5 py-2.5 text-[11px] font-bold text-white shadow-elevated">
+                <Leaf className="h-4 w-4 text-harvest" />
+                <span>
+                  <span className="block text-harvest">Launch collection 2026</span>
+                  EtO-free • Shade-dried
+                </span>
               </div>
             </div>
           </div>
