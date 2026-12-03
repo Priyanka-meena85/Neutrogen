@@ -96,35 +96,67 @@ export function signBuyerToken(buyer) {
   );
 }
 
+export async function resolveAdminFromRequest(req) {
+  const authHeader = req.headers.authorization || '';
+  const cookies = parseCookies(req);
+  const token = authHeader.startsWith('Bearer ')
+    ? authHeader.slice(7).trim()
+    : cookies.nz_admin_token || (typeof req.query.token === 'string' ? req.query.token.trim() : '');
+
+  if (!token) return null;
+
+  const decoded = jwt.verify(token, env.jwtSecret, {
+    algorithms: ['HS256'],
+    issuer: 'neutrazine-agrotec-api',
+  });
+  const admin = await db.adminUsers.findById(decoded.sub);
+  if (!admin || (admin.tokenVersion || 0) !== (decoded.tv || 0)) {
+    return null;
+  }
+  return {
+    id: String(admin._id),
+    name: admin.name,
+    email: admin.email,
+    role: normalizeRole(admin.role),
+    mfaEnabled: Boolean(admin.mfaEnabled),
+  };
+}
+
+export async function resolveBuyerFromRequest(req) {
+  const authHeader = req.headers.authorization || '';
+  const cookies = parseCookies(req);
+  const token = authHeader.startsWith('Bearer ')
+    ? authHeader.slice(7).trim()
+    : cookies.nz_buyer_token || '';
+
+  if (!token) return null;
+
+  const decoded = jwt.verify(token, env.jwtSecret, {
+    algorithms: ['HS256'],
+    issuer: 'neutrazine-buyer-portal',
+  });
+  const buyer = await db.buyerUsers.findById(decoded.sub);
+  if (!buyer || (buyer.tokenVersion || 0) !== (decoded.tv || 0)) {
+    return null;
+  }
+  return {
+    id: String(buyer._id),
+    name: buyer.name,
+    companyName: buyer.companyName,
+    email: buyer.email,
+    phone: buyer.phone,
+    country: buyer.country,
+    contractDiscountPct: buyer.contractDiscountPct || 0,
+  };
+}
+
 export async function requireAdmin(req, res, next) {
   try {
-    const authHeader = req.headers.authorization || '';
-    const cookies = parseCookies(req);
-    const token = authHeader.startsWith('Bearer ')
-      ? authHeader.slice(7).trim()
-      : cookies.nz_admin_token || (typeof req.query.token === 'string' ? req.query.token.trim() : '');
-
-    if (!token) {
+    const admin = await resolveAdminFromRequest(req);
+    if (!admin) {
       return res.status(401).json({ error: 'Authentication required' });
     }
-
-    const decoded = jwt.verify(token, env.jwtSecret, {
-      algorithms: ['HS256'],
-      issuer: 'neutrazine-agrotec-api',
-    });
-
-    const admin = await db.adminUsers.findById(decoded.sub);
-    if (!admin || (admin.tokenVersion || 0) !== (decoded.tv || 0)) {
-      return res.status(401).json({ error: 'Session expired or revoked. Please login again.' });
-    }
-
-    req.admin = {
-      id: String(admin._id),
-      name: admin.name,
-      email: admin.email,
-      role: normalizeRole(admin.role),
-      mfaEnabled: Boolean(admin.mfaEnabled),
-    };
+    req.admin = admin;
     next();
   } catch {
     return res.status(401).json({ error: 'Invalid or expired authentication token' });
@@ -133,33 +165,11 @@ export async function requireAdmin(req, res, next) {
 
 export async function requireBuyer(req, res, next) {
   try {
-    const authHeader = req.headers.authorization || '';
-    const cookies = parseCookies(req);
-    const token = authHeader.startsWith('Bearer ')
-      ? authHeader.slice(7).trim()
-      : cookies.nz_buyer_token || '';
-
-    if (!token) {
+    const buyer = await resolveBuyerFromRequest(req);
+    if (!buyer) {
       return res.status(401).json({ error: 'Buyer authentication required' });
     }
-
-    const decoded = jwt.verify(token, env.jwtSecret, {
-      algorithms: ['HS256'],
-      issuer: 'neutrazine-buyer-portal',
-    });
-    const buyer = await db.buyerUsers.findById(decoded.sub);
-    if (!buyer || (buyer.tokenVersion || 0) !== (decoded.tv || 0)) {
-      return res.status(401).json({ error: 'Buyer session expired. Please sign in again.' });
-    }
-    req.buyer = {
-      id: String(buyer._id),
-      name: buyer.name,
-      companyName: buyer.companyName,
-      email: buyer.email,
-      phone: buyer.phone,
-      country: buyer.country,
-      contractDiscountPct: buyer.contractDiscountPct || 0,
-    };
+    req.buyer = buyer;
     next();
   } catch {
     return res.status(401).json({ error: 'Invalid or expired buyer token' });

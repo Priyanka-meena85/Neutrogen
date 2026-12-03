@@ -62,7 +62,7 @@ function drawFooter(doc) {
     .font('Helvetica')
     .fontSize(8)
     .text(
-      'Neutrazine Agrotec Private Limited (NutraGen Agro) • Mfg: 96, Main Choraha, Raipuria, Pali, Rajasthan • Corp: 8/B Jay Santoshi Appt., Opp. Jivan Park, N/H 8, Isanpur, Ahmedabad • +91 79845 07975',
+      'Neutrazine Agrotec Private Limited (NutroGen Agro) • Mfg: 96, Main Choraha, Raipuria, Pali, Rajasthan • Corp: 8/B Jay Santoshi Appt., Opp. Jivan Park, N/H 8, Isanpur, Ahmedabad • +91 79845 07975',
       48,
       y,
       { align: 'center', width: doc.page.width - 96 }

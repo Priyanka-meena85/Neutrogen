@@ -2,12 +2,13 @@ import { Suspense, lazy } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { QuoteProvider } from './context/QuoteContext';
 import Navbar from './components/Navbar';
-import QuoteDrawer from './components/QuoteDrawer';
-import SampleKitModal from './components/SampleKitModal';
-import CompareDrawer from './components/CompareDrawer';
 import MobileQuickBar from './components/MobileQuickBar';
-import WhatsAppButton from './components/WhatsAppButton';
 import HomePage from './pages/HomePage';
+
+const QuoteDrawer = lazy(() => import('./components/QuoteDrawer'));
+const SampleKitModal = lazy(() => import('./components/SampleKitModal'));
+const CompareDrawer = lazy(() => import('./components/CompareDrawer'));
+const WhatsAppButton = lazy(() => import('./components/WhatsAppButton'));
 
 const ProductsPage = lazy(() => import('./pages/ProductsPage'));
 const ProductDetailPage = lazy(() => import('./pages/ProductDetailPage'));
@@ -32,7 +33,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <QuoteProvider>
-        <div className="min-h-screen bg-cream text-charcoal">
+        <div className="min-h-screen bg-cream pb-20 text-charcoal sm:pb-0">
           <Navbar />
           <Suspense fallback={<RouteLoader />}>
             <Routes>
@@ -49,12 +50,16 @@ export default function App() {
               <Route path="/admin" element={<AdminPage />} />
             </Routes>
           </Suspense>
-          <QuoteDrawer />
-          <SampleKitModal />
-          <CompareDrawer />
+          <Suspense fallback={null}>
+            <QuoteDrawer />
+            <SampleKitModal />
+            <CompareDrawer />
+          </Suspense>
           <MobileQuickBar />
           <div className="hidden sm:block">
-            <WhatsAppButton />
+            <Suspense fallback={null}>
+              <WhatsAppButton />
+            </Suspense>
           </div>
         </div>
       </QuoteProvider>

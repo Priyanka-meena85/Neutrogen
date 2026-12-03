@@ -2,7 +2,7 @@ export const INITIAL_PRODUCTS = [
   {
     name: 'Moringa Capsules (60 Caps / Bulk OEM)',
     botanicalName: 'Moringa oleifera',
-    slug: 'nutragen-moringa-capsules',
+    slug: 'nutrogen-moringa-capsules',
     category: 'Superfoods',
     form: 'Capsules',
     hsCode: '1211.90.29',
@@ -10,15 +10,15 @@ export const INITIAL_PRODUCTS = [
     certifications: ['100% Organic', 'Pure Natural', 'Lab Tested', 'USDA / EU Organic Ready'],
     applications: ['Capsules & Tablets', 'Gummies & Functional Foods'],
     gradeOptions: [
-      { name: '60-Caps Retail Bottle (500mg HPMC)', multiplier: 1.0, potencyNote: 'NutraGen Agro Ready Retail' },
+      { name: '60-Caps Retail Bottle (500mg HPMC)', multiplier: 1.0, potencyNote: 'NutroGen Agro Ready Retail' },
       { name: 'Bulk Unlabeled Capsules (10,000+ Caps)', multiplier: 0.85, potencyNote: 'OEM Private Label Grade' },
     ],
     shortDescription:
-      'NutraGen Agro flagship 60-count vegetarian Moringa capsules filled with 100% shade-dried organic Moringa leaf powder—zero binders or fillers.',
+      'NutroGen Agro flagship 60-count vegetarian Moringa capsules filled with 100% shade-dried organic Moringa leaf powder—zero binders or fillers.',
     description:
       'Manufactured at our Raipuria (Pali, Rajasthan) facility using pure shade-dried Moringa oleifera leaf powder encapsulated in 500mg vegan HPMC shells. Ideal for retail wellness distributors, pharmacies, and international private-label supplement brands.',
-    image: '/images/moringa-capsules.jpg',
-    imageAlt: 'NutraGen Agro Moringa Capsules 60 count bottle and organic superfoods',
+    image: '/images/moringa-capsules.webp',
+    imageAlt: 'NutroGen Agro Moringa Capsules 60 count bottle and organic superfoods',
     translations: {
       de: {
         name: 'Bio-Moringa Kapseln (60 Stk. / Bulk OEM)',
@@ -47,7 +47,7 @@ export const INITIAL_PRODUCTS = [
     packagingOptions: ['200g', '500g', '1kg', '5kg', '25kg Bulk'],
     inStock: true,
     featured: true,
-    metaTitle: 'NutraGen Organic Moringa Capsules Bulk & OEM | Neutrazine Agrotec',
+    metaTitle: 'NutroGen Organic Moringa Capsules Bulk & OEM | Neutrazine Agrotec',
     metaDescription:
       '100% pure organic Moringa oleifera 500mg vegan capsules (60 count & bulk OEM). Lab tested, zero fillers, manufactured in Pali, Rajasthan.',
   },
@@ -67,11 +67,11 @@ export const INITIAL_PRODUCTS = [
       { name: 'Tea-Bag Cut (TBC 2–4mm)', multiplier: 1.08, potencyNote: 'Whole Leaf Infusion Cut' },
     ],
     shortDescription:
-      'Vibrant emerald-green shade-dried NutraGen Agro Moringa leaf powder (200g retail pouch to 25kg bulk export liners).',
+      'Vibrant emerald-green shade-dried NutroGen Agro Moringa leaf powder (200g retail pouch to 25kg bulk export liners).',
     description:
       'Harvested from pesticide-free regenerative farms and processed at our Raipuria, Pali unit. Triple-washed, shade-dehydrated below 42°C, and cryo-milled to preserve chlorophyll, amino acids, calcium, and iron. EtO-free and screened for heavy metals.',
-    image: '/images/moringa-powder.jpg',
-    imageAlt: 'Vibrant green Organic Moringa Leaf Powder by NutraGen Agro',
+    image: '/images/moringa-powder.webp',
+    imageAlt: 'Vibrant green Organic Moringa Leaf Powder by NutroGen Agro',
     translations: {
       de: {
         name: 'Bio-Moringa Blattpulver (100 Mesh)',
@@ -100,7 +100,7 @@ export const INITIAL_PRODUCTS = [
     packagingOptions: ['200g', '500g', '1kg', '5kg', '25kg Bulk'],
     inStock: true,
     featured: true,
-    metaTitle: 'Organic Moringa Leaf Powder Bulk Exporter India | NutraGen Agro',
+    metaTitle: 'Organic Moringa Leaf Powder Bulk Exporter India | NutroGen Agro',
     metaDescription:
       'USDA & EU Organic certified Moringa oleifera leaf powder in 200g pouches and 25kg bulk packs. Shade-dried, 100-mesh, heavy-metal tested.',
   },
@@ -123,8 +123,8 @@ export const INITIAL_PRODUCTS = [
       'Nagori-grade organic Ashwagandha root powder (leaf-free) in 200g stand-up pouches and 25kg export drums.',
     description:
       'Cultivated in Rajasthan and Madhya Pradesh without synthetic inputs. Strictly 100% pure peeled root (zero leaf adulteration), steam-sterilized (EtO-free), and HPLC-verified for natural Withanolides for US, EU, and GCC nutraceutical brands.',
-    image: '/images/ashwagandha-powder.jpg',
-    imageAlt: 'Pure Organic Ashwagandha Root Powder by NutraGen Agro',
+    image: '/images/ashwagandha-powder.webp',
+    imageAlt: 'Pure Organic Ashwagandha Root Powder by NutroGen Agro',
     translations: {
       de: {
         name: 'Bio-Ashwagandha Wurzelpulver (>2,5% Withanolide)',
@@ -153,7 +153,7 @@ export const INITIAL_PRODUCTS = [
     packagingOptions: ['200g', '500g', '1kg', '5kg', '25kg Bulk'],
     inStock: true,
     featured: true,
-    metaTitle: 'Organic Ashwagandha Root Powder Bulk Supplier | NutraGen Agro',
+    metaTitle: 'Organic Ashwagandha Root Powder Bulk Supplier | NutroGen Agro',
     metaDescription:
       'Export-grade USDA & EU Organic Withania somnifera root powder. Leaf-free Nagori cultivar with HPLC COA for nutraceutical brands.',
   },
@@ -175,8 +175,8 @@ export const INITIAL_PRODUCTS = [
       'Premium white peeled organic Safed Musli (Chlorophytum borivilianum) root powder prized for vitality, stamina, and sports nutrition.',
     description:
       'Cultivated in Rajasthan and Madhya Pradesh, hand-peeled, gently low-temperature dehydrated, and cool-milled into creamy-white 100-mesh powder. High in natural steroidal saponins for global men’s health, adaptogenic protein blends, and Ayurvedic formulations.',
-    image: '/images/safed-musli-powder.jpg',
-    imageAlt: 'Pure Organic Safed Musli Powder by NutraGen Agro',
+    image: '/images/safed-musli-powder.webp',
+    imageAlt: 'Pure Organic Safed Musli Powder by NutroGen Agro',
     translations: {
       de: {
         name: 'Bio-Safed Musli Wurzelpulver (38%+ Saponine)',
@@ -205,7 +205,7 @@ export const INITIAL_PRODUCTS = [
     packagingOptions: ['200g', '500g', '1kg', '5kg', '25kg Bulk'],
     inStock: true,
     featured: true,
-    metaTitle: 'Organic Safed Musli Powder Bulk Exporter India | NutraGen Agro',
+    metaTitle: 'Organic Safed Musli Powder Bulk Exporter India | NutroGen Agro',
     metaDescription:
       '100% pure peeled Chlorophytum borivilianum Safed Musli root powder rich in saponins. Available in 200g retail pouches & 25kg bulk.',
   },
@@ -227,7 +227,7 @@ export const INITIAL_PRODUCTS = [
       'High-curcumin (5%+) organic turmeric root powder with deep golden hue for golden lattes, capsules, and clean-label foods.',
     description:
       'Sourced from single-origin organic farms, gently boiled, low-temperature dehydrated, and cool-ground to protect volatile turmerone oils and high curcumin concentration. Screened for lead chromate and aflatoxins.',
-    image: 'https://images.unsplash.com/photo-1559203206-dc1d3857ec33?auto=format&fit=crop&w=900&q=80',
+    image: 'https://images.unsplash.com/photo-1559203206-dc1d3857ec33?auto=format&fit=crop&w=640&fm=webp&q=72',
     imageAlt: 'High-curcumin Organic Lakadong Turmeric Powder',
     shelfLife: '24 Months',
     moqKg: 50,
@@ -266,7 +266,7 @@ export const INITIAL_PRODUCTS = [
       'Aromatic Rama & Krishna organic Tulsi leaf powder crafted for immunity teas, herbal infusions, and respiratory blends.',
     description:
       'Whole organic Holy Basil leaves gently air-dried at low temperatures to preserve delicate clove-like eugenol aroma and antioxidant rosmarinic acid. Available in both fine 80-mesh powder and tea-bag cut (TBC).',
-    image: 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=900&q=80',
+    image: 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=640&fm=webp&q=72',
     imageAlt: 'Organic Tulsi Holy Basil leaf powder for herbal teas and supplements',
     shelfLife: '18 Months',
     moqKg: 25,
@@ -304,7 +304,7 @@ export const INITIAL_PRODUCTS = [
       'Desi organic Indian Gooseberry powder cold-dehydrated to lock in natural Vitamin C and antioxidants.',
     description:
       'Deseeded and cold-dehydrated Pratapgarh wild-crafted and organic Amla fruits milled into a tangy, bioavailable powder. Widely formulated into immunity effervescents, hair-care nutraceuticals, and functional juice shots.',
-    image: 'https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=900&q=80',
+    image: 'https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=640&fm=webp&q=72',
     imageAlt: 'Organic Amla Indian Gooseberry powder rich in Vitamin C',
     shelfLife: '18 Months',
     moqKg: 50,
@@ -342,7 +342,7 @@ export const INITIAL_PRODUCTS = [
       'Young-harvested 7-day organic Wheatgrass powder cold-dried to preserve vivid green chlorophyll and alkalizing enzymes.',
     description:
       'Grown in mineral-dense organic soils and harvested prior to jointing stage (100% gluten-free shoot). Gently dehydrated below 40°C and micro-milled for effortless dissolution in cold water smoothies and green detox shots.',
-    image: 'https://images.unsplash.com/photo-1557844352-761f2565b576?auto=format&fit=crop&w=900&q=80',
+    image: 'https://images.unsplash.com/photo-1557844352-761f2565b576?auto=format&fit=crop&w=640&fm=webp&q=72',
     imageAlt: 'Vibrant green Organic Wheatgrass superfood powder',
     shelfLife: '18 Months',
     moqKg: 25,
@@ -380,7 +380,7 @@ export const INITIAL_PRODUCTS = [
       'Deep crimson organic beetroot powder prized by sports nutrition, pre-workout, and clean-label food brands.',
     description:
       'Low-heat dehydrated organic beetroots milled to preserve vivid betalain pigments and endurance-supporting dietary nitrates. Dissolves smoothly in hydration drinks, plant-based meats, and artisan bakery.',
-    image: 'https://images.unsplash.com/photo-1559203206-dc1d3857ec33?auto=format&fit=crop&w=900&q=80',
+    image: 'https://images.unsplash.com/photo-1559203206-dc1d3857ec33?auto=format&fit=crop&w=640&fm=webp&q=72',
     imageAlt: 'Deep crimson Organic Beetroot superfood powder',
     shelfLife: '18 Months',
     moqKg: 25,
@@ -418,7 +418,7 @@ export const INITIAL_PRODUCTS = [
       'Zesty, high-gingerol organic ginger root powder with zero fibrous residue for digestive supplements and chai blends.',
     description:
       'Cultivated in Indian organic belts, peeled, low-temp dried, and fine-sieved. Delivers potent warming zest for digestive health capsules, kombucha/tea premixes, and organic spice blends.',
-    image: 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=900&q=80',
+    image: 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=640&fm=webp&q=72',
     imageAlt: 'Pure Organic Ginger Root Powder for teas and digestive supplements',
     shelfLife: '18 Months',
     moqKg: 50,
@@ -453,7 +453,7 @@ export const INITIAL_PRODUCTS = [
       'Chlorophyll-rich emerald organic spinach powder for green pasta, baby food, soups, and greens blends.',
     description:
       'Blanched and low-heat dehydrated tender organic spinach leaves milled into silky 100–120 mesh powder. Retains authentic leafy flavor and bright green color with zero synthetic dyes.',
-    image: 'https://images.unsplash.com/photo-1557844352-761f2565b576?auto=format&fit=crop&w=900&q=80',
+    image: 'https://images.unsplash.com/photo-1557844352-761f2565b576?auto=format&fit=crop&w=640&fm=webp&q=72',
     imageAlt: 'Emerald green Organic Spinach Powder for pasta and nutrition',
     shelfLife: '15 Months',
     moqKg: 25,
@@ -491,7 +491,7 @@ export const INITIAL_PRODUCTS = [
       'Crisp organic white & pink dehydrated onion flakes delivering 1:10 fresh equivalent yield with zero prep waste.',
     description:
       'Processed from Gujarat organic-certified onions via low-temperature air dehydration. Eliminates peeling loss and cold storage while delivering standardized flavor for organic meal kits, soups, and seasonings.',
-    image: 'https://images.unsplash.com/photo-1557844352-761f2565b576?auto=format&fit=crop&w=900&q=80',
+    image: 'https://images.unsplash.com/photo-1557844352-761f2565b576?auto=format&fit=crop&w=640&fm=webp&q=72',
     imageAlt: 'Crisp Organic Dehydrated Onion Flakes for food manufacturers',
     shelfLife: '18 Months',
     moqKg: 50,

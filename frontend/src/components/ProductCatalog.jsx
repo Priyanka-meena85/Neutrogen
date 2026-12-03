@@ -24,7 +24,8 @@ const APPLICATION_TABS = [
   'Clean-Label Culinary',
 ];
 
-export default function ProductCatalog({ products, loading }) {
+export default function ProductCatalog({ products = [], loading }) {
+  const safeProducts = useMemo(() => (Array.isArray(products) ? products : []), [products]);
   const [activeTab, setActiveTab] = useState('All');
   const [activeApp, setActiveApp] = useState('All Applications');
   const [sortBy, setSortBy] = useState('featured');
@@ -33,7 +34,8 @@ export default function ProductCatalog({ products, loading }) {
   const { addToBasket, t } = useQuote();
 
   const filteredProducts = useMemo(() => {
-    const list = products.filter((p) => {
+    const list = safeProducts.filter((p) => {
+      if (!p) return false;
       const formLower = (p.form || '').toLowerCase();
       const nameLower = (p.name || '').toLowerCase();
       const matchesTab =
@@ -50,10 +52,10 @@ export default function ProductCatalog({ products, loading }) {
       const q = searchQuery.trim().toLowerCase();
       const matchesSearch =
         !q ||
-        p.name.toLowerCase().includes(q) ||
+        (p.name || '').toLowerCase().includes(q) ||
         (p.botanicalName || '').toLowerCase().includes(q) ||
         (p.activeCompounds || '').toLowerCase().includes(q) ||
-        p.shortDescription.toLowerCase().includes(q);
+        (p.shortDescription || '').toLowerCase().includes(q);
 
       return matchesTab && matchesApp && matchesSearch;
     });
@@ -65,7 +67,7 @@ export default function ProductCatalog({ products, loading }) {
       return [...list].sort((a, b) => Number(a.moqKg || 0) - Number(b.moqKg || 0));
     }
     return list;
-  }, [products, activeTab, activeApp, searchQuery, sortBy]);
+  }, [safeProducts, activeTab, activeApp, searchQuery, sortBy]);
 
   const resetAllFilters = () => {
     setActiveTab('All');
@@ -147,7 +149,7 @@ export default function ProductCatalog({ products, loading }) {
         <div className="flex items-center gap-2 font-bold text-forest">
           <span>
             Showing <span className="text-harvest">{filteredProducts.length}</span> of{' '}
-            {products.length} Export SKUs
+            {safeProducts.length} Export SKUs
           </span>
           {(activeTab !== 'All' || activeApp !== 'All Applications' || searchQuery) && (
             <button
@@ -197,7 +199,7 @@ export default function ProductCatalog({ products, loading }) {
             className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-forest px-5 py-2 text-xs font-extrabold text-white"
           >
             <RotateCcw className="h-3.5 w-3.5" />
-            Show All {products.length} Products
+            Show All {safeProducts.length} Products
           </button>
         </div>
       ) : (

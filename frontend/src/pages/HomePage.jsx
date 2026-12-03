@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { apiRequest } from '../lib/api';
@@ -6,17 +6,19 @@ import { useQuote } from '../context/QuoteContext';
 import SeoHead from '../components/SeoHead';
 import Hero from '../components/Hero';
 import TrustMarquee from '../components/TrustMarquee';
-import WhyNeutrazine from '../components/WhyNeutrazine';
-import ProductCatalog from '../components/ProductCatalog';
-import QuoteCalculator from '../components/QuoteCalculator';
-import ProcessStepper from '../components/ProcessStepper';
-import FarmAndQuality from '../components/FarmAndQuality';
-import ExportCorridorMap from '../components/ExportCorridorMap';
-import HomeBlogsSection from '../components/HomeBlogsSection';
-import TestimonialsCarousel from '../components/TestimonialsCarousel';
-import FaqAccordion from '../components/FaqAccordion';
-import EnquiryForm from '../components/EnquiryForm';
-import Footer from '../components/Footer';
+
+const WhyNeutrazine = lazy(() => import('../components/WhyNeutrazine'));
+const ProductCatalog = lazy(() => import('../components/ProductCatalog'));
+const QuoteCalculator = lazy(() => import('../components/QuoteCalculator'));
+const ProcessStepper = lazy(() => import('../components/ProcessStepper'));
+const FarmAndQuality = lazy(() => import('../components/FarmAndQuality'));
+const ExportCorridorMap = lazy(() => import('../components/ExportCorridorMap'));
+const HomeBlogsSection = lazy(() => import('../components/HomeBlogsSection'));
+const TestimonialsCarousel = lazy(() => import('../components/TestimonialsCarousel'));
+const FaqAccordion = lazy(() => import('../components/FaqAccordion'));
+const EnquiryForm = lazy(() => import('../components/EnquiryForm'));
+const SmartFobBanner = lazy(() => import('../components/SmartFobBanner'));
+const Footer = lazy(() => import('../components/Footer'));
 
 export default function HomePage() {
   const { siteConfig } = useQuote();
@@ -90,37 +92,41 @@ export default function HomePage() {
       />
       <Hero />
       <TrustMarquee />
-      <WhyNeutrazine />
-      <ProductCatalog products={products} loading={loadingProducts} />
-      <div className="mx-auto max-w-7xl px-4 pb-6 text-center sm:px-6 lg:px-8">
-        <Link
-          to="/products"
-          className="inline-flex items-center gap-2 rounded-full border border-forest/20 bg-white px-6 py-3 font-heading text-xs font-extrabold text-forest shadow-sm transition hover:border-leaf hover:text-leaf"
-        >
-          Open Dedicated Catalogue &amp; Compare Matrix
-          <ArrowRight className="h-4 w-4" />
-        </Link>
-      </div>
-      <QuoteCalculator products={products} />
-      <div className="mx-auto max-w-7xl px-4 pb-10 text-center sm:px-6 lg:px-8">
-        <Link
-          to="/bulk-quote"
-          className="inline-flex items-center gap-2 rounded-full bg-forest px-6 py-3 font-heading text-xs font-extrabold text-white shadow-soft transition hover:bg-forest-light"
-        >
-          Open Customs Duty Estimator &amp; Custom OEM Blend Builder
-          <ArrowRight className="h-4 w-4" />
-        </Link>
-      </div>
-      <ProcessStepper />
-      <FarmAndQuality />
-      <section className="mx-auto max-w-7xl px-4 pb-8 sm:px-6 lg:px-8">
-        <ExportCorridorMap />
-      </section>
-      <HomeBlogsSection blogs={blogs} />
-      <TestimonialsCarousel />
-      <FaqAccordion />
-      <EnquiryForm products={products} />
-      <Footer latestBlogs={blogs} />
+
+      <Suspense fallback={<div className="py-12 text-center text-xs font-bold text-forest">Loading catalogue...</div>}>
+        <WhyNeutrazine />
+        <ProductCatalog products={products} loading={loadingProducts} />
+        <div className="mx-auto max-w-7xl px-4 pb-6 text-center sm:px-6 lg:px-8">
+          <Link
+            to="/products"
+            className="inline-flex items-center gap-2 rounded-full border border-forest/20 bg-white px-6 py-3 font-heading text-xs font-extrabold text-forest shadow-sm transition hover:border-leaf hover:text-leaf"
+          >
+            Open Dedicated Catalogue &amp; Compare Matrix
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+        <QuoteCalculator products={products} />
+        <div className="mx-auto max-w-7xl px-4 pb-10 text-center sm:px-6 lg:px-8">
+          <Link
+            to="/bulk-quote"
+            className="inline-flex items-center gap-2 rounded-full bg-forest px-6 py-3 font-heading text-xs font-extrabold text-white shadow-soft transition hover:bg-forest-light"
+          >
+            Open Customs Duty Estimator &amp; Custom OEM Blend Builder
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+        <ProcessStepper />
+        <FarmAndQuality />
+        <section className="mx-auto max-w-7xl px-4 pb-8 sm:px-6 lg:px-8">
+          <ExportCorridorMap />
+        </section>
+        <HomeBlogsSection blogs={blogs} />
+        <TestimonialsCarousel />
+        <FaqAccordion />
+        <EnquiryForm products={products} />
+        <SmartFobBanner />
+        <Footer latestBlogs={blogs} />
+      </Suspense>
     </main>
   );
 }

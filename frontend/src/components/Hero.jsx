@@ -1,12 +1,10 @@
 import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
 import {
   ArrowRight,
   Award,
   CheckCircle2,
   Droplets,
   Leaf,
-  Package,
   Scale,
   Sparkles,
   Utensils,
@@ -15,30 +13,24 @@ import { useQuote } from '../context/QuoteContext';
 import SmartImage from './SmartImage';
 
 function AnimatedCounter({ target, suffix = '', label }) {
-  const [count, setCount] = useState(0);
+  const [count, setCount] = useState(target);
 
   useEffect(() => {
-    let start = 0;
-    const duration = 1200;
-    const stepMs = 20;
-    const steps = Math.ceil(duration / stepMs);
-    const inc = target / steps;
-
+    let start = Math.floor(target * 0.7);
     const timer = setInterval(() => {
-      start += inc;
+      start += Math.max(1, Math.ceil((target - start) / 4));
       if (start >= target) {
         setCount(target);
         clearInterval(timer);
       } else {
-        setCount(Math.floor(start));
+        setCount(start);
       }
-    }, stepMs);
-
+    }, 30);
     return () => clearInterval(timer);
   }, [target]);
 
   return (
-    <div className="rounded-2xl border border-white/15 bg-white/10 px-4 py-3 backdrop-blur-sm">
+    <div className="rounded-2xl border border-white/15 bg-white/10 px-4 py-3">
       <div className="font-heading text-2xl font-extrabold text-white sm:text-3xl">
         {count}
         <span className="text-harvest">{suffix}</span>
@@ -87,7 +79,7 @@ const YIELD_PRESETS = [
 ];
 
 export default function Hero() {
-  const { t, setSampleModalOpen } = useQuote();
+  const { t } = useQuote();
   const [grams, setGrams] = useState(100);
   const [selectedPresetIdx, setSelectedPresetIdx] = useState(0);
 
@@ -106,99 +98,79 @@ export default function Hero() {
       id="home"
       className="relative overflow-hidden bg-gradient-to-br from-forest via-forest-dark to-[#062219] text-white"
     >
-      <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-leaf/20 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-32 -left-24 h-96 w-96 rounded-full bg-harvest/20 blur-3xl" />
+      <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-leaf/20 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-harvest/20 blur-3xl" />
 
-      <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
-        <div className="grid items-center gap-12 lg:grid-cols-12">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="lg:col-span-7"
-          >
+      <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
+        <div className="grid items-center gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            {/* 1. What We Do */}
             <div className="inline-flex items-center gap-2 rounded-full border border-leaf/40 bg-leaf/15 px-4 py-1.5 text-xs font-semibold text-cream">
               <Sparkles className="h-3.5 w-3.5 text-harvest" />
               <span>{t('heroTagline')}</span>
             </div>
 
-            <h1 className="mt-5 font-heading text-3xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-[3.3rem]">
+            <h1 className="mt-4 font-heading text-3xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-[3.2rem]">
               {t('heroTitlePrefix')}{' '}
               <span className="text-harvest">{t('heroTitleHighlight')}</span>{' '}
               {t('heroTitleSuffix')}
             </h1>
 
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-cream/85 sm:text-lg">
+            {/* 2. Why Us */}
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-cream/90 sm:text-lg">
               {t('heroSubtext')}
             </p>
 
-            <div className="mt-6 flex flex-wrap gap-2.5">
+            <div className="mt-5 flex flex-wrap gap-2">
               {[
                 { icon: Leaf, text: 'USDA & EU Organic Ready' },
-                { icon: CheckCircle2, text: 'EtO-Free • Steam Sterilized' },
-                { icon: Award, text: 'FSSAI • HACCP • Heavy Metal Tested' },
+                { icon: CheckCircle2, text: 'EtO-Free • Shade-Dried <42°C' },
+                { icon: Award, text: 'Direct Factory Rates (25 kg to 20ft FCL)' },
               ].map((badge) => (
                 <span
                   key={badge.text}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-cream backdrop-blur-sm"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-semibold text-cream"
                 >
-                  <badge.icon className="h-3.5 w-3.5 text-leaf" />
+                  <badge.icon className="h-3.5 w-3.5 text-harvest" />
                   {badge.text}
                 </span>
               ))}
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
-              <button
-                type="button"
-                onClick={() => scrollTo('products')}
-                className="inline-flex items-center gap-2 rounded-full bg-harvest px-6 py-3.5 font-heading text-sm font-bold text-white shadow-elevated transition hover:-translate-y-0.5 hover:bg-harvest-dark"
-              >
-                {t('ctaExplore')}
-                <ArrowRight className="h-4 w-4" />
-              </button>
+            {/* 3. Single Clear Primary CTA */}
+            <div className="mt-7">
               <button
                 type="button"
                 onClick={() => scrollTo('bulk-quote')}
-                className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-6 py-3.5 font-heading text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white/20"
+                className="inline-flex min-h-[54px] w-full items-center justify-center gap-2.5 rounded-full bg-harvest px-8 py-3.5 font-heading text-base font-extrabold text-white shadow-elevated transition hover:bg-harvest-dark sm:w-auto"
               >
                 {t('ctaQuote')}
-              </button>
-              <button
-                type="button"
-                onClick={() => setSampleModalOpen(true)}
-                className="inline-flex items-center gap-2 rounded-full border border-leaf/50 bg-leaf/20 px-5 py-3.5 font-heading text-xs font-extrabold text-cream transition hover:bg-leaf"
-              >
-                <Package className="h-4 w-4" />
-                {t('ctaSampleKit')}
+                <ArrowRight className="h-5 w-5" />
               </button>
             </div>
 
-            <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
               <AnimatedCounter target={24} suffix="M" label="Botanical Shelf Life" />
               <AnimatedCounter target={40} suffix="+" label="Organic & Superfood SKUs" />
               <AnimatedCounter target={500} suffix="+" label="Global B2B Buyers" />
               <AnimatedCounter target={18} suffix="+" label="Export Destinations" />
             </div>
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.15 }}
-            className="space-y-5 lg:col-span-5"
-          >
+          <div className="space-y-5 lg:col-span-5">
             <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-white shadow-elevated">
               <SmartImage
-                src="/images/nutragen-flyer.jpg"
-                alt="NutraGen Agro Organic Moringa Capsules, Moringa Leaf Powder, Ashwagandha Powder and Safed Musli Powder"
+                src="/images/nutrogen-flyer.webp"
+                alt="NutroGen Agro Organic Moringa Capsules, Moringa Leaf Powder, Ashwagandha Powder and Safed Musli Powder"
                 eager
-                className="h-64 w-full object-cover object-center sm:h-72"
+                width={960}
+                height={600}
+                className="aspect-[16/10] w-full object-cover object-center"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-forest-dark/90 via-transparent to-transparent" />
               <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs">
                 <span className="rounded-full bg-leaf px-3 py-1 font-bold text-white">
-                  NutraGen Agro • From Farm to Wellness
+                  NutroGen Agro • From Farm to Wellness
                 </span>
                 <span className="rounded-full bg-cream/95 px-3 py-1 font-bold text-forest">
                   Bulk &amp; 200g Retail
@@ -259,7 +231,7 @@ export default function Hero() {
                 <div className="rounded-2xl bg-white p-3 shadow-sm">
                   <div className="flex items-center gap-1 text-[11px] font-semibold text-charcoal-muted">
                     <Scale className="h-3.5 w-3.5 text-leaf" />
-                    Fresh Herb Equiv.
+                    Fresh Equiv.
                   </div>
                   <div className="mt-1 font-heading text-base font-extrabold text-forest">
                     ~{freshEquivalent}g
@@ -290,7 +262,7 @@ export default function Hero() {
                 <span className="text-leaf">{preset.bioActive}</span>
               </p>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

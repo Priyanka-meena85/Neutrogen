@@ -58,9 +58,9 @@ export async function resolvePageMeta(urlPath) {
   const cleanPath = urlPath.split('?')[0].replace(/\/$/, '') || '/';
   const settings = await db.seoSettings.findOne({ key: 'global' });
 
-  let title = settings?.siteTitle || 'Neutrazine Agrotec Private Limited (NutraGen Agro)';
+  let title = settings?.siteTitle || 'Neutrazine Agrotec Private Limited (NutroGen Agro)';
   let description = settings?.siteDescription || 'Preserving Nature. Delivering Quality.';
-  let ogImage = settings?.defaultOgImage || `${env.siteUrl}/images/nutragen-flyer.jpg`;
+  let ogImage = settings?.defaultOgImage || `${env.siteUrl}/images/nutrogen-flyer.webp`;
   if (ogImage.startsWith('/')) {
     ogImage = `${env.siteUrl}${ogImage}`;
   }
@@ -135,7 +135,7 @@ export async function ssrHtmlMiddleware(req, res, next) {
       .replace(
         '</head>',
         `<meta property="og:type" content="website" />
-<meta property="og:site_name" content="Neutrazine Agrotec (NutraGen Agro)" />
+<meta property="og:site_name" content="Neutrazine Agrotec (NutroGen Agro)" />
 <meta property="og:title" content="${escapeHtml(meta.title)}" />
 <meta property="og:description" content="${escapeHtml(meta.description)}" />
 <meta property="og:image" content="${escapeHtml(meta.ogImage)}" />

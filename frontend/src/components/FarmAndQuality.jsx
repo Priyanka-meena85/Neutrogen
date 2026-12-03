@@ -79,7 +79,7 @@ export default function FarmAndQuality() {
         <div className="lg:col-span-6">
           <div className="relative overflow-hidden rounded-3xl">
             <SmartImage
-              src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1000&q=85"
+              src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=680&fm=webp&q=72"
               alt="Certified organic farms cultivating Moringa and Ashwagandha for Neutrazine Agrotec"
               className="h-72 w-full object-cover sm:h-96"
             />

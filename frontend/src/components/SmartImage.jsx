@@ -12,8 +12,6 @@ const FALLBACK_SVG =
         </linearGradient>
       </defs>
       <rect width="800" height="560" fill="url(#g)"/>
-      <circle cx="660" cy="110" r="140" fill="#FF7A1A" fill-opacity="0.18"/>
-      <circle cx="140" cy="460" r="170" fill="#FFF8EC" fill-opacity="0.08"/>
       <text x="50%" y="48%" text-anchor="middle" fill="#FFF8EC" font-family="sans-serif" font-weight="700" font-size="30">NEUTRAZINE AGROTEC</text>
       <text x="50%" y="56%" text-anchor="middle" fill="#FF7A1A" font-family="sans-serif" font-weight="600" font-size="18">Preserving Nature. Delivering Quality.</text>
     </svg>`
@@ -24,15 +22,20 @@ export default function SmartImage({
   alt,
   className = '',
   eager = false,
+  width,
+  height,
 }) {
   const [imgSrc, setImgSrc] = useState(src || FALLBACK_SVG);
 
   return (
     <img
       src={imgSrc}
-      alt={alt || 'Neutrazine Agrotec dehydrated ingredient'}
+      alt={alt || 'Neutrazine Agrotec organic ingredient'}
       loading={eager ? 'eager' : 'lazy'}
+      fetchpriority={eager ? 'high' : 'low'}
       decoding="async"
+      width={width}
+      height={height}
       onError={() => {
         if (imgSrc !== FALLBACK_SVG) setImgSrc(FALLBACK_SVG);
       }}

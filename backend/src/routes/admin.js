@@ -18,6 +18,7 @@ import {
   normalizeRole,
   requireAdmin,
   requireRole,
+  resolveAdminFromRequest,
   setAuthCookie,
   signAdminMfaChallenge,
   signAdminToken,
@@ -194,6 +195,16 @@ router.post('/login/mfa', authRateLimiter, async (req, res, next) => {
 router.post('/logout', (_req, res) => {
   clearAuthCookie(res, 'nz_admin_token');
   res.json({ ok: true });
+});
+
+router.get('/session', async (req, res) => {
+  try {
+    const admin = await resolveAdminFromRequest(req);
+    if (!admin) return res.json({ authenticated: false, admin: null });
+    return res.json({ authenticated: true, admin });
+  } catch {
+    return res.json({ authenticated: false, admin: null });
+  }
 });
 
 // All routes below require valid Admin JWT (Bearer or HttpOnly cookie)

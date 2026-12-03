@@ -169,8 +169,12 @@ export default function AdminPage() {
 
   useEffect(() => {
     clearLegacyStoredTokens();
-    apiRequest('/api/admin/me', { token })
+    apiRequest('/api/admin/session', { token })
       .then((res) => {
+        if (!res?.authenticated || !res?.admin) {
+          setAdmin(null);
+          return null;
+        }
         setAdmin(res.admin);
         return loadAllAdminData(token, res.admin.role);
       })

@@ -20,7 +20,7 @@ const PROCESS_STEPS = [
     short: 'NPOP & USDA Farms',
     icon: Sprout,
     metric: '100% Certified Organic',
-    image: 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1000&q=80',
+    image: 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=680&fm=webp&q=72',
     alt: 'NPOP and USDA Organic contract farms growing Moringa and Ashwagandha',
     details:
       'Direct contracts with regenerative organic grower clusters in Tamil Nadu (Moringa), Neemuch (Nagori Ashwagandha), and Meghalaya (Lakadong Turmeric) with zero synthetic pesticides.',
@@ -32,7 +32,7 @@ const PROCESS_STEPS = [
     short: 'Ozone & De-Stoning',
     icon: Droplets,
     metric: 'SS-304 Sanitary Line',
-    image: 'https://images.unsplash.com/photo-1557844352-761f2565b576?auto=format&fit=crop&w=1000&q=80',
+    image: 'https://images.unsplash.com/photo-1557844352-761f2565b576?auto=format&fit=crop&w=680&fm=webp&q=72',
     alt: 'Triple stage washing and botanical sorting line',
     details:
       'Leaves and roots pass through air-agitated bubble washers, de-stoners, and ozone-sanitized rinse stages to remove soil, dust, and surface microbes.',
@@ -44,7 +44,7 @@ const PROCESS_STEPS = [
     short: '38°C–58°C Dehydration',
     icon: Factory,
     metric: 'Max Chlorophyll & Actives',
-    image: 'https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=1000&q=80',
+    image: 'https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=680&fm=webp&q=72',
     alt: 'Low temperature dehydration protecting chlorophyll and Withanolides',
     details:
       'Dehumidified enclosed chambers gently dry Moringa below 42°C and roots below 58°C—preserving emerald color, Vitamin C, Withanolides, and Curcuminoids.',
@@ -56,7 +56,7 @@ const PROCESS_STEPS = [
     short: '100% EtO-Free',
     icon: ShieldCheck,
     metric: 'EU & USP Microbial Safe',
-    image: 'https://images.unsplash.com/photo-1559203206-dc1d3857ec33?auto=format&fit=crop&w=1000&q=80',
+    image: 'https://images.unsplash.com/photo-1559203206-dc1d3857ec33?auto=format&fit=crop&w=680&fm=webp&q=72',
     alt: 'EtO-free superheated steam sterilization for organic botanicals',
     details:
       'Validated superheated steam treatment brings Total Plate Count, yeast, and mold within strict EU Ph.Eur. and US FDA limits—with zero Ethylene Oxide or irradiation.',
@@ -68,7 +68,7 @@ const PROCESS_STEPS = [
     short: '80–120 Mesh Sieving',
     icon: Layers,
     metric: 'Free-Flowing Micro Powder',
-    image: 'https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=1000&q=80',
+    image: 'https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=680&fm=webp&q=72',
     alt: 'Cool air-swept milling and vibro-sieving of organic botanicals',
     details:
       'Temperature-controlled air-swept mills and multi-deck vibro-sifters produce ultra-fine 80 to 120 mesh powders that blend effortlessly in capsules, drinks, and bars.',
@@ -80,7 +80,7 @@ const PROCESS_STEPS = [
     short: 'Potency & Heavy Metals',
     icon: FlaskConical,
     metric: 'NABL Accredited COA',
-    image: 'https://images.unsplash.com/photo-1557844352-761f2565b576?auto=format&fit=crop&w=1000&q=80',
+    image: 'https://images.unsplash.com/photo-1557844352-761f2565b576?auto=format&fit=crop&w=680&fm=webp&q=72',
     alt: 'Botanical laboratory testing potency, heavy metals, and microbiology',
     details:
       'Every lot is audited for active assays (Withanolides, Curcumin), Lead/Cadmium/Arsenic/Mercury via ICP-MS, aflatoxins, and moisture before dispatch clearance.',
@@ -92,7 +92,7 @@ const PROCESS_STEPS = [
     short: '24M Potency Shield',
     icon: PackageCheck,
     metric: '25kg Bulk & OEM Packs',
-    image: 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1000&q=80',
+    image: 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=680&fm=webp&q=72',
     alt: 'Nitrogen flushed opaque export packaging for organic powders',
     details:
       'Sealed inside 80-micron opaque food-grade LDPE liners with nitrogen flushing inside 5-ply export cartons or retail private-label stand-up pouches.',
@@ -104,7 +104,7 @@ const PROCESS_STEPS = [
     short: 'TRACES TC & Phytosanitary',
     icon: Truck,
     metric: '18+ Countries Served',
-    image: 'https://images.unsplash.com/photo-1559203206-dc1d3857ec33?auto=format&fit=crop&w=1000&q=80',
+    image: 'https://images.unsplash.com/photo-1559203206-dc1d3857ec33?auto=format&fit=crop&w=680&fm=webp&q=72',
     alt: 'ISPM-15 palletized export containers ready for international dispatch',
     details:
       'Full export clearance from Nhava Sheva Port or Mumbai Air Cargo with EU TRACES Transaction Certificates, USDA NOP docs, Phytosanitary, and Certificate of Origin.',

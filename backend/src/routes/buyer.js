@@ -10,6 +10,7 @@ import {
 import {
   clearAuthCookie,
   requireBuyer,
+  resolveBuyerFromRequest,
   setAuthCookie,
   signBuyerToken,
 } from '../middleware/auth.js';
@@ -106,6 +107,16 @@ router.post('/login', authRateLimiter, async (req, res, next) => {
 router.post('/logout', (_req, res) => {
   clearAuthCookie(res, 'nz_buyer_token');
   res.json({ ok: true });
+});
+
+router.get('/session', async (req, res) => {
+  try {
+    const buyer = await resolveBuyerFromRequest(req);
+    if (!buyer) return res.json({ authenticated: false, buyer: null });
+    return res.json({ authenticated: true, buyer });
+  } catch {
+    return res.json({ authenticated: false, buyer: null });
+  }
 });
 
 router.get('/me', requireBuyer, (req, res) => {

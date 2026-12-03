@@ -6,7 +6,7 @@ export default function GlobalSeoPanel({ initialSeo, token, onUpdated }) {
   const [form, setForm] = useState({
     siteTitle: initialSeo?.siteTitle || '',
     siteDescription: initialSeo?.siteDescription || '',
-    defaultOgImage: initialSeo?.defaultOgImage || '/images/nutragen-flyer.jpg',
+    defaultOgImage: initialSeo?.defaultOgImage || '/images/nutrogen-flyer.webp',
     googleAnalyticsId: initialSeo?.googleAnalyticsId || '',
     gscVerificationCode: initialSeo?.gscVerificationCode || '',
     bingVerificationCode: initialSeo?.bingVerificationCode || '',
@@ -110,7 +110,7 @@ export default function GlobalSeoPanel({ initialSeo, token, onUpdated }) {
             2. Live /llms.txt AI Discovery Endpoint
           </p>
           <p className="mt-1 text-charcoal-muted">
-            <code>/llms.txt</code> provides clean markdown summaries of NutraGen products &amp; compliance pages
+            <code>/llms.txt</code> provides clean markdown summaries of NutroGen products &amp; compliance pages
             to help AI tools parse your business accurately (proposed standard — not a guaranteed ranking trick).
           </p>
         </div>
@@ -139,7 +139,7 @@ export default function GlobalSeoPanel({ initialSeo, token, onUpdated }) {
           <input
             value={form.defaultOgImage}
             onChange={(e) => setForm({ ...form, defaultOgImage: e.target.value })}
-            placeholder="/images/nutragen-flyer.jpg"
+            placeholder="/images/nutrogen-flyer.webp"
             className="mt-1 w-full rounded-xl border border-forest/15 bg-cream/40 px-3.5 py-2.5 text-xs outline-none focus:border-leaf"
           />
         </div>

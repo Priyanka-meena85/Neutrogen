@@ -34,7 +34,7 @@ export function QuoteProvider({ children }) {
   });
 
   const [siteConfig, setSiteConfig] = useState({
-    siteTitle: 'Neutrazine Agrotec Private Limited (NutraGen Agro) | Organic Moringa, Ashwagandha & Safed Musli',
+    siteTitle: 'Neutrazine Agrotec Private Limited (NutroGen Agro) | Organic Moringa, Ashwagandha & Safed Musli',
     siteDescription:
       'Preserving Nature. Delivering Quality. From Farm to Wellness. Certified Indian manufacturer & exporter of Organic Moringa Capsules, Moringa Leaf Powder, Ashwagandha Powder & Safed Musli Powder.',
     defaultOgImage: '',

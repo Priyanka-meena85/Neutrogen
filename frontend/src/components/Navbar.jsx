@@ -129,7 +129,7 @@ export default function Navbar() {
                 NEUTRAZINE AGROTEC
               </span>
               <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-charcoal-muted">
-                PVT. LTD. • NUTRAGEN AGRO
+                PVT. LTD. • NUTROGEN AGRO
               </span>
             </div>
           </Link>

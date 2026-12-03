@@ -191,7 +191,7 @@ router.get('/seo/public', async (_req, res, next) => {
     res.json({
       siteTitle: settings?.siteTitle || 'Neutrazine Agrotec Private Limited | Organic Botanicals',
       siteDescription: settings?.siteDescription || '',
-      defaultOgImage: settings?.defaultOgImage || '/images/nutragen-flyer.jpg',
+      defaultOgImage: settings?.defaultOgImage || '/images/nutrogen-flyer.webp',
       googleAnalyticsId: settings?.googleAnalyticsId || '',
       gscVerificationCode: settings?.gscVerificationCode || '',
       bingVerificationCode: settings?.bingVerificationCode || '',
@@ -565,7 +565,7 @@ router.post('/sample-kit/checkout', submissionRateLimiter, async (req, res, next
       const formBody = new URLSearchParams({
         mode: 'payment',
         'line_items[0][price_data][currency]': 'usd',
-        'line_items[0][price_data][product_data][name]': `NutraGen Agro 5-SKU R&D Sample Box (${sampleCode})`,
+        'line_items[0][price_data][product_data][name]': `NutroGen Agro 5-SKU R&D Sample Box (${sampleCode})`,
         'line_items[0][price_data][unit_amount]': '9900',
         'line_items[0][quantity]': '1',
         success_url: `${process.env.SITE_URL || 'http://localhost:6472'}/contact?paid=${sampleCode}`,

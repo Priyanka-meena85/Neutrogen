@@ -56,7 +56,14 @@ export default function BuyerPortalPage() {
       .then((res) => setBlogs(res.blogs || []))
       .catch(() => {});
 
-    fetchBuyerData(buyerToken)
+    apiRequest('/api/buyer/session', { token: buyerToken })
+      .then((sess) => {
+        if (!sess?.authenticated) {
+          setBuyer(null);
+          return null;
+        }
+        return fetchBuyerData(buyerToken);
+      })
       .catch(() => {
         setBuyerToken('');
         setBuyer(null);
