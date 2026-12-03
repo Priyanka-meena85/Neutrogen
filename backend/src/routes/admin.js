@@ -1,12 +1,11 @@
 import { Router } from 'express';
 import bcrypt from 'bcryptjs';
 import multer from 'multer';
-import path from 'path';
 import crypto from 'crypto';
 import fs from 'fs';
-import { fileURLToPath } from 'url';
 import { db } from '../db/repository.js';
 import { env } from '../config/env.js';
+import { UPLOAD_DIR, ensureDirSafe } from '../config/paths.js';
 import {
   authRateLimiter,
   clearLoginFailures,
@@ -43,14 +42,6 @@ import {
   slugify,
 } from '../utils/sanitize.js';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const UPLOAD_DIR = path.resolve(__dirname, '../../uploads');
-
-if (!fs.existsSync(UPLOAD_DIR)) {
-  fs.mkdirSync(UPLOAD_DIR, { recursive: true });
-}
-
 const ALLOWED_MIME = new Map([
   ['image/jpeg', '.jpg'],
   ['image/png', '.png'],
@@ -59,7 +50,10 @@ const ALLOWED_MIME = new Map([
 
 const upload = multer({
   storage: multer.diskStorage({
-    destination: (_req, _file, cb) => cb(null, UPLOAD_DIR),
+    destination: (_req, _file, cb) => {
+      ensureDirSafe(UPLOAD_DIR);
+      cb(null, UPLOAD_DIR);
+    },
     filename: (_req, file, cb) => {
       const ext = ALLOWED_MIME.get(file.mimetype) || '.jpg';
       cb(null, `nz-${crypto.randomBytes(12).toString('hex')}${ext}`);

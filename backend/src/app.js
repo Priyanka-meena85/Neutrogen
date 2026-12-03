@@ -1,7 +1,6 @@
 import express from 'express';
 import compression from 'compression';
-import path from 'path';
-import { fileURLToPath } from 'url';
+import { UPLOAD_DIR, ensureDirSafe } from './config/paths.js';
 import {
   corsMiddleware,
   csrfProtection,
@@ -16,9 +15,6 @@ import adminRoutes from './routes/admin.js';
 import buyerRoutes from './routes/buyer.js';
 import seoRoutes from './routes/seo.js';
 import { ssrHtmlMiddleware } from './routes/ssrMeta.js';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 
 export function createApp() {
   const app = express();
@@ -50,6 +46,7 @@ export function createApp() {
   });
 
   // Serve uploaded blog/product images safely with nosniff + restricted CSP
+  ensureDirSafe(UPLOAD_DIR);
   app.use(
     '/uploads',
     (_req, res, next) => {
@@ -57,7 +54,7 @@ export function createApp() {
       res.setHeader('Content-Security-Policy', "default-src 'none'; img-src 'self'; sandbox");
       next();
     },
-    express.static(path.resolve(__dirname, '../uploads'), {
+    express.static(UPLOAD_DIR, {
       maxAge: '7d',
       fallthrough: true,
     })

@@ -1,0 +1,21 @@
+{
+  "name": "nutrogen-agrotec-platform",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "NutroGen Agro (Neutrazine Agrotec Pvt. Ltd.) — Full-Stack B2B Botanical Export & OEM Platform",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev:backend": "npm --workspace=backend run dev",
+    "dev:frontend": "npm --workspace=frontend run dev",
+    "build": "npm --workspace=frontend run build",
+    "start": "npm --workspace=backend run start",
+    "test": "npm --workspace=backend run test"
+  }
+}

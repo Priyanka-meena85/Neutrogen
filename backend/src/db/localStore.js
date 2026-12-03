@@ -1,11 +1,8 @@
 import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
-import { fileURLToPath } from 'url';
+import { DATA_DIR, ensureDirSafe } from '../config/paths.js';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const DATA_DIR = path.resolve(__dirname, '../../data');
 const DB_FILE = path.join(DATA_DIR, 'neutrazine_db.json');
 
 const EMPTY_DB = {
@@ -26,14 +23,12 @@ const EMPTY_DB = {
 let cache = null;
 
 function ensureStore() {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
-  }
-  if (!fs.existsSync(DB_FILE)) {
-    fs.writeFileSync(DB_FILE, JSON.stringify(EMPTY_DB, null, 2), 'utf8');
-  }
   if (!cache) {
     try {
+      ensureDirSafe(DATA_DIR);
+      if (!fs.existsSync(DB_FILE)) {
+        fs.writeFileSync(DB_FILE, JSON.stringify(EMPTY_DB, null, 2), 'utf8');
+      }
       const raw = fs.readFileSync(DB_FILE, 'utf8');
       cache = { ...EMPTY_DB, ...JSON.parse(raw) };
     } catch {
@@ -45,9 +40,14 @@ function ensureStore() {
 
 function persist() {
   if (!cache) return;
-  const tmpFile = `${DB_FILE}.${process.pid}.tmp`;
-  fs.writeFileSync(tmpFile, JSON.stringify(cache, null, 2), 'utf8');
-  fs.renameSync(tmpFile, DB_FILE);
+  try {
+    ensureDirSafe(DATA_DIR);
+    const tmpFile = `${DB_FILE}.${process.pid}.tmp`;
+    fs.writeFileSync(tmpFile, JSON.stringify(cache, null, 2), 'utf8');
+    fs.renameSync(tmpFile, DB_FILE);
+  } catch {
+    // Graceful in-memory fallback if underlying runtime filesystem is read-only
+  }
 }
 
 function matchesFilter(doc, filter = {}) {

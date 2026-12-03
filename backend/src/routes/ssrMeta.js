@@ -1,12 +1,7 @@
 import fs from 'fs';
-import path from 'path';
-import { fileURLToPath } from 'url';
 import { db } from '../db/repository.js';
 import { env } from '../config/env.js';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const DIST_INDEX = path.resolve(__dirname, '../../../frontend/dist/index.html');
+import { DIST_INDEX } from '../config/paths.js';
 
 function escapeHtml(str) {
   return String(str || '')
