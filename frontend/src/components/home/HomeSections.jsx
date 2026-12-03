@@ -5,14 +5,20 @@ import {
   Award,
   BadgeCheck,
   FlaskConical,
+  Gift,
   Globe2,
+  Handshake,
   MessageSquareText,
   PackageCheck,
   Plane,
+  Rocket,
   ShieldCheck,
   Sprout,
+  Tag,
+  Users,
 } from 'lucide-react';
 import { useQuote } from '../../context/QuoteContext';
+import { CATEGORIES, categoryIcon } from '../../lib/categories';
 
 function useInView() {
   const ref = useRef(null);
@@ -62,10 +68,10 @@ function Counter({ target, suffix = '', run }) {
 }
 
 const STATS = [
-  { target: 24, suffix: ' mo', label: 'Ambient shelf life' },
-  { target: 40, suffix: '+', label: 'Organic & superfood SKUs' },
-  { target: 500, suffix: '+', label: 'Global B2B buyers' },
-  { target: 18, suffix: '+', label: 'Export destinations' },
+  { target: CATEGORIES.length, suffix: '', label: 'Ingredient categories' },
+  { target: 24, suffix: '+', label: 'Launch SKUs' },
+  { target: 10, suffix: ' kg', label: 'MOQ from' },
+  { target: 4, suffix: ' hr', label: 'Export desk response' },
 ];
 
 export function HomeStats() {
@@ -82,6 +88,88 @@ export function HomeStats() {
           </div>
         ))}
       </dl>
+    </section>
+  );
+}
+
+export function HomeCategories() {
+  return (
+    <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-2xl text-center">
+        <span className="inline-block rounded-full bg-harvest-light px-4 py-1 text-xs font-bold uppercase tracking-wider text-harvest-dark">The launch range</span>
+        <h2 className="mt-3 font-heading text-3xl font-extrabold text-forest sm:text-4xl">Eight categories, one clean-label source</h2>
+        <p className="mt-3 text-base text-charcoal-muted">Start with the ingredient family you formulate in — every category page has specs, MOQs and buyer FAQs.</p>
+      </div>
+      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {CATEGORIES.map((c) => {
+          const Icon = categoryIcon(c);
+          return (
+            <Link
+              key={c.slug}
+              to={`/category/${c.slug}`}
+              className="group relative overflow-hidden rounded-3xl border border-forest/10 bg-white p-5 shadow-soft transition duration-300 hover:-translate-y-1.5 hover:shadow-elevated"
+            >
+              <span aria-hidden="true" className="bg-gold-gradient absolute inset-x-0 top-0 h-0.5 opacity-0 transition group-hover:opacity-100" />
+              <span className="bg-emerald-rich flex h-12 w-12 items-center justify-center rounded-2xl text-[#F1D98A]">
+                <Icon className="h-6 w-6" />
+              </span>
+              <h3 className="mt-4 font-heading text-base font-extrabold text-forest">{c.name}</h3>
+              <p className="mt-1 text-xs text-charcoal-muted">{c.tagline}</p>
+              <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-leaf transition group-hover:gap-2">
+                Explore <ArrowRight className="h-3.5 w-3.5" />
+              </span>
+            </Link>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+const PERKS = [
+  { icon: Gift, title: 'Launch sample kit', text: 'Evaluate up to 5 SKUs with batch COA, TDS and MSDS before you commit to a bulk order.' },
+  { icon: Tag, title: 'Founding-buyer pricing', text: 'Early partners get locked introductory pricing on their first production orders.' },
+  { icon: Users, title: 'Direct founder-level service', text: 'A small export desk that answers within 4 business hours — no ticket queues.' },
+  { icon: Handshake, title: 'Co-develop your blend', text: 'Private-label, OEM packing and custom blends shaped around your brand.' },
+];
+
+export function HomeLaunch() {
+  const { setSampleModalOpen } = useQuote();
+  return (
+    <section className="px-4 py-6 sm:px-6 lg:px-8">
+      <div className="bg-emerald-rich gold-frame relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] px-6 py-12 text-white shadow-elevated sm:px-12">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-harvest/20 blur-3xl" />
+        <div className="relative grid items-center gap-10 lg:grid-cols-5">
+          <div className="lg:col-span-2">
+            <span className="inline-flex items-center gap-2 rounded-full border border-harvest/50 px-4 py-1 text-[11px] font-bold uppercase tracking-wider text-[#F1D98A]">
+              <Rocket className="h-3.5 w-3.5" /> Founding buyer programme
+            </span>
+            <h2 className="mt-4 font-heading text-3xl font-extrabold sm:text-4xl">Be one of our first partners</h2>
+            <p className="mt-3 text-sm leading-relaxed text-cream/85 sm:text-base">
+              We are just getting started — which means you get our full attention, flexible terms and a say in what we build next.
+            </p>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+              <button type="button" onClick={() => setSampleModalOpen(true)} className="bg-gold-gradient inline-flex items-center justify-center gap-2 rounded-full px-7 py-3 font-heading text-sm font-extrabold text-forest-dark shadow-elevated transition hover:-translate-y-0.5 hover:brightness-110">
+                Request sample kit
+              </button>
+              <Link to="/contact" className="inline-flex items-center justify-center rounded-full border border-white/30 bg-white/5 px-7 py-3 font-heading text-sm font-extrabold text-white hover:bg-white/15">
+                Talk to the export desk
+              </Link>
+            </div>
+          </div>
+          <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-3">
+            {PERKS.map((p) => (
+              <li key={p.title} className="rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-[#F1D98A] ring-1 ring-white/20">
+                  <p.icon className="h-5 w-5" />
+                </span>
+                <h3 className="mt-3 font-heading text-sm font-extrabold">{p.title}</h3>
+                <p className="mt-1 text-xs leading-relaxed text-cream/80">{p.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </section>
   );
 }

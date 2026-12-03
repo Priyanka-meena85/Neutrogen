@@ -103,7 +103,7 @@ const PROCESS_STEPS = [
     title: 'Global Air & Sea Export',
     short: 'TRACES TC & Phytosanitary',
     icon: Truck,
-    metric: '18+ Countries Served',
+    metric: 'Export-Ready Documents',
     image: 'https://images.unsplash.com/photo-1559203206-dc1d3857ec33?auto=format&fit=crop&w=680&fm=webp&q=72',
     alt: 'ISPM-15 palletized export containers ready for international dispatch',
     details:

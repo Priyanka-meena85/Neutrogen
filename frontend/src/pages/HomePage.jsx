@@ -6,7 +6,8 @@ import { useQuote } from '../context/QuoteContext';
 import SeoHead from '../components/SeoHead';
 import Hero from '../components/Hero';
 import TrustMarquee from '../components/TrustMarquee';
-import { HomeCertifications, HomeClosingCta, HomeJourney, HomeStats } from '../components/home/HomeSections';
+import { HomeCategories, HomeCertifications, HomeClosingCta, HomeJourney, HomeLaunch, HomeStats } from '../components/home/HomeSections';
+import YieldCalculator from '../components/home/YieldCalculator';
 
 const WhyNeutrazine = lazy(() => import('../components/WhyNeutrazine'));
 const ProductCatalog = lazy(() => import('../components/ProductCatalog'));
@@ -15,7 +16,6 @@ const ProcessStepper = lazy(() => import('../components/ProcessStepper'));
 const FarmAndQuality = lazy(() => import('../components/FarmAndQuality'));
 const ExportCorridorMap = lazy(() => import('../components/ExportCorridorMap'));
 const HomeBlogsSection = lazy(() => import('../components/HomeBlogsSection'));
-const TestimonialsCarousel = lazy(() => import('../components/TestimonialsCarousel'));
 const FaqAccordion = lazy(() => import('../components/FaqAccordion'));
 const EnquiryForm = lazy(() => import('../components/EnquiryForm'));
 const SmartFobBanner = lazy(() => import('../components/SmartFobBanner'));
@@ -94,6 +94,8 @@ export default function HomePage() {
       <Hero />
       <TrustMarquee />
       <HomeStats />
+      <HomeCategories />
+      <HomeLaunch />
 
       <Suspense fallback={<div className="py-12 text-center text-xs font-bold text-forest">Loading catalogue...</div>}>
         <WhyNeutrazine />
@@ -108,6 +110,7 @@ export default function HomePage() {
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
+        <YieldCalculator />
         <QuoteCalculator products={products} />
         <div className="mx-auto max-w-7xl px-4 pb-10 text-center sm:px-6 lg:px-8">
           <Link
@@ -125,7 +128,6 @@ export default function HomePage() {
           <ExportCorridorMap />
         </section>
         <HomeBlogsSection blogs={blogs} />
-        <TestimonialsCarousel />
         <FaqAccordion />
         <EnquiryForm products={products} />
         <HomeClosingCta />

@@ -67,7 +67,7 @@ export default function CategoriesPage() {
           { label: 'Categories', value: CATEGORIES.length },
           { label: 'Export SKUs', value: products.length ? `${products.length}+` : '24+' },
           { label: 'MOQ from', value: '10 kg' },
-          { label: 'Ships to', value: '18+ countries' },
+          { label: 'Export to', value: 'USA • EU • GCC' },
         ]}
       />
 
