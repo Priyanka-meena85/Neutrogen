@@ -1,3 +1,5 @@
+import { getTurnstileToken, turnstileEnabled } from './turnstile';
+
 const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
 
 export function getApiUrl(path) {
@@ -45,11 +47,22 @@ export async function apiRequest(path, options = {}) {
     }
   }
 
+  // Public lead forms get a Turnstile token (no-op unless VITE_TURNSTILE_SITE_KEY is set).
+  let payload = body;
+  const isPublicSubmission =
+    upperMethod === 'POST' &&
+    !isFormData &&
+    body &&
+    /^\/api\/(enquiry|quote|sample-kit|plant-tour|custom-blend|resources\/request)$/.test(path);
+  if (isPublicSubmission && turnstileEnabled) {
+    payload = { ...body, turnstileToken: await getTurnstileToken() };
+  }
+
   const res = await fetch(getApiUrl(path), {
     method: upperMethod,
     headers,
     credentials: 'include',
-    body: body ? (isFormData ? body : JSON.stringify(body)) : undefined,
+    body: payload ? (isFormData ? payload : JSON.stringify(payload)) : undefined,
   });
 
   const contentType = res.headers.get('content-type') || '';

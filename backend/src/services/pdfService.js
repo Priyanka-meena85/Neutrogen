@@ -3,8 +3,8 @@ import { formatCurrencyAmount } from './fxService.js';
 
 const BRAND = {
   forest: '#0B3D2E',
-  leaf: '#2E9E5B',
-  harvest: '#FF7A1A',
+  leaf: '#2A8F65',
+  harvest: '#D4AF37',
   text: '#111111',
   muted: '#4A5550',
 };
@@ -249,6 +249,50 @@ export function streamCompliancePdf(res, docInfo) {
     .text(
       'Note: Official signed Transaction Certificates (TC), Batch COAs, and Phytosanitary Certificates are issued per commercial invoice / container lot.'
     );
+
+  drawFooter(doc);
+  doc.end();
+}
+
+/** Branded product catalogue (all categories). Prices are intentionally "on request". */
+export function streamCatalogPdf(res, products = []) {
+  const doc = new PDFDocument({ size: 'A4', margin: 48 });
+  res.setHeader('Content-Type', 'application/pdf');
+  res.setHeader('Content-Disposition', 'attachment; filename="Neutrazine-Export-Catalogue.pdf"');
+  doc.pipe(res);
+
+  drawHeader(doc, 'EXPORT PRODUCT CATALOGUE • ORGANIC BOTANICALS, EXTRACTS, SPICES, TEAS & SEEDS');
+  doc.fillColor(BRAND.text).font('Helvetica').fontSize(10).text(
+    'Batch COA, TDS and export documents (TRACES TC, Phytosanitary, COO) are provided with every order. Request pricing and private-label options from our export desk. Specifications are typical values; confirm against the batch COA.'
+  );
+  doc.moveDown(1);
+
+  const byCategory = new Map();
+  for (const p of products) {
+    if (!byCategory.has(p.category)) byCategory.set(p.category, []);
+    byCategory.get(p.category).push(p);
+  }
+
+  for (const [category, items] of byCategory) {
+    if (doc.y > doc.page.height - 140) doc.addPage();
+    doc.fillColor(BRAND.forest).font('Helvetica-Bold').fontSize(14).text(category);
+    doc.moveDown(0.3);
+    for (const p of items) {
+      if (doc.y > doc.page.height - 100) doc.addPage();
+      const y = doc.y;
+      doc.rect(48, y, doc.page.width - 96, 34).fill('#F2F6F4');
+      doc.fillColor(BRAND.forest).font('Helvetica-Bold').fontSize(10).text(p.name, 56, y + 5, { width: 250 });
+      doc.fillColor(BRAND.muted).font('Helvetica').fontSize(8).text(
+        `${p.form || ''} • MOQ ${p.moqKg} kg • Shelf life ${p.shelfLife || '—'}`,
+        56,
+        y + 20,
+        { width: 300 }
+      );
+      doc.fillColor(BRAND.harvest).font('Helvetica-Bold').fontSize(9).text('Price on request', 400, y + 12, { width: 140, align: 'right' });
+      doc.y = y + 38;
+    }
+    doc.moveDown(0.6);
+  }
 
   drawFooter(doc);
   doc.end();

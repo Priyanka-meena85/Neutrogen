@@ -5,6 +5,7 @@ import { apiRequest } from '../lib/api';
 import { useQuote } from '../context/QuoteContext';
 import SeoHead from '../components/SeoHead';
 import PageHero from '../components/PageHero';
+import { RegistrationsStrip } from '../components/TrustDocs';
 import Footer from '../components/Footer';
 
 const VALUES = [
@@ -72,6 +73,8 @@ export default function AboutPage() {
           ))}
         </div>
       </section>
+
+      <RegistrationsStrip />
 
       <section className="bg-cream-warm/60 py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

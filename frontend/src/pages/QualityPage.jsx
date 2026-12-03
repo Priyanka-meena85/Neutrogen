@@ -7,6 +7,7 @@ import TrustStrip from '../components/inner/TrustStrip';
 import QualityVault from '../components/inner/QualityVault';
 import FarmAndQuality from '../components/FarmAndQuality';
 import ExportCorridorMap from '../components/ExportCorridorMap';
+import { CatalogueDownload, RegistrationsStrip } from '../components/TrustDocs';
 import Footer from '../components/Footer';
 
 export default function QualityPage() {
@@ -41,8 +42,10 @@ export default function QualityPage() {
       />
       <TrustStrip />
 
+      <RegistrationsStrip />
       <QualityVault />
       <FarmAndQuality />
+      <CatalogueDownload />
 
       <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
         <ExportCorridorMap />

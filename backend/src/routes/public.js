@@ -1,6 +1,7 @@
 import { CATEGORIES } from '../data/categories.js';
 import { Router } from 'express';
 import crypto from 'crypto';
+import { z } from 'zod';
 import { db, getActiveDbMode, getDbDegradedReason } from '../db/repository.js';
 import { env } from '../config/env.js';
 import { submissionRateLimiter, verifyTurnstileIfEnabled } from '../middleware/security.js';
@@ -8,6 +9,7 @@ import { enquirySchema, quoteSchema, sampleKitSchema, customBlendSchema, plantTo
 import { getFxRates } from '../services/fxService.js';
 import {
   generateProformaPdfBuffer,
+  streamCatalogPdf,
   streamCompliancePdf,
   streamProformaPdf,
   streamTdsPdf,
@@ -388,6 +390,74 @@ router.get('/traceability/:batchCode', async (req, res, next) => {
     }
 
     res.json({ batch: record });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// ---- Gated downloads (lead magnet): catalogue PDF released after a lead form ----
+const RESOURCES = {
+  catalogue: { label: 'Export product catalogue (PDF)', path: '/api/resources/catalogue.pdf' },
+};
+
+function signResourceToken(resource) {
+  const exp = Date.now() + 24 * 60 * 60 * 1000;
+  const sig = crypto.createHmac('sha256', env.jwtSecret).update(`${resource}.${exp}`).digest('hex');
+  return `${exp}.${sig}`;
+}
+
+function verifyResourceToken(resource, token) {
+  const [exp, sig] = String(token || '').split('.');
+  if (!exp || !sig || Number(exp) < Date.now()) return false;
+  const expected = crypto.createHmac('sha256', env.jwtSecret).update(`${resource}.${exp}`).digest('hex');
+  return sig.length === expected.length && crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expected));
+}
+
+const resourceRequestSchema = z.object({
+  name: z.string().trim().min(2).max(100),
+  companyName: z.string().trim().min(2).max(140),
+  email: z.string().trim().toLowerCase().email().max(150),
+  resource: z.enum(Object.keys(RESOURCES)).default('catalogue'),
+});
+
+router.post('/resources/request', submissionRateLimiter, verifyTurnstileIfEnabled, async (req, res, next) => {
+  try {
+    const parsed = resourceRequestSchema.safeParse(req.body);
+    if (!parsed.success) {
+      return res.status(400).json({ error: parsed.error.issues[0]?.message || 'Please complete all fields.' });
+    }
+    const { name, companyName, email, resource } = parsed.data;
+    const info = RESOURCES[resource];
+    const downloadUrl = `${env.siteUrl}${info.path}?token=${encodeURIComponent(signResourceToken(resource))}`;
+
+    // Record the lead so the sales team can follow up.
+    const lead = await db.enquiries.create({
+      enquiryCode: `DL-${crypto.randomInt(10000, 99999)}`,
+      name,
+      companyName,
+      phone: 'Not provided',
+      email,
+      productInterest: `Resource download: ${info.label}`,
+      quantity: 'n/a',
+      message: 'Requested a gated download from the website.',
+      status: 'New',
+    });
+    dispatchExportNotification('NEW_RESOURCE_REQUEST', { ...lead, resource: info.label, downloadUrl });
+    emitAdminEvent('NEW_ENQUIRY', `Catalogue download by ${companyName}`, lead);
+
+    res.status(201).json({ downloadUrl: `${info.path}?token=${encodeURIComponent(signResourceToken(resource))}` });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.get('/resources/catalogue.pdf', async (req, res, next) => {
+  try {
+    if (!verifyResourceToken('catalogue', req.query.token)) {
+      return res.status(403).json({ error: 'This download link has expired. Please request the catalogue again.' });
+    }
+    const products = (await db.products.find({})).filter((p) => p.inStock !== false);
+    streamCatalogPdf(res, products);
   } catch (err) {
     next(err);
   }

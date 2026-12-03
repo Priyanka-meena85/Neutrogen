@@ -10,10 +10,19 @@ export const helmetMiddleware = helmet({
     directives: {
       defaultSrc: ["'self'"],
       imgSrc: env.isProd ? ["'self'", 'data:', 'https:'] : ["'self'", 'data:', 'https:', 'http:'],
-      scriptSrc: ["'self'"],
+      // Google Analytics (loaded only after cookie consent) and Cloudflare Turnstile (optional bot check)
+      scriptSrc: ["'self'", 'https://www.googletagmanager.com', 'https://challenges.cloudflare.com'],
+      frameSrc: ['https://challenges.cloudflare.com'],
       styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
       fontSrc: ["'self'", 'https://fonts.gstatic.com', 'data:'],
-      connectSrc: ["'self'", ...env.allowedOrigins],
+      connectSrc: [
+        "'self'",
+        ...env.allowedOrigins,
+        'https://*.google-analytics.com',
+        'https://*.analytics.google.com',
+        'https://www.googletagmanager.com',
+        'https://challenges.cloudflare.com',
+      ],
       objectSrc: ["'none'"],
       baseUri: ["'self'"],
       frameAncestors: ["'none'"],

@@ -6,7 +6,7 @@ import PageHero from '../components/PageHero';
 import TrustStrip from '../components/inner/TrustStrip';
 import ProductsCta from '../components/inner/ProductsCta';
 import ProductCatalog from '../components/ProductCatalog';
-import SmartFobBanner from '../components/SmartFobBanner';
+import { CatalogueDownload } from '../components/TrustDocs';
 import Footer from '../components/Footer';
 
 export default function ProductsPage() {
@@ -50,7 +50,7 @@ export default function ProductsPage() {
       <ProductsCta />
 
       <ProductCatalog products={products} loading={loading} />
-      <SmartFobBanner />
+      <CatalogueDownload />
       <Footer latestBlogs={blogs} />
     </main>
   );

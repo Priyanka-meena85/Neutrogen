@@ -579,3 +579,28 @@ test('Sitemap includes category and legal pages', async () => {
   assert.equal(xml.includes('/category/'), true);
   assert.equal(xml.includes('/privacy'), true);
 });
+
+test('Catalogue download is gated: needs a lead request and a valid token', async () => {
+  const blocked = await fetch(`${baseUrl}/api/resources/catalogue.pdf`);
+  assert.equal(blocked.status, 403);
+
+  const bad = await fetch(`${baseUrl}/api/resources/request`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name: 'A', email: 'nope' }),
+  });
+  assert.equal(bad.status, 400);
+
+  const ok = await fetch(`${baseUrl}/api/resources/request`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name: 'Test Buyer', companyName: 'Test Foods GmbH', email: 'buyer@example.com' }),
+  });
+  assert.equal(ok.status, 201);
+  const { downloadUrl } = await ok.json();
+  const pdf = await fetch(`${baseUrl}${downloadUrl}`);
+  assert.equal(pdf.status, 200);
+  assert.equal(pdf.headers.get('content-type'), 'application/pdf');
+  const buf = Buffer.from(await pdf.arrayBuffer());
+  assert.equal(buf.subarray(0, 4).toString(), '%PDF');
+});

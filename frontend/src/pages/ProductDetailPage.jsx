@@ -12,6 +12,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { apiRequest, getApiUrl } from '../lib/api';
+import { CATEGORIES } from '../lib/categories';
 import { useQuote } from '../context/QuoteContext';
 import SeoHead from '../components/SeoHead';
 import SmartImage from '../components/SmartImage';
@@ -20,9 +21,10 @@ import Footer from '../components/Footer';
 
 export default function ProductDetailPage() {
   const { slug } = useParams();
-  const { addToBasket, formatPrice, lang, t } = useQuote();
+  const { addToBasket, formatPrice, lang, t, setDrawerOpen } = useQuote();
   const [product, setProduct] = useState(null);
   const [blogs, setBlogs] = useState([]);
+  const [related, setRelated] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [selectedGradeIdx, setSelectedGradeIdx] = useState(0);
@@ -33,10 +35,16 @@ export default function ProductDetailPage() {
     Promise.all([
       apiRequest(`/api/products/${encodeURIComponent(slug)}`),
       apiRequest('/api/blogs?limit=3').catch(() => ({ blogs: [] })),
+      apiRequest('/api/products').catch(() => ({ products: [] })),
     ])
-      .then(([prodRes, blogRes]) => {
+      .then(([prodRes, blogRes, allRes]) => {
         setProduct(prodRes.product);
         setBlogs(blogRes.blogs || []);
+        setRelated(
+          (allRes.products || [])
+            .filter((p) => p.category === prodRes.product.category && p.slug !== prodRes.product.slug)
+            .slice(0, 4)
+        );
         setError('');
       })
       .catch((err) => setError(err.message || 'Product not found'))
@@ -71,7 +79,7 @@ export default function ProductDetailPage() {
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
-          { '@type': 'ListItem', position: 2, name: 'Products', item: `${siteUrl}/#products` },
+          { '@type': 'ListItem', position: 2, name: 'Products', item: `${siteUrl}/products` },
           {
             '@type': 'ListItem',
             position: 3,
@@ -125,11 +133,11 @@ export default function ProductDetailPage() {
 
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
         <Link
-          to="/#products"
+          to="/products"
           className="inline-flex items-center gap-1.5 text-xs font-bold text-leaf hover:underline"
         >
           <ArrowLeft className="h-4 w-4" />
-          Back to All Organic Botanicals
+          Back to catalogue
         </Link>
 
         <div className="mt-6 grid gap-10 rounded-3xl border border-forest/10 bg-white p-6 shadow-elevated sm:p-10 lg:grid-cols-12">
@@ -153,9 +161,12 @@ export default function ProductDetailPage() {
 
           <div className="lg:col-span-7">
             <div className="flex flex-wrap gap-2">
-              <span className="rounded-full bg-forest px-3.5 py-1 text-xs font-bold text-white">
+              <Link
+                to={`/category/${CATEGORIES.find((c) => c.name === product.category)?.slug || ''}`}
+                className="rounded-full bg-forest px-3.5 py-1 text-xs font-bold text-white hover:bg-forest-light"
+              >
                 {product.category}
-              </span>
+              </Link>
               <span className="rounded-full bg-leaf-light px-3.5 py-1 text-xs font-bold text-leaf">
                 {product.form}
               </span>
@@ -266,10 +277,20 @@ export default function ProductDetailPage() {
               <button
                 type="button"
                 onClick={() => addToBasket(product, product.moqKg, activeGrade)}
-                className="inline-flex items-center gap-2 rounded-full bg-harvest px-7 py-3.5 font-heading text-sm font-extrabold text-forest-dark shadow-soft transition hover:bg-harvest-dark"
+                className="inline-flex items-center gap-2 rounded-full border border-forest/20 bg-white px-6 py-3.5 font-heading text-sm font-extrabold text-forest shadow-sm transition hover:border-harvest"
               >
                 <Plus className="h-4 w-4" />
                 Add {product.moqKg}kg to Quote Basket
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  addToBasket(product, product.moqKg, activeGrade);
+                  setDrawerOpen(true);
+                }}
+                className="bg-gold-gradient inline-flex items-center gap-2 rounded-full px-7 py-3.5 font-heading text-sm font-extrabold text-forest-dark shadow-soft transition hover:brightness-110"
+              >
+                Request bulk price
               </button>
               <div className="flex flex-wrap gap-1.5">
                 {(product.packagingOptions || []).map((p) => (
@@ -290,6 +311,23 @@ export default function ProductDetailPage() {
       <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6 lg:px-8">
         <SupplementFactsWidget product={product} />
       </section>
+
+      {related.length > 0 && (
+        <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6 lg:px-8">
+          <h2 className="font-heading text-xl font-extrabold text-forest">More in {product.category}</h2>
+          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {related.map((p) => (
+              <Link key={p.slug} to={`/products/${p.slug}`} className="group overflow-hidden rounded-2xl border border-forest/10 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-soft">
+                <SmartImage src={p.image} alt={p.imageAlt || p.name} className="h-36 w-full object-cover" />
+                <div className="p-4">
+                  <div className="text-sm font-extrabold text-forest group-hover:text-harvest-dark">{p.name}</div>
+                  <div className="mt-1 text-[11px] text-charcoal-muted">{p.form} • MOQ {p.moqKg} kg</div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       <Footer latestBlogs={blogs} />
     </main>
