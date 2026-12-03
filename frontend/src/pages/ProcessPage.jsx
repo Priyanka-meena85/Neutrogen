@@ -8,6 +8,7 @@ import ProcessInsights from '../components/inner/ProcessInsights';
 import ProcessStepper from '../components/ProcessStepper';
 import ShadeDrySlider from '../components/ShadeDrySlider';
 import WhyNeutrazine from '../components/WhyNeutrazine';
+import YieldCalculator from '../components/home/YieldCalculator';
 import Footer from '../components/Footer';
 
 export default function ProcessPage() {
@@ -45,6 +46,7 @@ export default function ProcessPage() {
       <ProcessStepper />
       <ProcessInsights />
       <ShadeDrySlider />
+      <YieldCalculator />
       <WhyNeutrazine />
       <Footer latestBlogs={blogs} />
     </main>

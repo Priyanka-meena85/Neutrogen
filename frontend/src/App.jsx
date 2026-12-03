@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { QuoteProvider } from './context/QuoteContext';
 import Navbar from './components/Navbar';
 import MobileQuickBar from './components/MobileQuickBar';
+import { ScrollProgress, SmoothScroll } from './components/motion';
 import HomePage from './pages/HomePage';
 
 const QuoteDrawer = lazy(() => import('./components/QuoteDrawer'));
@@ -37,6 +38,8 @@ function Shell() {
   const isAdmin = useLocation().pathname.startsWith('/admin');
   return (
         <div className={`min-h-screen text-charcoal ${isAdmin ? 'bg-[#F3F6F4]' : 'bg-cream pb-20 sm:pb-0'}`}>
+          <SmoothScroll />
+          {!isAdmin && <ScrollProgress />}
           {!isAdmin && <Navbar />}
           <Suspense fallback={<RouteLoader />}>
             <Routes>

@@ -2,18 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
-  Award,
-  BadgeCheck,
   FlaskConical,
   Gift,
-  Globe2,
   Handshake,
   MessageSquareText,
   PackageCheck,
   Plane,
   Rocket,
-  ShieldCheck,
-  Sprout,
   Tag,
   Users,
 } from 'lucide-react';
@@ -206,74 +201,6 @@ export function HomeJourney() {
           </li>
         ))}
       </ol>
-    </section>
-  );
-}
-
-const CERTS = [
-  { icon: Sprout, title: 'NPOP / USDA NOP', text: 'Organic-audited contract farms' },
-  { icon: Award, title: 'EU Organic ready', text: 'TRACES transaction certificates' },
-  { icon: ShieldCheck, title: 'EtO-free', text: 'Validated steam sterilization' },
-  { icon: BadgeCheck, title: 'Batch COA', text: 'HPLC • ICP-MS • microbiology' },
-  { icon: Globe2, title: 'Export documents', text: 'Phytosanitary • COO • packing list' },
-];
-
-export function HomeCertifications() {
-  return (
-    <section className="bg-cream-warm/60 py-12">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <h2 className="text-center font-heading text-sm font-extrabold uppercase tracking-widest text-forest/70">Compliance you can audit</h2>
-        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          {CERTS.map((c) => (
-            <li key={c.title} className="flex items-center gap-3 rounded-2xl border border-harvest/30 bg-white p-4 shadow-sm">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-harvest-light text-harvest-dark">
-                <c.icon className="h-5 w-5" />
-              </span>
-              <div>
-                <div className="text-sm font-extrabold text-forest">{c.title}</div>
-                <div className="text-[11px] text-charcoal-muted">{c.text}</div>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
-
-export function HomeClosingCta() {
-  const { setSampleModalOpen } = useQuote();
-  return (
-    <section className="px-4 py-14 sm:px-6 lg:px-8">
-      <div className="bg-emerald-rich gold-frame relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] px-6 py-12 text-center text-white shadow-elevated sm:px-12">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-harvest/20 blur-3xl" />
-        <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-leaf/30 blur-3xl" />
-        <span className="relative inline-block rounded-full border border-harvest/50 px-4 py-1 text-[11px] font-bold uppercase tracking-wider text-harvest">
-          Ready when you are
-        </span>
-        <h2 className="relative mx-auto mt-4 max-w-3xl font-heading text-3xl font-extrabold sm:text-4xl">
-          Source premium organic botanicals with a partner who ships on time
-        </h2>
-        <p className="relative mx-auto mt-3 max-w-2xl text-sm text-cream/85 sm:text-base">
-          Get factory-direct pricing, batch-tested quality and complete export paperwork — start with a quote or a sample kit.
-        </p>
-        <div className="relative mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <Link
-            to="/bulk-quote"
-            className="group inline-flex items-center gap-2 rounded-full bg-gold-gradient px-8 py-3.5 font-heading text-sm font-extrabold text-forest-dark shadow-elevated transition hover:-translate-y-0.5 hover:brightness-110"
-          >
-            Get an export quote
-            <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
-          </Link>
-          <button
-            type="button"
-            onClick={() => setSampleModalOpen(true)}
-            className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/5 px-8 py-3.5 font-heading text-sm font-extrabold text-white transition hover:bg-white/15"
-          >
-            Order $99 sample kit
-          </button>
-        </div>
-      </div>
     </section>
   );
 }

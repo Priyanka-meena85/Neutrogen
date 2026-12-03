@@ -4,10 +4,8 @@ import {
   ChevronDown,
   Globe,
   Languages,
-  Leaf,
   Menu,
   Package,
-  ShieldCheck,
   ShoppingBag,
   UserCheck,
   X,
@@ -33,10 +31,8 @@ export default function Navbar() {
   } = useQuote();
 
   const NAV_LINKS = [
-    { label: t('navHome'), to: '/' },
     { label: t('navProducts'), to: '/products' },
     { label: t('navProcess'), to: '/process' },
-    { label: t('navQuote'), to: '/bulk-quote' },
     { label: t('navQuality'), to: '/quality' },
     { label: 'About', to: '/about' },
     { label: t('navBlog'), to: '/blog' },
@@ -48,12 +44,7 @@ export default function Navbar() {
       {/* Tier 1: Executive Global Utility Strip */}
       <div className="hidden bg-forest text-cream lg:block">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-1.5 text-[11px] sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2 font-medium text-cream/90 whitespace-nowrap">
-            <Leaf className="h-3.5 w-3.5 text-leaf" />
-            <span>{t('utilityBanner')}</span>
-          </div>
-
-          <div className="flex items-center gap-4 whitespace-nowrap">
+          <div className="ml-auto flex items-center gap-4 whitespace-nowrap">
             <button
               type="button"
               onClick={() => setSampleModalOpen(true)}
@@ -71,14 +62,6 @@ export default function Navbar() {
             >
               <UserCheck className="h-3.5 w-3.5 text-leaf" />
               <span>{t('navBuyer')}</span>
-            </Link>
-
-            <Link
-              to="/admin"
-              className="inline-flex items-center gap-1 font-semibold text-cream/90 transition hover:text-white"
-            >
-              <ShieldCheck className="h-3.5 w-3.5 text-harvest" />
-              <span>Admin</span>
             </Link>
 
             <span className="text-white/20">|</span>
@@ -312,7 +295,7 @@ export default function Navbar() {
                 ))}
               </select>
             </div>
-            <div className="mt-2 grid grid-cols-3 gap-2">
+            <div className="mt-2 grid grid-cols-2 gap-2">
               <button
                 type="button"
                 onClick={() => {
@@ -330,13 +313,6 @@ export default function Navbar() {
                 className="rounded-xl border border-forest/20 py-2.5 text-center text-xs font-bold text-forest"
               >
                 Buyer Portal
-              </Link>
-              <Link
-                to="/admin"
-                onClick={() => setMobileOpen(false)}
-                className="rounded-xl border border-forest/20 py-2.5 text-center text-xs font-bold text-forest"
-              >
-                Admin
               </Link>
             </div>
           </div>
