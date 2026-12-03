@@ -81,6 +81,10 @@ if (isProd && !process.env.JWT_SECRET) {
   console.warn('[SecurityWarning] JWT_SECRET env var not set; set a >=32 char secret in Vercel dashboard.');
 }
 
+if (isProd && !process.env.ADMIN_PASSWORD) {
+  console.warn('[SecurityWarning] ADMIN_PASSWORD env var not set; admin login is locked until you set it in Vercel.');
+}
+
 export const env = {
   nodeEnv: NODE_ENV,
   isProd,
@@ -98,6 +102,9 @@ export const env = {
   ),
   adminName: process.env.ADMIN_NAME || 'Neutrazine Super Admin',
   adminEmail: (process.env.ADMIN_EMAIL || 'admin@neutrazineagrotec.com').toLowerCase(),
-  adminPassword: process.env.ADMIN_PASSWORD || 'ChangeMe!Neutrazine2026',
+  // In production never fall back to the publicly known default password.
+  adminPassword:
+    process.env.ADMIN_PASSWORD ||
+    (isProd ? crypto.randomBytes(24).toString('hex') : 'ChangeMe!Neutrazine2026'),
   stripeWebhookSecret: process.env.STRIPE_WEBHOOK_SECRET || '',
 };

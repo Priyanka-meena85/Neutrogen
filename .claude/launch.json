@@ -1,0 +1,3 @@
+{"version":"0.0.1","configurations":[
+{"name":"backend","runtimeExecutable":"npm","runtimeArgs":["--workspace=backend","run","start"],"port":6471},
+{"name":"frontend","runtimeExecutable":"npm","runtimeArgs":["--workspace=frontend","run","dev"],"port":6472}]}
