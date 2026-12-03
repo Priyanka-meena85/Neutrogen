@@ -1,0 +1,121 @@
+import bcrypt from 'bcryptjs';
+import { db } from '../db/repository.js';
+import { env } from '../config/env.js';
+import { INITIAL_PRODUCTS } from './productsSeed.js';
+import { INITIAL_BLOGS } from './blogsSeed.js';
+
+const INITIAL_BATCHES = [
+  {
+    batchCode: 'NZ-2026-1124',
+    productName: 'Organic Moringa Leaf Powder (100 Mesh)',
+    packingDate: '2026-11-24',
+    expiryDate: '2028-11-23',
+    moisturePercent: '4.3%',
+    microbialCount: 'TPC < 10,000 CFU/g | Heavy Metals & EtO: ND (USP/EU)',
+    farmOrigin: 'Dindigul NPOP Organic Cluster #14, Tamil Nadu, India',
+    labReportId: 'LAB-NZ-2026-8841',
+    qcStatus: 'PASSED',
+  },
+  {
+    batchCode: 'NZ-2026-1189',
+    productName: 'Organic Ashwagandha Root Powder (>2.5% Withanolides)',
+    packingDate: '2026-11-18',
+    expiryDate: '2028-11-17',
+    moisturePercent: '4.6%',
+    microbialCount: 'Leaf-Free Verified | HPLC Withanolides: 2.84% | EtO-Free',
+    farmOrigin: 'Neemuch Organic Contract Farm #09, MP, India',
+    labReportId: 'LAB-NZ-2026-8892',
+    qcStatus: 'PASSED',
+  },
+  {
+    batchCode: 'NZ-2026-1205',
+    productName: 'Organic Lakadong Turmeric Powder (5.6% Curcumin)',
+    packingDate: '2026-11-29',
+    expiryDate: '2028-11-28',
+    moisturePercent: '4.2%',
+    microbialCount: 'Lead < 0.2 ppm | Aflatoxins: Absent | USDA/EU Organic',
+    farmOrigin: 'Jaintia Hills Organic Co-op, Meghalaya, India',
+    labReportId: 'LAB-NZ-2026-8910',
+    qcStatus: 'PASSED',
+  },
+  {
+    batchCode: 'NZ-2026-1042',
+    productName: 'Organic Safed Musli Powder (38%+ Natural Saponins)',
+    packingDate: '2026-11-28',
+    expiryDate: '2028-11-27',
+    moisturePercent: '4.4%',
+    microbialCount: 'Pure Peeled Root | Saponins: 39.2% | EtO-Free',
+    farmOrigin: 'Raipuria Organic Cluster #04, Pali, Rajasthan, India',
+    labReportId: 'LAB-NZ-2026-8703',
+    qcStatus: 'PASSED',
+  },
+];
+
+export async function seedDatabase() {
+  const productCount = await db.products.count();
+  if (productCount === 0) {
+    for (const p of INITIAL_PRODUCTS) {
+      await db.products.create(p);
+    }
+    console.log(`[Seed] Inserted ${INITIAL_PRODUCTS.length} organic products`);
+  }
+
+  const blogCount = await db.blogs.count();
+  if (blogCount === 0) {
+    for (const b of INITIAL_BLOGS) {
+      await db.blogs.create({
+        ...b,
+        canonicalUrl: `${env.siteUrl}/blog/${b.slug}`,
+        ogImage: b.coverImage,
+      });
+    }
+    console.log(`[Seed] Inserted ${INITIAL_BLOGS.length} organic SEO articles`);
+  }
+
+  const batchCount = await db.batchRecords.count();
+  if (batchCount === 0) {
+    for (const batch of INITIAL_BATCHES) {
+      await db.batchRecords.create(batch);
+    }
+    console.log(`[Seed] Inserted ${INITIAL_BATCHES.length} batch traceability records`);
+  }
+
+  const adminCount = await db.adminUsers.count();
+  if (adminCount === 0) {
+    const passwordHash = await bcrypt.hash(env.adminPassword, 12);
+    await db.adminUsers.create({
+      name: env.adminName,
+      email: env.adminEmail,
+      passwordHash,
+      role: 'super_admin',
+      tokenVersion: 0,
+    });
+    console.log(`[Seed] Created default admin account: ${env.adminEmail}`);
+  }
+
+  const seoSettings = await db.seoSettings.findOne({ key: 'global' });
+  if (!seoSettings) {
+    await db.seoSettings.create({
+      key: 'global',
+      siteTitle: 'Neutrazine Agrotec Private Limited (NutraGen Agro) | Organic Moringa, Ashwagandha & Safed Musli',
+      siteDescription:
+        'Preserving Nature. Delivering Quality. From Farm to Wellness. Certified Indian manufacturer & exporter of Organic Moringa Capsules, Moringa Leaf Powder, Ashwagandha Powder & Safed Musli Powder.',
+      defaultOgImage:
+        'https://images.unsplash.com/photo-1557844352-761f2565b576?auto=format&fit=crop&w=1200&q=80',
+      googleAnalyticsId: '',
+      gscVerificationCode: '',
+      robotsTxt: `User-agent: *\nAllow: /\nDisallow: /admin\nSitemap: ${env.siteUrl}/sitemap.xml\n`,
+      contactPhone: '+91 79845 07975',
+      contactEmail: 'exports@neutrazineagrotec.com',
+      whatsappNumber: '917984507975',
+      manufacturingAddress: '96, Main Choraha, Raipuria, Pali, Rajasthan, India',
+      corporateAddress:
+        '8/B Jay Santoshi Appt., Opp. Jivan Park, N/H 8, Isanpur (Near Narol Circle), Ahmedabad, Gujarat, India',
+      officeAddress:
+        '8/B Jay Santoshi Appt., Opp. Jivan Park, N/H 8, Isanpur (Near Narol Circle), Ahmedabad, Gujarat, India',
+      gstPlaceholder: '27AABCN0000A1Z5 (Placeholder)',
+      cinPlaceholder: 'U15100MH2026PTC000000 (Placeholder)',
+    });
+    console.log('[Seed] Initialized global SEO & contact settings');
+  }
+}

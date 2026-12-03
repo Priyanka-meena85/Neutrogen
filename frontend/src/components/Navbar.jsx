@@ -1,0 +1,266 @@
+import { useState } from 'react';
+import { Link, NavLink } from 'react-router-dom';
+import {
+  Globe,
+  Languages,
+  Leaf,
+  Menu,
+  Package,
+  ShieldCheck,
+  ShoppingBag,
+  UserCheck,
+  X,
+} from 'lucide-react';
+import { CURRENCIES, useQuote } from '../context/QuoteContext';
+import { LANGUAGES } from '../lib/i18n';
+
+export default function Navbar() {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const {
+    basket,
+    setDrawerOpen,
+    setSampleModalOpen,
+    currency,
+    setCurrency,
+    lang,
+    setLang,
+    t,
+  } = useQuote();
+
+  const NAV_LINKS = [
+    { label: t('navHome'), to: '/' },
+    { label: t('navProducts'), to: '/products' },
+    { label: t('navProcess'), to: '/process' },
+    { label: t('navQuote'), to: '/bulk-quote' },
+    { label: t('navQuality'), to: '/quality' },
+    { label: t('navBlog'), to: '/blog' },
+    { label: t('navContact'), to: '/contact' },
+  ];
+
+  return (
+    <header className="sticky top-0 z-40 shadow-sm">
+      {/* Tier 1: Executive Global Utility Strip */}
+      <div className="hidden bg-forest text-cream lg:block">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-1.5 text-[11px] sm:px-6 lg:px-8">
+          <div className="flex items-center gap-2 font-medium text-cream/90 whitespace-nowrap">
+            <Leaf className="h-3.5 w-3.5 text-leaf" />
+            <span>{t('utilityBanner')}</span>
+          </div>
+
+          <div className="flex items-center gap-4 whitespace-nowrap">
+            <button
+              type="button"
+              onClick={() => setSampleModalOpen(true)}
+              className="inline-flex items-center gap-1 font-bold text-harvest transition hover:text-white"
+            >
+              <Package className="h-3.5 w-3.5" />
+              <span>{t('ctaSampleKit')}</span>
+            </button>
+
+            <span className="text-white/20">|</span>
+
+            <Link
+              to="/buyer"
+              className="inline-flex items-center gap-1 font-semibold text-cream/90 transition hover:text-white"
+            >
+              <UserCheck className="h-3.5 w-3.5 text-leaf" />
+              <span>{t('navBuyer')}</span>
+            </Link>
+
+            <Link
+              to="/admin"
+              className="inline-flex items-center gap-1 font-semibold text-cream/90 transition hover:text-white"
+            >
+              <ShieldCheck className="h-3.5 w-3.5 text-harvest" />
+              <span>Admin</span>
+            </Link>
+
+            <span className="text-white/20">|</span>
+
+            <label className="inline-flex items-center gap-1 font-bold text-white">
+              <Languages className="h-3.5 w-3.5 text-harvest" />
+              <select
+                value={lang}
+                onChange={(e) => setLang(e.target.value)}
+                aria-label="Select language"
+                className="cursor-pointer bg-forest text-[11px] font-extrabold text-white outline-none"
+              >
+                {Object.values(LANGUAGES).map((l) => (
+                  <option key={l.code} value={l.code}>
+                    {l.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <label className="inline-flex items-center gap-1 font-bold text-white">
+              <Globe className="h-3.5 w-3.5 text-leaf" />
+              <select
+                value={currency}
+                onChange={(e) => setCurrency(e.target.value)}
+                aria-label="Select display currency"
+                className="cursor-pointer bg-forest text-[11px] font-extrabold text-white outline-none"
+              >
+                {Object.keys(CURRENCIES).map((c) => (
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      {/* Tier 2: Main Single-Line Sticky Navigation */}
+      <div className="border-b border-forest/10 bg-cream/95 backdrop-blur-md">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+          {/* Brand Logo */}
+          <Link
+            to="/"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            className="group flex shrink-0 items-center gap-3"
+          >
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-forest font-heading text-xl font-extrabold text-harvest shadow-soft transition-transform group-hover:scale-105">
+              N
+            </span>
+            <div className="leading-tight whitespace-nowrap">
+              <span className="block font-heading text-sm font-extrabold tracking-wide text-forest sm:text-base">
+                NEUTRAZINE AGROTEC
+              </span>
+              <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-charcoal-muted">
+                PVT. LTD. • NUTRAGEN AGRO
+              </span>
+            </div>
+          </Link>
+
+          {/* Center Navigation Links */}
+          <nav className="hidden items-center gap-5 lg:flex xl:gap-6" aria-label="Primary Navigation">
+            {NAV_LINKS.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.to === '/'}
+                className={({ isActive }) =>
+                  `relative whitespace-nowrap py-1 text-sm font-semibold transition-colors ${
+                    isActive
+                      ? 'text-harvest after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:rounded-full after:bg-harvest'
+                      : 'text-charcoal hover:text-leaf'
+                  }`
+                }
+              >
+                {item.label}
+              </NavLink>
+            ))}
+          </nav>
+
+          {/* Right Actions */}
+          <div className="flex shrink-0 items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => setDrawerOpen(true)}
+              aria-label="Open quote basket"
+              className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-forest/15 bg-white px-3.5 py-2 text-xs font-bold text-forest shadow-sm transition hover:border-leaf"
+            >
+              <ShoppingBag className="h-4 w-4 text-harvest" />
+              <span className="hidden sm:inline">Quote Bag</span>
+              <span className="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-forest px-1.5 text-[11px] font-bold text-white">
+                {basket.length}
+              </span>
+            </button>
+
+            <Link
+              to="/bulk-quote"
+              className="hidden shrink-0 whitespace-nowrap rounded-full bg-harvest px-5 py-2.5 text-xs font-extrabold text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-harvest-dark sm:inline-flex"
+            >
+              {t('ctaQuote')}
+            </Link>
+
+            <button
+              type="button"
+              onClick={() => setMobileOpen((v) => !v)}
+              className="inline-flex items-center justify-center rounded-xl border border-forest/15 bg-white p-2 text-forest lg:hidden"
+              aria-label="Toggle Menu"
+            >
+              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile Drawer */}
+      {mobileOpen && (
+        <div className="border-b border-forest/10 bg-cream px-4 py-4 lg:hidden">
+          <div className="flex flex-col gap-1.5">
+            {NAV_LINKS.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.to === '/'}
+                onClick={() => setMobileOpen(false)}
+                className={({ isActive }) =>
+                  `rounded-xl px-3 py-2.5 text-sm font-bold ${
+                    isActive ? 'bg-forest text-white' : 'text-charcoal hover:bg-forest/5'
+                  }`
+                }
+              >
+                {item.label}
+              </NavLink>
+            ))}
+            <div className="grid grid-cols-2 gap-2 pt-2">
+              <select
+                value={lang}
+                onChange={(e) => setLang(e.target.value)}
+                className="rounded-xl border border-forest/15 bg-white px-3 py-2 text-xs font-bold text-forest"
+              >
+                {Object.values(LANGUAGES).map((l) => (
+                  <option key={l.code} value={l.code}>
+                    {l.name} ({l.label})
+                  </option>
+                ))}
+              </select>
+              <select
+                value={currency}
+                onChange={(e) => setCurrency(e.target.value)}
+                className="rounded-xl border border-forest/15 bg-white px-3 py-2 text-xs font-bold text-forest"
+              >
+                {Object.keys(CURRENCIES).map((c) => (
+                  <option key={c} value={c}>
+                    {CURRENCIES[c].label}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="mt-2 grid grid-cols-3 gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  setSampleModalOpen(true);
+                }}
+                className="inline-flex items-center justify-center gap-1 rounded-xl border border-leaf/30 bg-leaf-light py-2.5 text-xs font-bold text-forest"
+              >
+                <Package className="h-3.5 w-3.5" />
+                Sample Kit
+              </button>
+              <Link
+                to="/buyer"
+                onClick={() => setMobileOpen(false)}
+                className="rounded-xl border border-forest/20 py-2.5 text-center text-xs font-bold text-forest"
+              >
+                Buyer Portal
+              </Link>
+              <Link
+                to="/admin"
+                onClick={() => setMobileOpen(false)}
+                className="rounded-xl border border-forest/20 py-2.5 text-center text-xs font-bold text-forest"
+              >
+                Admin
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}

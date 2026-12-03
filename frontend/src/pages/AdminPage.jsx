@@ -1,0 +1,1738 @@
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import {
+  BarChart3,
+  BookText,
+  Download,
+  Eye,
+  FileDown,
+  FileSpreadsheet,
+  FlaskConical,
+  Lock,
+  LogOut,
+  Mail,
+  Package,
+  Plane,
+  Plus,
+  Settings,
+  ShieldCheck,
+  Trash2,
+  Users,
+  Video,
+} from 'lucide-react';
+import {
+  apiRequest,
+  clearLegacyStoredTokens,
+  getApiUrl,
+} from '../lib/api';
+import SeoHead from '../components/SeoHead';
+import BlogSeoEditor from '../components/admin/BlogSeoEditor';
+import GlobalSeoPanel from '../components/admin/GlobalSeoPanel';
+
+const ALL_TABS = [
+  { id: 'dashboard', label: 'Dashboard', icon: BarChart3, roles: ['super_admin', 'export_sales', 'seo_editor'] },
+  { id: 'enquiries', label: 'Enquiries', icon: Mail, roles: ['super_admin', 'export_sales'] },
+  { id: 'quotes', label: 'Quotes', icon: FileSpreadsheet, roles: ['super_admin', 'export_sales'] },
+  { id: 'samples', label: 'Sample Kits', icon: Plane, roles: ['super_admin', 'export_sales'] },
+  { id: 'blends', label: 'OEM Blends', icon: FlaskConical, roles: ['super_admin', 'export_sales'] },
+  { id: 'tours', label: 'Plant Tours', icon: Video, roles: ['super_admin', 'export_sales'] },
+  { id: 'products', label: 'Products', icon: Package, roles: ['super_admin', 'export_sales'] },
+  { id: 'blogs', label: 'Blogs & SEO', icon: BookText, roles: ['super_admin', 'seo_editor'] },
+  { id: 'settings', label: 'Settings', icon: Settings, roles: ['super_admin', 'export_sales', 'seo_editor'] },
+];
+
+export default function AdminPage() {
+  // Session authentication relies on HttpOnly cookie (never persisted in localStorage)
+  const [token, setToken] = useState('');
+  const [admin, setAdmin] = useState(null);
+  const [checkingAuth, setCheckingAuth] = useState(true);
+
+  const [loginForm, setLoginForm] = useState({ email: '', password: '' });
+  const [mfaChallengeToken, setMfaChallengeToken] = useState('');
+  const [mfaLoginCode, setMfaLoginCode] = useState('');
+  const [mfaSetup, setMfaSetup] = useState(null);
+  const [mfaVerifyCode, setMfaVerifyCode] = useState('');
+  const [mfaDisablePw, setMfaDisablePw] = useState('');
+  const [mfaMsg, setMfaMsg] = useState('');
+  const [loginError, setLoginError] = useState('');
+  const [loggingIn, setLoggingIn] = useState(false);
+
+  const [activeTab, setActiveTab] = useState('dashboard');
+  const [stats, setStats] = useState(null);
+  const [auditLogs, setAuditLogs] = useState([]);
+  const [enquiries, setEnquiries] = useState([]);
+  const [quotes, setQuotes] = useState([]);
+  const [sampleOrders, setSampleOrders] = useState([]);
+  const [customBlends, setCustomBlends] = useState([]);
+  const [plantTours, setPlantTours] = useState([]);
+  const [liveAlert, setLiveAlert] = useState('');
+  const [products, setProducts] = useState([]);
+  const [blogs, setBlogs] = useState([]);
+  const [seo, setSeo] = useState(null);
+  const [teamUsers, setTeamUsers] = useState([]);
+  const [buyersList, setBuyersList] = useState([]);
+
+  const [editingBlog, setEditingBlog] = useState(null);
+  const [creatingBlog, setCreatingBlog] = useState(false);
+
+  const [editingProduct, setEditingProduct] = useState(null);
+  const [productFormOpen, setProductFormOpen] = useState(false);
+  const [productForm, setProductForm] = useState({
+    name: '',
+    botanicalName: '',
+    hsCode: '1211.90',
+    activeCompounds: '100% Pure Organic',
+    category: 'Organic Botanicals',
+    form: 'Powder',
+    shortDescription: '',
+    description: '',
+    image: 'https://images.unsplash.com/photo-1557844352-761f2565b576?auto=format&fit=crop&w=900&q=80',
+    imageAlt: '',
+    shelfLife: '24 Months',
+    moqKg: 50,
+    pricePerKg: 450,
+    moisturePercent: '< 4.8%',
+    meshOrSize: '100 Mesh',
+    rehydrationRatio: '1 : 8',
+    inStock: true,
+  });
+
+  const [pwForm, setPwForm] = useState({ currentPassword: '', newPassword: '' });
+  const [pwMsg, setPwMsg] = useState('');
+  const [contactForm, setContactForm] = useState({
+    contactPhone: '',
+    contactEmail: '',
+    whatsappNumber: '',
+    officeAddress: '',
+    gstPlaceholder: '',
+    cinPlaceholder: '',
+  });
+  const [contactMsg, setContactMsg] = useState('');
+
+  const [teamForm, setTeamForm] = useState({
+    name: '',
+    email: '',
+    password: '',
+    role: 'export_sales',
+  });
+  const [teamMsg, setTeamMsg] = useState('');
+
+  const role = admin?.role || 'super_admin';
+
+  const visibleTabs = useMemo(
+    () => ALL_TABS.filter((tab) => role === 'super_admin' || tab.roles.includes(role)),
+    [role]
+  );
+
+  const loadAllAdminData = useCallback(async (authToken, userRole) => {
+    const canSales = userRole === 'super_admin' || userRole === 'export_sales';
+    const canSeo = userRole === 'super_admin' || userRole === 'seo_editor';
+    const isSuper = userRole === 'super_admin';
+
+    const [statsRes, enqRes, quoteRes, sampleRes, blendRes, tourRes, prodRes, blogRes, seoRes, usersRes, buyersRes] =
+      await Promise.all([
+        apiRequest('/api/admin/stats', { token: authToken }),
+        canSales ? apiRequest('/api/admin/enquiries', { token: authToken }) : Promise.resolve({ enquiries: [] }),
+        canSales ? apiRequest('/api/admin/quotes', { token: authToken }) : Promise.resolve({ quotes: [] }),
+        canSales ? apiRequest('/api/admin/sample-kits', { token: authToken }) : Promise.resolve({ sampleOrders: [] }),
+        canSales ? apiRequest('/api/admin/custom-blends', { token: authToken }) : Promise.resolve({ customBlends: [] }),
+        canSales ? apiRequest('/api/admin/plant-tours', { token: authToken }) : Promise.resolve({ plantTours: [] }),
+        canSales ? apiRequest('/api/admin/products', { token: authToken }) : Promise.resolve({ products: [] }),
+        canSeo ? apiRequest('/api/admin/blogs', { token: authToken }) : Promise.resolve({ blogs: [] }),
+        canSeo ? apiRequest('/api/admin/seo', { token: authToken }) : Promise.resolve({ seo: null }),
+        isSuper ? apiRequest('/api/admin/users', { token: authToken }) : Promise.resolve({ users: [] }),
+        isSuper ? apiRequest('/api/admin/buyers', { token: authToken }) : Promise.resolve({ buyers: [] }),
+      ]);
+
+    setStats(statsRes.stats);
+    setAuditLogs(statsRes.recentAuditLogs || []);
+    setEnquiries(enqRes.enquiries || []);
+    setQuotes(quoteRes.quotes || []);
+    setSampleOrders(sampleRes.sampleOrders || []);
+    setCustomBlends(blendRes.customBlends || []);
+    setPlantTours(tourRes.plantTours || []);
+    setProducts(prodRes.products || []);
+    setBlogs(blogRes.blogs || []);
+    setTeamUsers(usersRes.users || []);
+    setBuyersList(buyersRes.buyers || []);
+    setSeo(seoRes.seo);
+    if (seoRes.seo) {
+      setContactForm({
+        contactPhone: seoRes.seo.contactPhone || '',
+        contactEmail: seoRes.seo.contactEmail || '',
+        whatsappNumber: seoRes.seo.whatsappNumber || '',
+        officeAddress: seoRes.seo.officeAddress || '',
+        gstPlaceholder: seoRes.seo.gstPlaceholder || '',
+        cinPlaceholder: seoRes.seo.cinPlaceholder || '',
+      });
+    }
+  }, []);
+
+  useEffect(() => {
+    clearLegacyStoredTokens();
+    apiRequest('/api/admin/me', { token })
+      .then((res) => {
+        setAdmin(res.admin);
+        return loadAllAdminData(token, res.admin.role);
+      })
+      .catch(() => {
+        setToken('');
+        setAdmin(null);
+      })
+      .finally(() => setCheckingAuth(false));
+  }, [token, loadAllAdminData]);
+
+  const handleLogin = async (e) => {
+    e.preventDefault();
+    setLoggingIn(true);
+    setLoginError('');
+    try {
+      const res = await apiRequest('/api/admin/login', {
+        method: 'POST',
+        body: loginForm,
+      });
+      if (res.mfaRequired && res.mfaChallengeToken) {
+        setMfaChallengeToken(res.mfaChallengeToken);
+        return;
+      }
+      setToken(res.token || '');
+      setAdmin(res.admin);
+    } catch (err) {
+      setLoginError(err.message || 'Invalid credentials');
+    } finally {
+      setLoggingIn(false);
+    }
+  };
+
+  const handleMfaLogin = async (e) => {
+    e.preventDefault();
+    setLoggingIn(true);
+    setLoginError('');
+    try {
+      const res = await apiRequest('/api/admin/login/mfa', {
+        method: 'POST',
+        body: { mfaChallengeToken, code: mfaLoginCode },
+      });
+      setMfaChallengeToken('');
+      setMfaLoginCode('');
+      setToken(res.token || '');
+      setAdmin(res.admin);
+    } catch (err) {
+      setLoginError(err.message || 'Invalid 6-digit MFA code');
+    } finally {
+      setLoggingIn(false);
+    }
+  };
+
+  useEffect(() => {
+    if (!admin) return undefined;
+    const streamUrl = getApiUrl('/api/admin/stream');
+    const es = new EventSource(streamUrl, { withCredentials: true });
+    es.onmessage = (e) => {
+      try {
+        const evt = JSON.parse(e.data);
+        if (evt.type && evt.type !== 'CONNECTED') {
+          setLiveAlert(evt.summary);
+          loadAllAdminData(token, admin.role).catch(() => {});
+          setTimeout(() => setLiveAlert(''), 6000);
+        }
+      } catch {}
+    };
+    return () => es.close();
+  }, [admin, token, loadAllAdminData]);
+
+  const handleLogout = async () => {
+    await apiRequest('/api/admin/logout', { method: 'POST' }).catch(() => {});
+    setToken('');
+    setAdmin(null);
+  };
+
+  const handleExportCsv = async () => {
+    const res = await fetch(getApiUrl('/api/admin/enquiries/export'), {
+      credentials: 'include',
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    });
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'neutrazine-enquiries.csv';
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const updateEnquiryStatus = async (id, status) => {
+    const res = await apiRequest(`/api/admin/enquiries/${id}`, {
+      method: 'PATCH',
+      body: { status },
+      token,
+    });
+    setEnquiries((prev) => prev.map((e) => (e._id === id ? res.enquiry : e)));
+  };
+
+  const deleteEnquiry = async (id) => {
+    if (!window.confirm('Delete this enquiry permanently?')) return;
+    await apiRequest(`/api/admin/enquiries/${id}`, { method: 'DELETE', token });
+    setEnquiries((prev) => prev.filter((e) => e._id !== id));
+  };
+
+  const updateQuoteStatus = async (id, status) => {
+    const res = await apiRequest(`/api/admin/quotes/${id}`, {
+      method: 'PATCH',
+      body: { status },
+      token,
+    });
+    setQuotes((prev) => prev.map((q) => (q._id === id ? res.quote : q)));
+  };
+
+  const updateSampleStatus = async (id, status) => {
+    const res = await apiRequest(`/api/admin/sample-kits/${id}`, {
+      method: 'PATCH',
+      body: { status },
+      token,
+    });
+    setSampleOrders((prev) => prev.map((s) => (s._id === id ? res.sampleOrder : s)));
+  };
+
+  const updateBlendStatus = async (id, status) => {
+    const res = await apiRequest(`/api/admin/custom-blends/${id}`, {
+      method: 'PATCH',
+      body: { status },
+      token,
+    });
+    setCustomBlends((prev) => prev.map((b) => (b._id === id ? res.customBlend : b)));
+  };
+
+  const updateTourStatus = async (id, status) => {
+    const res = await apiRequest(`/api/admin/plant-tours/${id}`, {
+      method: 'PATCH',
+      body: { status },
+      token,
+    });
+    setPlantTours((prev) => prev.map((t) => (t._id === id ? res.plantTour : t)));
+  };
+
+  const openProductEditor = (prod) => {
+    if (prod) {
+      setEditingProduct(prod);
+      setProductForm({
+        name: prod.name,
+        botanicalName: prod.botanicalName || '',
+        hsCode: prod.hsCode || '1211.90',
+        activeCompounds: prod.activeCompounds || '100% Pure Organic',
+        category: prod.category,
+        form: prod.form,
+        shortDescription: prod.shortDescription,
+        description: prod.description,
+        image: prod.image,
+        imageAlt: prod.imageAlt,
+        shelfLife: prod.shelfLife,
+        moqKg: prod.moqKg,
+        pricePerKg: prod.pricePerKg,
+        moisturePercent: prod.moisturePercent,
+        meshOrSize: prod.meshOrSize,
+        rehydrationRatio: prod.rehydrationRatio,
+        inStock: Boolean(prod.inStock),
+      });
+    } else {
+      setEditingProduct(null);
+      setProductForm({
+        name: '',
+        botanicalName: '',
+        hsCode: '1211.90',
+        activeCompounds: '100% Pure Organic',
+        category: 'Organic Botanicals',
+        form: 'Powder',
+        shortDescription: '',
+        description: '',
+        image: 'https://images.unsplash.com/photo-1557844352-761f2565b576?auto=format&fit=crop&w=900&q=80',
+        imageAlt: '',
+        shelfLife: '24 Months',
+        moqKg: 50,
+        pricePerKg: 450,
+        moisturePercent: '< 4.8%',
+        meshOrSize: '100 Mesh',
+        rehydrationRatio: '1 : 8',
+        inStock: true,
+      });
+    }
+    setProductFormOpen(true);
+  };
+
+  const saveProduct = async (e) => {
+    e.preventDefault();
+    const payload = {
+      ...productForm,
+      imageAlt: productForm.imageAlt || `${productForm.name} by Neutrazine Agrotec`,
+      uses: editingProduct?.uses || ['Capsules & Tablets', 'Functional Beverages'],
+      packagingOptions: editingProduct?.packagingOptions || ['500g', '1kg', '5kg', '25kg Bulk'],
+      applications: editingProduct?.applications || ['Capsules & Tablets'],
+      gradeOptions: editingProduct?.gradeOptions || [],
+    };
+
+    if (editingProduct) {
+      await apiRequest(`/api/admin/products/${editingProduct._id}`, {
+        method: 'PUT',
+        body: payload,
+        token,
+      });
+    } else {
+      await apiRequest('/api/admin/products', {
+        method: 'POST',
+        body: payload,
+        token,
+      });
+    }
+    setProductFormOpen(false);
+    await loadAllAdminData(token, role);
+  };
+
+  const deleteProduct = async (id) => {
+    if (!window.confirm('Delete this product from catalog?')) return;
+    await apiRequest(`/api/admin/products/${id}`, { method: 'DELETE', token });
+    setProducts((prev) => prev.filter((p) => p._id !== id));
+  };
+
+  const deleteBlog = async (id) => {
+    if (!window.confirm('Delete this blog article permanently?')) return;
+    await apiRequest(`/api/admin/blogs/${id}`, { method: 'DELETE', token });
+    setBlogs((prev) => prev.filter((b) => b._id !== id));
+  };
+
+  const handlePasswordChange = async (e) => {
+    e.preventDefault();
+    setPwMsg('');
+    try {
+      const res = await apiRequest('/api/admin/settings/password', {
+        method: 'PUT',
+        body: pwForm,
+        token,
+      });
+      setStoredAdminToken(res.token);
+      setToken(res.token);
+      setPwForm({ currentPassword: '', newPassword: '' });
+      setPwMsg('Password rotated successfully. Prior sessions invalidated.');
+    } catch (err) {
+      setPwMsg(err.message || 'Failed to update password');
+    }
+  };
+
+  const handleContactSave = async (e) => {
+    e.preventDefault();
+    setContactMsg('');
+    try {
+      const res = await apiRequest('/api/admin/settings/contact', {
+        method: 'PUT',
+        body: contactForm,
+        token,
+      });
+      setSeo(res.seo);
+      setContactMsg('Company contact details updated!');
+    } catch (err) {
+      setContactMsg(err.message || 'Failed to update contact details');
+    }
+  };
+
+  const handleCreateTeamUser = async (e) => {
+    e.preventDefault();
+    setTeamMsg('');
+    try {
+      const res = await apiRequest('/api/admin/users', {
+        method: 'POST',
+        body: teamForm,
+        token,
+      });
+      setTeamUsers((prev) => [res.user, ...prev]);
+      setTeamForm({ name: '', email: '', password: '', role: 'export_sales' });
+      setTeamMsg(`Added ${res.user.email} (${res.user.role})`);
+    } catch (err) {
+      setTeamMsg(err.message || 'Failed to create team user');
+    }
+  };
+
+  const deleteTeamUser = async (id) => {
+    if (!window.confirm('Revoke this team member account?')) return;
+    await apiRequest(`/api/admin/users/${id}`, { method: 'DELETE', token });
+    setTeamUsers((prev) => prev.filter((u) => u._id !== id));
+  };
+
+  const updateBuyerContractDiscount = async (buyerId, contractDiscountPct) => {
+    const res = await apiRequest(`/api/admin/buyers/${buyerId}`, {
+      method: 'PATCH',
+      body: { contractDiscountPct: Number(contractDiscountPct) },
+      token,
+    });
+    setBuyersList((prev) => prev.map((b) => (b._id === buyerId ? res.buyer : b)));
+  };
+
+  if (checkingAuth) {
+    return (
+      <div className="py-24 text-center text-sm font-bold text-forest">
+        Verifying admin session...
+      </div>
+    );
+  }
+
+  if (!admin) {
+    return (
+      <main className="flex min-h-[82vh] items-center justify-center px-4 py-12">
+        <SeoHead title="Admin Login | Neutrazine Agrotec Pvt. Ltd." />
+        <div className="w-full max-w-md rounded-3xl border border-forest/15 bg-white p-8 shadow-elevated">
+          <div className="flex items-center gap-3">
+            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-forest text-harvest">
+              <Lock className="h-5 w-5" />
+            </span>
+            <div>
+              <h1 className="font-heading text-xl font-extrabold text-forest">
+                Neutrazine Admin &amp; SEO CMS
+              </h1>
+              <p className="text-xs text-charcoal-muted">JWT + Role-Based Access Control</p>
+            </div>
+          </div>
+
+          {mfaChallengeToken ? (
+            <form onSubmit={handleMfaLogin} className="mt-6 space-y-4">
+              {loginError && (
+                <div className="rounded-2xl bg-red-50 p-3 text-xs font-semibold text-red-700">
+                  {loginError}
+                </div>
+              )}
+              <div className="rounded-2xl bg-leaf-light/60 p-3.5 text-xs font-semibold text-forest">
+                Two-Factor Authentication (TOTP) is active for <strong>{loginForm.email}</strong>.
+              </div>
+              <div>
+                <label className="text-xs font-bold text-forest">6-Digit Authenticator Code</label>
+                <input
+                  required
+                  maxLength={6}
+                  value={mfaLoginCode}
+                  onChange={(e) => setMfaLoginCode(e.target.value)}
+                  placeholder="123456"
+                  className="mt-1.5 w-full rounded-2xl border border-forest/15 bg-cream/40 px-4 py-3 text-center font-mono text-lg font-extrabold tracking-widest outline-none focus:border-leaf"
+                />
+              </div>
+              <button
+                type="submit"
+                disabled={loggingIn}
+                className="w-full rounded-full bg-forest py-3.5 font-heading text-sm font-extrabold text-white shadow-soft"
+              >
+                {loggingIn ? 'Verifying 2FA...' : 'Verify & Open Dashboard'}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMfaChallengeToken('');
+                  setMfaLoginCode('');
+                }}
+                className="w-full text-center text-xs font-bold text-charcoal-muted hover:text-forest"
+              >
+                Back to Email Login
+              </button>
+            </form>
+          ) : (
+            <form onSubmit={handleLogin} className="mt-6 space-y-4">
+              {loginError && (
+                <div className="rounded-2xl bg-red-50 p-3 text-xs font-semibold text-red-700">
+                  {loginError}
+                </div>
+              )}
+              <div>
+                <label className="text-xs font-bold text-forest">Admin Email</label>
+                <input
+                  required
+                  type="email"
+                  value={loginForm.email}
+                  onChange={(e) => setLoginForm({ ...loginForm, email: e.target.value })}
+                  placeholder="admin@neutrazineagrotec.com"
+                  className="mt-1.5 w-full rounded-2xl border border-forest/15 bg-cream/40 px-4 py-3 text-sm outline-none focus:border-leaf"
+                />
+              </div>
+              <div>
+                <label className="text-xs font-bold text-forest">Password</label>
+                <input
+                  required
+                  type="password"
+                  value={loginForm.password}
+                  onChange={(e) => setLoginForm({ ...loginForm, password: e.target.value })}
+                  placeholder="Enter admin password"
+                  className="mt-1.5 w-full rounded-2xl border border-forest/15 bg-cream/40 px-4 py-3 text-sm outline-none focus:border-leaf"
+                />
+              </div>
+              <button
+                type="submit"
+                disabled={loggingIn}
+                className="w-full rounded-full bg-forest py-3.5 font-heading text-sm font-extrabold text-white shadow-soft transition hover:bg-forest-light disabled:opacity-60"
+              >
+                {loggingIn ? 'Authenticating...' : 'Sign In Securely'}
+              </button>
+            </form>
+          )}
+        </div>
+      </main>
+    );
+  }
+
+  return (
+    <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <SeoHead title="Admin Dashboard & SEO CMS | Neutrazine Agrotec" />
+
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-forest p-6 text-white shadow-soft">
+        <div>
+          <div className="flex items-center gap-2 text-xs font-bold text-harvest">
+            <ShieldCheck className="h-4 w-4" />
+            <span>Authenticated: {admin.email}</span>
+            <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] uppercase text-white">
+              {role.replace('_', ' ')}
+            </span>
+          </div>
+          <h1 className="mt-1 font-heading text-2xl font-extrabold">
+            Neutrazine Global Export &amp; SEO Command Center
+          </h1>
+        </div>
+        <button
+          type="button"
+          onClick={handleLogout}
+          className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-xs font-bold text-white hover:bg-white/20"
+        >
+          <LogOut className="h-4 w-4" />
+          Sign Out
+        </button>
+      </div>
+
+      <div className="mt-6 flex flex-wrap gap-2">
+        {visibleTabs.map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            onClick={() => {
+              setActiveTab(tab.id);
+              setCreatingBlog(false);
+              setEditingBlog(null);
+            }}
+            className={`inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-extrabold transition ${
+              activeTab === tab.id
+                ? 'bg-harvest text-white shadow-soft'
+                : 'border border-forest/15 bg-white text-forest hover:bg-forest/5'
+            }`}
+          >
+            <tab.icon className="h-4 w-4" />
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
+      {liveAlert && (
+        <div className="mt-4 rounded-2xl border border-leaf/30 bg-leaf-light px-4 py-3 text-xs font-extrabold text-forest shadow-sm">
+          ● Live Feed Alert: {liveAlert}
+        </div>
+      )}
+
+      {/* DASHBOARD */}
+      {activeTab === 'dashboard' && stats && (
+        <div className="mt-6 space-y-6">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {[
+              { label: 'Total Enquiries', value: stats.totalEnquiries, sub: `${stats.newEnquiries} New` },
+              { label: 'Export Quotes', value: stats.totalQuotes, sub: 'Proforma Pipeline' },
+              { label: 'Sample Kits', value: stats.totalSampleOrders || 0, sub: 'DHL R&D Orders' },
+              {
+                label: 'Blog Articles',
+                value: stats.totalBlogs,
+                sub: `${stats.publishedBlogs} Live • ${stats.draftBlogs} Draft`,
+              },
+              { label: 'Article Views', value: stats.totalViews.toLocaleString(), sub: `${stats.totalProducts} SKUs` },
+            ].map((kpi) => (
+              <div key={kpi.label} className="rounded-3xl border border-forest/10 bg-white p-5 shadow-soft">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-charcoal-muted">
+                  {kpi.label}
+                </div>
+                <div className="mt-2 font-heading text-3xl font-extrabold text-forest">
+                  {kpi.value}
+                </div>
+                <div className="mt-1 text-xs font-semibold text-leaf">{kpi.sub}</div>
+              </div>
+            ))}
+          </div>
+
+          {role === 'super_admin' && (
+            <div className="rounded-3xl border border-forest/10 bg-white p-6 shadow-soft">
+              <h2 className="font-heading text-lg font-extrabold text-forest">Security Audit Trail</h2>
+              <div className="mt-4 overflow-x-auto">
+                <table className="w-full text-left text-xs">
+                  <thead>
+                    <tr className="border-b border-forest/10 text-charcoal-muted">
+                      <th className="py-2 pr-4">Time</th>
+                      <th className="py-2 pr-4">Admin</th>
+                      <th className="py-2 pr-4">Action</th>
+                      <th className="py-2 pr-4">Details</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-forest/5">
+                    {auditLogs.map((log) => (
+                      <tr key={log._id}>
+                        <td className="py-2.5 pr-4 text-charcoal-muted">
+                          {new Date(log.createdAt).toLocaleString()}
+                        </td>
+                        <td className="py-2.5 pr-4 font-semibold text-forest">{log.adminEmail}</td>
+                        <td className="py-2.5 pr-4">
+                          <span className="rounded-full bg-cream px-2.5 py-0.5 font-bold text-forest">
+                            {log.action}
+                          </span>
+                        </td>
+                        <td className="py-2.5 pr-4 text-charcoal">{log.details}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* ENQUIRIES */}
+      {activeTab === 'enquiries' && (
+        <div className="mt-6 rounded-3xl border border-forest/10 bg-white p-6 shadow-soft">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="font-heading text-xl font-extrabold text-forest">
+              Customer Enquiries ({enquiries.length})
+            </h2>
+            <button
+              type="button"
+              onClick={handleExportCsv}
+              className="inline-flex items-center gap-2 rounded-full bg-forest px-4 py-2 text-xs font-bold text-white"
+            >
+              <Download className="h-3.5 w-3.5" />
+              Export CSV
+            </button>
+          </div>
+
+          <div className="mt-4 overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead>
+                <tr className="border-b border-forest/10 text-charcoal-muted">
+                  <th className="py-3 pr-4">ID</th>
+                  <th className="py-3 pr-4">Contact</th>
+                  <th className="py-3 pr-4">Company</th>
+                  <th className="py-3 pr-4">Product &amp; Qty</th>
+                  <th className="py-3 pr-4">Status</th>
+                  <th className="py-3 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-forest/10">
+                {enquiries.map((enq) => (
+                  <tr key={enq._id}>
+                    <td className="py-3 pr-4 font-extrabold text-harvest">{enq.enquiryCode}</td>
+                    <td className="py-3 pr-4">
+                      <div className="font-bold text-forest">{enq.name}</div>
+                      <div className="text-charcoal-muted">
+                        {enq.email} • {enq.phone}
+                      </div>
+                    </td>
+                    <td className="py-3 pr-4 font-semibold">{enq.companyName}</td>
+                    <td className="py-3 pr-4">
+                      <div>{enq.productInterest}</div>
+                      <div className="text-charcoal-muted">{enq.quantity}</div>
+                    </td>
+                    <td className="py-3 pr-4">
+                      <select
+                        value={enq.status}
+                        onChange={(e) => updateEnquiryStatus(enq._id, e.target.value)}
+                        className="rounded-xl border border-forest/15 bg-cream/60 px-2.5 py-1 font-bold text-forest"
+                      >
+                        <option value="New">New</option>
+                        <option value="Contacted">Contacted</option>
+                        <option value="Qualified">Qualified</option>
+                        <option value="Closed">Closed</option>
+                      </select>
+                    </td>
+                    <td className="py-3 text-right">
+                      <button
+                        type="button"
+                        onClick={() => deleteEnquiry(enq._id)}
+                        className="rounded-lg p-1.5 text-red-600 hover:bg-red-50"
+                        aria-label="Delete enquiry"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+                {enquiries.length === 0 && (
+                  <tr>
+                    <td colSpan={6} className="py-8 text-center text-charcoal-muted">
+                      No enquiries submitted yet.
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {/* QUOTES */}
+      {activeTab === 'quotes' && (
+        <div className="mt-6 rounded-3xl border border-forest/10 bg-white p-6 shadow-soft">
+          <h2 className="font-heading text-xl font-extrabold text-forest">
+            Bulk Quote Requests ({quotes.length})
+          </h2>
+          <div className="mt-4 overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead>
+                <tr className="border-b border-forest/10 text-charcoal-muted">
+                  <th className="py-3 pr-4">Quote ID</th>
+                  <th className="py-3 pr-4">Company</th>
+                  <th className="py-3 pr-4">Items</th>
+                  <th className="py-3 pr-4">Incoterm / Pack</th>
+                  <th className="py-3 pr-4">Est. Total</th>
+                  <th className="py-3 pr-4">Status</th>
+                  <th className="py-3 text-right">PDF</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-forest/10">
+                {quotes.map((q) => (
+                  <tr key={q._id}>
+                    <td className="py-3 pr-4 font-extrabold text-harvest">{q.quoteCode}</td>
+                    <td className="py-3 pr-4">
+                      <div className="font-bold text-forest">{q.companyName}</div>
+                      <div className="text-charcoal-muted">
+                        {q.contactName} • {q.email}
+                      </div>
+                    </td>
+                    <td className="py-3 pr-4">
+                      {(q.items || []).map((it, idx) => (
+                        <div key={`${it.productId}-${idx}`}>
+                          {it.productName} ({it.grade || 'Raw'}): <strong>{it.quantityKg}kg</strong>
+                        </div>
+                      ))}
+                    </td>
+                    <td className="py-3 pr-4">
+                      {q.incoterm || q.destination} • {q.packaging}
+                    </td>
+                    <td className="py-3 pr-4 font-extrabold text-forest">
+                      ₹{(q.totalEstimatedInr || 0).toLocaleString('en-IN')} ({q.currency || 'USD'})
+                    </td>
+                    <td className="py-3 pr-4">
+                      <select
+                        value={q.status}
+                        onChange={(e) => updateQuoteStatus(q._id, e.target.value)}
+                        className="rounded-xl border border-forest/15 bg-cream/60 px-2.5 py-1 font-bold text-forest"
+                      >
+                        <option value="Pending">Pending</option>
+                        <option value="Quoted">Quoted</option>
+                        <option value="Approved">Approved</option>
+                      </select>
+                    </td>
+                    <td className="py-3 text-right">
+                      <a
+                        href={getApiUrl(
+                          `/api/quotes/${q.quoteCode}/proforma.pdf?email=${encodeURIComponent(q.email)}`
+                        )}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 rounded-lg bg-cream px-2.5 py-1 font-bold text-forest hover:bg-forest hover:text-white"
+                      >
+                        <FileDown className="h-3.5 w-3.5" />
+                        PDF
+                      </a>
+                    </td>
+                  </tr>
+                ))}
+                {quotes.length === 0 && (
+                  <tr>
+                    <td colSpan={7} className="py-8 text-center text-charcoal-muted">
+                      No bulk quote requests yet.
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {/* SAMPLE KITS */}
+      {activeTab === 'samples' && (
+        <div className="mt-6 rounded-3xl border border-forest/10 bg-white p-6 shadow-soft">
+          <h2 className="font-heading text-xl font-extrabold text-forest">
+            International R&amp;D Sample Kit Orders ({sampleOrders.length})
+          </h2>
+          <div className="mt-4 overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead>
+                <tr className="border-b border-forest/10 text-charcoal-muted">
+                  <th className="py-3 pr-4">Sample ID</th>
+                  <th className="py-3 pr-4">Buyer / Country</th>
+                  <th className="py-3 pr-4">Selected Botanicals</th>
+                  <th className="py-3 pr-4">Address</th>
+                  <th className="py-3 pr-4">Payment / Tracking</th>
+                  <th className="py-3 pr-4">Status</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-forest/10">
+                {sampleOrders.map((s) => (
+                  <tr key={s._id}>
+                    <td className="py-3 pr-4 font-extrabold text-harvest">{s.sampleCode}</td>
+                    <td className="py-3 pr-4">
+                      <div className="font-bold text-forest">{s.companyName}</div>
+                      <div className="text-charcoal-muted">
+                        {s.contactName} • {s.country} • {s.email}
+                      </div>
+                    </td>
+                    <td className="py-3 pr-4">
+                      {(s.selectedProducts || []).map((p) => (
+                        <span
+                          key={p}
+                          className="mb-1 mr-1 inline-block rounded-full bg-leaf-light px-2 py-0.5 text-[10px] font-bold text-forest"
+                        >
+                          {p}
+                        </span>
+                      ))}
+                    </td>
+                    <td className="py-3 pr-4 max-w-xs text-charcoal-muted">{s.shippingAddress}</td>
+                    <td className="py-3 pr-4">
+                      <span
+                        className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                          s.paymentStatus === 'Paid'
+                            ? 'bg-leaf-light text-leaf'
+                            : 'bg-harvest-light text-harvest-dark'
+                        }`}
+                      >
+                        {s.paymentStatus || 'Pending'} ($99)
+                      </span>
+                      {s.trackingNumber && (
+                        <div className="mt-1 font-mono text-[10px] text-forest">
+                          {s.trackingNumber}
+                        </div>
+                      )}
+                    </td>
+                    <td className="py-3 pr-4">
+                      <select
+                        value={s.status}
+                        onChange={(e) => updateSampleStatus(s._id, e.target.value)}
+                        className="rounded-xl border border-forest/15 bg-cream/60 px-2.5 py-1 font-bold text-forest"
+                      >
+                        <option value="Requested">Requested</option>
+                        <option value="Dispatched">Dispatched</option>
+                        <option value="Delivered">Delivered</option>
+                      </select>
+                    </td>
+                  </tr>
+                ))}
+                {sampleOrders.length === 0 && (
+                  <tr>
+                    <td colSpan={6} className="py-8 text-center text-charcoal-muted">
+                      No R&amp;D sample kit orders yet.
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {/* OEM BLENDS */}
+      {activeTab === 'blends' && (
+        <div className="mt-6 rounded-3xl border border-forest/10 bg-white p-6 shadow-soft">
+          <h2 className="font-heading text-xl font-extrabold text-forest">
+            Custom OEM Formulations ({customBlends.length})
+          </h2>
+          <div className="mt-4 overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead>
+                <tr className="border-b border-forest/10 text-charcoal-muted">
+                  <th className="py-3 pr-4">Blend ID</th>
+                  <th className="py-3 pr-4">Brand / Contact</th>
+                  <th className="py-3 pr-4">Formula Ratios</th>
+                  <th className="py-3 pr-4">Format &amp; Qty</th>
+                  <th className="py-3 pr-4">Status</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-forest/10">
+                {customBlends.map((b) => (
+                  <tr key={b._id}>
+                    <td className="py-3 pr-4 font-extrabold text-harvest">{b.blendCode}</td>
+                    <td className="py-3 pr-4">
+                      <div className="font-bold text-forest">{b.companyName}</div>
+                      <div className="text-charcoal-muted">
+                        {b.contactName} • {b.email}
+                      </div>
+                    </td>
+                    <td className="py-3 pr-4">
+                      {(b.components || []).map((c, i) => (
+                        <div key={i}>
+                          {c.percentage}% {c.productName}
+                        </div>
+                      ))}
+                    </td>
+                    <td className="py-3 pr-4">
+                      <div>{b.format}</div>
+                      <div className="text-charcoal-muted">
+                        {b.packaging} • {b.quantityKg} kg
+                      </div>
+                    </td>
+                    <td className="py-3 pr-4">
+                      <select
+                        value={b.status}
+                        onChange={(e) => updateBlendStatus(b._id, e.target.value)}
+                        className="rounded-xl border border-forest/15 bg-cream/60 px-2.5 py-1 font-bold text-forest"
+                      >
+                        <option value="Pending">Pending</option>
+                        <option value="Formulating">Formulating</option>
+                        <option value="Quoted">Quoted</option>
+                      </select>
+                    </td>
+                  </tr>
+                ))}
+                {customBlends.length === 0 && (
+                  <tr>
+                    <td colSpan={5} className="py-8 text-center text-charcoal-muted">
+                      No custom OEM blend requests yet.
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {/* PLANT TOURS */}
+      {activeTab === 'tours' && (
+        <div className="mt-6 rounded-3xl border border-forest/10 bg-white p-6 shadow-soft">
+          <h2 className="font-heading text-xl font-extrabold text-forest">
+            Video Plant Audit Bookings ({plantTours.length})
+          </h2>
+          <div className="mt-4 overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead>
+                <tr className="border-b border-forest/10 text-charcoal-muted">
+                  <th className="py-3 pr-4">Tour ID</th>
+                  <th className="py-3 pr-4">Company / Buyer</th>
+                  <th className="py-3 pr-4">Facility</th>
+                  <th className="py-3 pr-4">Date &amp; Slot</th>
+                  <th className="py-3 pr-4">Status</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-forest/10">
+                {plantTours.map((t) => (
+                  <tr key={t._id}>
+                    <td className="py-3 pr-4 font-extrabold text-harvest">{t.tourCode}</td>
+                    <td className="py-3 pr-4">
+                      <div className="font-bold text-forest">{t.companyName}</div>
+                      <div className="text-charcoal-muted">
+                        {t.contactName} • {t.phone} • {t.email}
+                      </div>
+                    </td>
+                    <td className="py-3 pr-4">{t.facility}</td>
+                    <td className="py-3 pr-4">
+                      <div className="font-semibold text-forest">{t.preferredDate}</div>
+                      <div className="text-charcoal-muted">{t.preferredSlot}</div>
+                    </td>
+                    <td className="py-3 pr-4">
+                      <select
+                        value={t.status}
+                        onChange={(e) => updateTourStatus(t._id, e.target.value)}
+                        className="rounded-xl border border-forest/15 bg-cream/60 px-2.5 py-1 font-bold text-forest"
+                      >
+                        <option value="Requested">Requested</option>
+                        <option value="Confirmed">Confirmed</option>
+                        <option value="Completed">Completed</option>
+                      </select>
+                    </td>
+                  </tr>
+                ))}
+                {plantTours.length === 0 && (
+                  <tr>
+                    <td colSpan={5} className="py-8 text-center text-charcoal-muted">
+                      No video plant tour requests yet.
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {/* PRODUCTS */}
+      {activeTab === 'products' && (
+        <div className="mt-6 space-y-6">
+          <div className="flex items-center justify-between">
+            <h2 className="font-heading text-xl font-extrabold text-forest">
+              Products Catalog ({products.length})
+            </h2>
+            <button
+              type="button"
+              onClick={() => openProductEditor(null)}
+              className="inline-flex items-center gap-1.5 rounded-full bg-harvest px-5 py-2.5 text-xs font-extrabold text-white shadow-soft"
+            >
+              <Plus className="h-4 w-4" />
+              Add Product
+            </button>
+          </div>
+
+          {productFormOpen && (
+            <form
+              onSubmit={saveProduct}
+              className="grid gap-4 rounded-3xl border border-forest/15 bg-white p-6 shadow-soft sm:grid-cols-3"
+            >
+              <input
+                required
+                placeholder="Product Name *"
+                value={productForm.name}
+                onChange={(e) => setProductForm({ ...productForm, name: e.target.value })}
+                className="rounded-xl border border-forest/15 px-3.5 py-2 text-xs"
+              />
+              <input
+                placeholder="Botanical Name (e.g. Moringa oleifera)"
+                value={productForm.botanicalName}
+                onChange={(e) => setProductForm({ ...productForm, botanicalName: e.target.value })}
+                className="rounded-xl border border-forest/15 px-3.5 py-2 text-xs"
+              />
+              <input
+                placeholder="Export HS Code (e.g. 1211.90.29)"
+                value={productForm.hsCode}
+                onChange={(e) => setProductForm({ ...productForm, hsCode: e.target.value })}
+                className="rounded-xl border border-forest/15 px-3.5 py-2 text-xs"
+              />
+              <select
+                value={productForm.category}
+                onChange={(e) => setProductForm({ ...productForm, category: e.target.value })}
+                className="rounded-xl border border-forest/15 px-3.5 py-2 text-xs font-bold"
+              >
+                <option value="Organic Botanicals">Organic Botanicals</option>
+                <option value="Superfoods">Superfoods</option>
+                <option value="Vegetables">Vegetables</option>
+                <option value="Fruits">Fruits</option>
+              </select>
+              <select
+                value={productForm.form}
+                onChange={(e) => setProductForm({ ...productForm, form: e.target.value })}
+                className="rounded-xl border border-forest/15 px-3.5 py-2 text-xs font-bold"
+              >
+                <option value="Powder">Powder</option>
+                <option value="Capsules">Capsules</option>
+                <option value="Flakes">Flakes</option>
+              </select>
+              <input
+                placeholder="Active Compounds (e.g. >2.5% Withanolides)"
+                value={productForm.activeCompounds}
+                onChange={(e) => setProductForm({ ...productForm, activeCompounds: e.target.value })}
+                className="rounded-xl border border-forest/15 px-3.5 py-2 text-xs"
+              />
+              <input
+                required
+                type="number"
+                placeholder="Price/kg (INR)"
+                value={productForm.pricePerKg}
+                onChange={(e) => setProductForm({ ...productForm, pricePerKg: Number(e.target.value) })}
+                className="rounded-xl border border-forest/15 px-3.5 py-2 text-xs"
+              />
+              <input
+                required
+                type="number"
+                placeholder="MOQ (kg)"
+                value={productForm.moqKg}
+                onChange={(e) => setProductForm({ ...productForm, moqKg: Number(e.target.value) })}
+                className="rounded-xl border border-forest/15 px-3.5 py-2 text-xs"
+              />
+              <label className="flex items-center gap-2 text-xs font-bold text-forest">
+                <input
+                  type="checkbox"
+                  checked={productForm.inStock}
+                  onChange={(e) => setProductForm({ ...productForm, inStock: e.target.checked })}
+                />
+                In Stock
+              </label>
+              <input
+                required
+                placeholder="Short Description *"
+                value={productForm.shortDescription}
+                onChange={(e) => setProductForm({ ...productForm, shortDescription: e.target.value })}
+                className="rounded-xl border border-forest/15 px-3.5 py-2 text-xs sm:col-span-3"
+              />
+              <textarea
+                required
+                rows={2}
+                placeholder="Full Description *"
+                value={productForm.description}
+                onChange={(e) => setProductForm({ ...productForm, description: e.target.value })}
+                className="rounded-xl border border-forest/15 px-3.5 py-2 text-xs sm:col-span-3"
+              />
+              <div className="flex gap-2 sm:col-span-3">
+                <button
+                  type="submit"
+                  className="rounded-full bg-forest px-5 py-2 text-xs font-extrabold text-white"
+                >
+                  {editingProduct ? 'Update Product' : 'Create Product'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setProductFormOpen(false)}
+                  className="rounded-full border border-forest/15 px-5 py-2 text-xs font-bold"
+                >
+                  Cancel
+                </button>
+              </div>
+            </form>
+          )}
+
+          <div className="overflow-x-auto rounded-3xl border border-forest/10 bg-white p-6 shadow-soft">
+            <table className="w-full text-left text-xs">
+              <thead>
+                <tr className="border-b border-forest/10 text-charcoal-muted">
+                  <th className="py-3 pr-4">Product</th>
+                  <th className="py-3 pr-4">Category / HS</th>
+                  <th className="py-3 pr-4">Price/kg</th>
+                  <th className="py-3 pr-4">MOQ</th>
+                  <th className="py-3 pr-4">Stock</th>
+                  <th className="py-3 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-forest/10">
+                {products.map((p) => (
+                  <tr key={p._id}>
+                    <td className="py-3 pr-4 font-bold text-forest">
+                      <div>{p.name}</div>
+                      {p.botanicalName && (
+                        <div className="text-[11px] italic text-leaf">{p.botanicalName}</div>
+                      )}
+                    </td>
+                    <td className="py-3 pr-4">
+                      {p.category} • {p.hsCode || '—'}
+                    </td>
+                    <td className="py-3 pr-4 font-extrabold">₹{p.pricePerKg}</td>
+                    <td className="py-3 pr-4">{p.moqKg} kg</td>
+                    <td className="py-3 pr-4">
+                      <span
+                        className={`rounded-full px-2.5 py-0.5 font-bold ${
+                          p.inStock ? 'bg-leaf-light text-leaf' : 'bg-red-50 text-red-600'
+                        }`}
+                      >
+                        {p.inStock ? 'In Stock' : 'Out of Stock'}
+                      </span>
+                    </td>
+                    <td className="py-3 text-right space-x-2">
+                      <button
+                        type="button"
+                        onClick={() => openProductEditor(p)}
+                        className="rounded-lg bg-cream px-3 py-1 font-bold text-forest hover:bg-forest/10"
+                      >
+                        Edit
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => deleteProduct(p._id)}
+                        className="rounded-lg p-1 text-red-600 hover:bg-red-50"
+                        aria-label={`Delete ${p.name}`}
+                      >
+                        <Trash2 className="inline h-4 w-4" />
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {/* BLOGS & SEO */}
+      {activeTab === 'blogs' && (
+        <div className="mt-6 space-y-8">
+          {creatingBlog || editingBlog ? (
+            <BlogSeoEditor
+              initialBlog={editingBlog}
+              token={token}
+              onSaved={async () => {
+                setCreatingBlog(false);
+                setEditingBlog(null);
+                await loadAllAdminData(token, role);
+              }}
+              onCancel={() => {
+                setCreatingBlog(false);
+                setEditingBlog(null);
+              }}
+            />
+          ) : (
+            <>
+              <div className="rounded-3xl border border-forest/10 bg-white p-6 shadow-soft">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h2 className="font-heading text-xl font-extrabold text-forest">
+                      Blog Manager &amp; Per-Article SEO ({blogs.length})
+                    </h2>
+                    <p className="text-xs text-charcoal-muted">
+                      Manage published articles, drafts, scheduled posts, meta tags, and Google SERP previews.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setCreatingBlog(true)}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-harvest px-5 py-2.5 text-xs font-extrabold text-white shadow-soft"
+                  >
+                    <Plus className="h-4 w-4" />
+                    Add New Blog
+                  </button>
+                </div>
+
+                <div className="mt-5 overflow-x-auto">
+                  <table className="w-full text-left text-xs">
+                    <thead>
+                      <tr className="border-b border-forest/10 text-charcoal-muted">
+                        <th className="py-3 pr-4">Title</th>
+                        <th className="py-3 pr-4">Category</th>
+                        <th className="py-3 pr-4">Status</th>
+                        <th className="py-3 pr-4">Views</th>
+                        <th className="py-3 pr-4">Date</th>
+                        <th className="py-3 text-right">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-forest/10">
+                      {blogs.map((b) => (
+                        <tr key={b._id}>
+                          <td className="py-3 pr-4 font-bold text-forest">
+                            <div>{b.title}</div>
+                            <div className="text-[11px] font-mono text-charcoal-muted">
+                              /blog/{b.slug}
+                            </div>
+                          </td>
+                          <td className="py-3 pr-4">{b.category}</td>
+                          <td className="py-3 pr-4">
+                            <span
+                              className={`rounded-full px-2.5 py-0.5 font-bold ${
+                                b.status === 'Published'
+                                  ? 'bg-leaf-light text-leaf'
+                                  : 'bg-harvest-light text-harvest-dark'
+                              }`}
+                            >
+                              {b.status}
+                            </span>
+                          </td>
+                          <td className="py-3 pr-4 font-semibold">
+                            <span className="inline-flex items-center gap-1">
+                              <Eye className="h-3.5 w-3.5 text-leaf" />
+                              {b.views || 0}
+                            </span>
+                          </td>
+                          <td className="py-3 pr-4 text-charcoal-muted">
+                            {new Date(b.publishDate || b.createdAt).toLocaleDateString()}
+                          </td>
+                          <td className="py-3 text-right space-x-2">
+                            <button
+                              type="button"
+                              onClick={() => setEditingBlog(b)}
+                              className="rounded-lg bg-cream px-3 py-1 font-bold text-forest hover:bg-forest/10"
+                            >
+                              Edit &amp; SEO
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => deleteBlog(b._id)}
+                              className="rounded-lg p-1 text-red-600 hover:bg-red-50"
+                              aria-label={`Delete ${b.title}`}
+                            >
+                              <Trash2 className="inline h-4 w-4" />
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              {seo && (
+                <GlobalSeoPanel
+                  initialSeo={seo}
+                  token={token}
+                  onUpdated={(updated) => setSeo(updated)}
+                />
+              )}
+            </>
+          )}
+        </div>
+      )}
+
+      {/* SETTINGS & RBAC */}
+      {activeTab === 'settings' && (
+        <div className="mt-6 space-y-6">
+          <div className="grid gap-6 lg:grid-cols-2">
+            {role === 'super_admin' && (
+              <form
+                onSubmit={handleContactSave}
+                className="space-y-4 rounded-3xl border border-forest/10 bg-white p-6 shadow-soft"
+              >
+                <h2 className="font-heading text-lg font-extrabold text-forest">
+                  Company Contact &amp; Statutory Placeholders
+                </h2>
+                {contactMsg && (
+                  <div className="rounded-xl bg-leaf-light p-3 text-xs font-bold text-forest">
+                    {contactMsg}
+                  </div>
+                )}
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <input
+                    value={contactForm.contactPhone}
+                    onChange={(e) => setContactForm({ ...contactForm, contactPhone: e.target.value })}
+                    placeholder="Phone"
+                    className="rounded-xl border border-forest/15 px-3.5 py-2.5 text-xs"
+                  />
+                  <input
+                    value={contactForm.contactEmail}
+                    onChange={(e) => setContactForm({ ...contactForm, contactEmail: e.target.value })}
+                    placeholder="Email"
+                    className="rounded-xl border border-forest/15 px-3.5 py-2.5 text-xs"
+                  />
+                  <input
+                    value={contactForm.whatsappNumber}
+                    onChange={(e) => setContactForm({ ...contactForm, whatsappNumber: e.target.value })}
+                    placeholder="WhatsApp (with country code)"
+                    className="rounded-xl border border-forest/15 px-3.5 py-2.5 text-xs"
+                  />
+                  <input
+                    value={contactForm.gstPlaceholder}
+                    onChange={(e) => setContactForm({ ...contactForm, gstPlaceholder: e.target.value })}
+                    placeholder="GST Number"
+                    className="rounded-xl border border-forest/15 px-3.5 py-2.5 text-xs"
+                  />
+                  <input
+                    value={contactForm.cinPlaceholder}
+                    onChange={(e) => setContactForm({ ...contactForm, cinPlaceholder: e.target.value })}
+                    placeholder="CIN Number"
+                    className="rounded-xl border border-forest/15 px-3.5 py-2.5 text-xs sm:col-span-2"
+                  />
+                  <textarea
+                    rows={2}
+                    value={contactForm.officeAddress}
+                    onChange={(e) => setContactForm({ ...contactForm, officeAddress: e.target.value })}
+                    placeholder="Facility / Office Address"
+                    className="rounded-xl border border-forest/15 px-3.5 py-2.5 text-xs sm:col-span-2"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  className="rounded-full bg-forest px-6 py-2.5 text-xs font-extrabold text-white"
+                >
+                  Update Contact Info
+                </button>
+              </form>
+            )}
+
+            <form
+              onSubmit={handlePasswordChange}
+              className="space-y-4 rounded-3xl border border-forest/10 bg-white p-6 shadow-soft"
+            >
+              <h2 className="font-heading text-lg font-extrabold text-forest">
+                Rotate Your Admin Password
+              </h2>
+              <p className="text-xs text-charcoal-muted">
+                Minimum 10 characters with uppercase, lowercase, and a digit.
+              </p>
+              {pwMsg && (
+                <div className="rounded-xl bg-cream p-3 text-xs font-bold text-forest">{pwMsg}</div>
+              )}
+              <input
+                required
+                type="password"
+                value={pwForm.currentPassword}
+                onChange={(e) => setPwForm({ ...pwForm, currentPassword: e.target.value })}
+                placeholder="Current Password"
+                className="w-full rounded-xl border border-forest/15 px-3.5 py-2.5 text-xs"
+              />
+              <input
+                required
+                type="password"
+                value={pwForm.newPassword}
+                onChange={(e) => setPwForm({ ...pwForm, newPassword: e.target.value })}
+                placeholder="New Strong Password"
+                className="w-full rounded-xl border border-forest/15 px-3.5 py-2.5 text-xs"
+              />
+              <button
+                type="submit"
+                className="rounded-full bg-harvest px-6 py-2.5 text-xs font-extrabold text-white"
+              >
+                Change Password
+              </button>
+            </form>
+          </div>
+
+          {/* Multi-Factor Authentication (TOTP 2FA) Security Panel */}
+          <div className="rounded-3xl border border-forest/10 bg-white p-6 shadow-soft">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div className="flex items-center gap-2 font-heading text-lg font-extrabold text-forest">
+                  <ShieldCheck className="h-5 w-5 text-leaf" />
+                  Multi-Factor Authentication (Authenticator App TOTP)
+                </div>
+                <p className="mt-1 text-xs text-charcoal-muted">
+                  Protect admin logins with Google Authenticator, Authy, or 1Password 6-digit TOTP codes.
+                </p>
+              </div>
+              <span
+                className={`rounded-full px-3 py-1 text-xs font-extrabold ${
+                  admin.mfaEnabled ? 'bg-leaf-light text-leaf' : 'bg-harvest-light text-harvest-dark'
+                }`}
+              >
+                {admin.mfaEnabled ? 'MFA Active ✓' : 'MFA Not Enabled'}
+              </span>
+            </div>
+
+            {mfaMsg && (
+              <div className="mt-3 rounded-xl bg-cream p-3 text-xs font-bold text-forest">{mfaMsg}</div>
+            )}
+
+            {!admin.mfaEnabled ? (
+              <div className="mt-4 space-y-4">
+                {!mfaSetup ? (
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      setMfaMsg('');
+                      try {
+                        const res = await apiRequest('/api/admin/mfa/setup', { method: 'POST', token });
+                        setMfaSetup(res);
+                      } catch (err) {
+                        setMfaMsg(err.message || 'Could not initialize MFA');
+                      }
+                    }}
+                    className="rounded-full bg-forest px-5 py-2.5 text-xs font-extrabold text-white"
+                  >
+                    Generate Authenticator Secret
+                  </button>
+                ) : (
+                  <div className="space-y-3 rounded-2xl bg-cream/60 p-4 text-xs">
+                    <p className="font-bold text-forest">
+                      1. Enter this Base32 key into your Authenticator App:
+                    </p>
+                    <code className="block rounded-xl bg-white p-2.5 font-mono text-sm font-extrabold tracking-widest text-forest">
+                      {mfaSetup.secret}
+                    </code>
+                    <p className="text-[11px] text-charcoal-muted break-all">
+                      URI: {mfaSetup.otpauthUrl}
+                    </p>
+                    <div className="flex flex-wrap gap-2 pt-1">
+                      <input
+                        value={mfaVerifyCode}
+                        onChange={(e) => setMfaVerifyCode(e.target.value)}
+                        maxLength={6}
+                        placeholder="Enter 6-digit code"
+                        className="rounded-xl border border-forest/20 bg-white px-3.5 py-2 font-mono text-xs font-bold"
+                      />
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          setMfaMsg('');
+                          try {
+                            await apiRequest('/api/admin/mfa/verify-enable', {
+                              method: 'POST',
+                              body: { code: mfaVerifyCode },
+                              token,
+                            });
+                            setAdmin((prev) => ({ ...prev, mfaEnabled: true }));
+                            setMfaSetup(null);
+                            setMfaVerifyCode('');
+                            setMfaMsg('MFA enabled successfully! Next login will require your 6-digit code.');
+                          } catch (err) {
+                            setMfaMsg(err.message || 'Verification failed');
+                          }
+                        }}
+                        className="rounded-full bg-leaf px-5 py-2 text-xs font-extrabold text-white"
+                      >
+                        Verify &amp; Activate 2FA
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div className="mt-4 flex flex-wrap items-center gap-2">
+                <input
+                  type="password"
+                  value={mfaDisablePw}
+                  onChange={(e) => setMfaDisablePw(e.target.value)}
+                  placeholder="Confirm password to disable 2FA"
+                  className="rounded-xl border border-forest/15 px-3.5 py-2 text-xs"
+                />
+                <button
+                  type="button"
+                  onClick={async () => {
+                    setMfaMsg('');
+                    try {
+                      await apiRequest('/api/admin/mfa/disable', {
+                        method: 'POST',
+                        body: { currentPassword: mfaDisablePw },
+                        token,
+                      });
+                      setAdmin((prev) => ({ ...prev, mfaEnabled: false }));
+                      setMfaDisablePw('');
+                      setMfaMsg('MFA disabled.');
+                    } catch (err) {
+                      setMfaMsg(err.message || 'Failed to disable MFA');
+                    }
+                  }}
+                  className="rounded-full border border-red-300 bg-red-50 px-4 py-2 text-xs font-bold text-red-700"
+                >
+                  Disable MFA
+                </button>
+              </div>
+            )}
+          </div>
+
+          {role === 'super_admin' && (
+            <div className="rounded-3xl border border-forest/10 bg-white p-6 shadow-soft">
+              <div className="flex items-center gap-2 font-heading text-lg font-extrabold text-forest">
+                <Users className="h-5 w-5 text-leaf" />
+                Team Role-Based Access Control (RBAC)
+              </div>
+              <p className="mt-1 text-xs text-charcoal-muted">
+                Delegate export enquiries &amp; quotes to <code>export_sales</code> or blog/SEO publishing to <code>seo_editor</code>.
+              </p>
+
+              {teamMsg && (
+                <div className="mt-3 rounded-xl bg-leaf-light px-4 py-2 text-xs font-bold text-forest">
+                  {teamMsg}
+                </div>
+              )}
+
+              <form onSubmit={handleCreateTeamUser} className="mt-4 grid gap-3 sm:grid-cols-5">
+                <input
+                  required
+                  placeholder="Full Name *"
+                  value={teamForm.name}
+                  onChange={(e) => setTeamForm({ ...teamForm, name: e.target.value })}
+                  className="rounded-xl border border-forest/15 px-3 py-2 text-xs"
+                />
+                <input
+                  required
+                  type="email"
+                  placeholder="Team Email *"
+                  value={teamForm.email}
+                  onChange={(e) => setTeamForm({ ...teamForm, email: e.target.value })}
+                  className="rounded-xl border border-forest/15 px-3 py-2 text-xs"
+                />
+                <input
+                  required
+                  type="password"
+                  placeholder="Strong Password *"
+                  value={teamForm.password}
+                  onChange={(e) => setTeamForm({ ...teamForm, password: e.target.value })}
+                  className="rounded-xl border border-forest/15 px-3 py-2 text-xs"
+                />
+                <select
+                  value={teamForm.role}
+                  onChange={(e) => setTeamForm({ ...teamForm, role: e.target.value })}
+                  className="rounded-xl border border-forest/15 px-3 py-2 text-xs font-bold text-forest"
+                >
+                  <option value="export_sales">export_sales</option>
+                  <option value="seo_editor">seo_editor</option>
+                  <option value="super_admin">super_admin</option>
+                </select>
+                <button
+                  type="submit"
+                  className="rounded-full bg-forest px-4 py-2 text-xs font-extrabold text-white"
+                >
+                  + Add Member
+                </button>
+              </form>
+
+              <div className="mt-4 overflow-x-auto">
+                <table className="w-full text-left text-xs">
+                  <thead>
+                    <tr className="border-b border-forest/10 text-charcoal-muted">
+                      <th className="py-2 pr-4">Name</th>
+                      <th className="py-2 pr-4">Email</th>
+                      <th className="py-2 pr-4">Role</th>
+                      <th className="py-2 text-right">Remove</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-forest/5">
+                    {teamUsers.map((u) => (
+                      <tr key={u._id}>
+                        <td className="py-2.5 pr-4 font-bold text-forest">{u.name}</td>
+                        <td className="py-2.5 pr-4">{u.email}</td>
+                        <td className="py-2.5 pr-4">
+                          <span className="rounded-full bg-cream px-2.5 py-0.5 font-bold text-forest">
+                            {u.role}
+                          </span>
+                        </td>
+                        <td className="py-2.5 text-right">
+                          {u._id !== admin.id && (
+                            <button
+                              type="button"
+                              onClick={() => deleteTeamUser(u._id)}
+                              className="rounded-lg p-1 text-red-600 hover:bg-red-50"
+                            >
+                              <Trash2 className="h-4 w-4" />
+                            </button>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+
+          {role === 'super_admin' && (
+            <div className="rounded-3xl border border-forest/10 bg-white p-6 shadow-soft">
+              <div className="flex items-center gap-2 font-heading text-lg font-extrabold text-forest">
+                <ShieldCheck className="h-5 w-5 text-harvest" />
+                Registered B2B Buyers &amp; Negotiated Contract Tiers
+              </div>
+              <p className="mt-1 text-xs text-charcoal-muted">
+                Assign annual contract discounts (0%–35%) automatically applied to quotes from verified buyer accounts.
+              </p>
+              <div className="mt-4 overflow-x-auto">
+                <table className="w-full text-left text-xs">
+                  <thead>
+                    <tr className="border-b border-forest/10 text-charcoal-muted">
+                      <th className="py-2 pr-4">Company / Buyer</th>
+                      <th className="py-2 pr-4">Email</th>
+                      <th className="py-2 pr-4">Country</th>
+                      <th className="py-2 pr-4">Contract Discount %</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-forest/5">
+                    {buyersList.map((b) => (
+                      <tr key={b._id}>
+                        <td className="py-2.5 pr-4 font-bold text-forest">
+                          {b.companyName} ({b.name})
+                        </td>
+                        <td className="py-2.5 pr-4">{b.email}</td>
+                        <td className="py-2.5 pr-4">{b.country}</td>
+                        <td className="py-2.5 pr-4">
+                          <select
+                            value={b.contractDiscountPct || 0}
+                            onChange={(e) => updateBuyerContractDiscount(b._id, e.target.value)}
+                            className="rounded-xl border border-forest/15 bg-cream/60 px-2.5 py-1 font-bold text-forest"
+                          >
+                            {[0, 5, 10, 15, 20, 25].map((pct) => (
+                              <option key={pct} value={pct}>
+                                {pct}% Off
+                              </option>
+                            ))}
+                          </select>
+                        </td>
+                      </tr>
+                    ))}
+                    {buyersList.length === 0 && (
+                      <tr>
+                        <td colSpan={4} className="py-6 text-center text-charcoal-muted">
+                          No registered importer accounts yet.
+                        </td>
+                      </tr>
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+    </main>
+  );
+}
