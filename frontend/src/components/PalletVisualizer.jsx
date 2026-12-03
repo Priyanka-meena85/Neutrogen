@@ -64,7 +64,7 @@ export default function PalletVisualizer() {
               onClick={() => setPalletType(p)}
               className={`rounded-full px-4 py-2 text-xs font-extrabold transition ${
                 palletType === p
-                  ? 'bg-harvest text-white shadow-soft'
+                  ? 'bg-harvest text-forest-dark shadow-soft'
                   : 'border border-forest/15 bg-cream/60 text-forest'
               }`}
             >

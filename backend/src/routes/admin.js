@@ -87,12 +87,14 @@ router.post('/login', authRateLimiter, async (req, res, next) => {
     const admin = await db.adminUsers.findOne({ email });
     if (!admin) {
       recordLoginFailure(`admin:${email}`);
+      await recordAudit(req, { action: 'ADMIN_LOGIN_FAILED', resource: 'AdminUser', details: `Unknown account attempt: ${email}` });
       return res.status(401).json({ error: 'Invalid email or password' });
     }
 
     const match = await bcrypt.compare(password, admin.passwordHash);
     if (!match) {
       recordLoginFailure(`admin:${email}`);
+      await recordAudit(req, { action: 'ADMIN_LOGIN_FAILED', resource: 'AdminUser', resourceId: admin._id, details: `Wrong password for ${email}` });
       return res.status(401).json({ error: 'Invalid email or password' });
     }
 
@@ -322,6 +324,206 @@ router.get('/stats', async (_req, res, next) => {
         totalViews,
       },
       recentAuditLogs: auditLogs.slice(0, 15),
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// --- CRM Analytics (KPIs, trends, funnel, security posture) ---
+const INR_TO_USD = 0.0119;
+const DAY_MS = 86400000;
+
+function dayKey(d) {
+  return new Date(d).toISOString().slice(0, 10);
+}
+
+function countBy(rows, fn) {
+  const m = new Map();
+  rows.forEach((r) => {
+    const k = fn(r);
+    if (k) m.set(k, (m.get(k) || 0) + 1);
+  });
+  return [...m.entries()].map(([label, value]) => ({ label, value })).sort((a, b) => b.value - a.value);
+}
+
+function pctDelta(cur, prev) {
+  if (!prev) return cur ? 100 : 0;
+  return Math.round(((cur - prev) / prev) * 100);
+}
+
+router.get('/analytics', async (req, res, next) => {
+  try {
+    const role = normalizeRole(req.admin?.role);
+    const canSales = role === 'super_admin' || role === 'export_sales';
+    const now = Date.now();
+    const DAYS = 30;
+
+    const [enquiries, quotes, samples, blends, tours, blogs, auditLogs, admins] = await Promise.all([
+      canSales ? db.enquiries.find({}, { sort: { createdAt: -1 } }) : [],
+      canSales ? db.quotes.find({}, { sort: { createdAt: -1 } }) : [],
+      canSales ? db.sampleOrders.find({}, { sort: { createdAt: -1 } }) : [],
+      canSales ? db.customBlends.find({}, { sort: { createdAt: -1 } }) : [],
+      canSales ? db.plantTours.find({}, { sort: { createdAt: -1 } }) : [],
+      db.blogs.find({}, { sort: { createdAt: -1 } }),
+      role === 'super_admin' ? db.auditLogs.find({}, { sort: { createdAt: -1 } }) : [],
+      role === 'super_admin' ? db.adminUsers.find({}) : [],
+    ]);
+
+    const inWindow = (rows, from, to) =>
+      rows.filter((r) => {
+        const t = new Date(r.createdAt).getTime();
+        return t >= from && t < to;
+      });
+    const w0 = now - DAYS * DAY_MS;
+    const w1 = now - 2 * DAYS * DAY_MS;
+
+    const quoteValue = (q) => Number(q.totalEstimatedInr || 0) * INR_TO_USD;
+    const sumUsd = (rows) => rows.reduce((a, q) => a + quoteValue(q), 0);
+
+    const open = quotes.filter((q) => q.status !== 'Approved');
+    const won = quotes.filter((q) => q.status === 'Approved');
+    const pipelineUsd = sumUsd(open);
+    const wonUsd = sumUsd(won);
+
+    const curEnq = inWindow(enquiries, w0, now + DAY_MS);
+    const prevEnq = inWindow(enquiries, w1, w0);
+    const curQuotes = inWindow(quotes, w0, now + DAY_MS);
+    const prevQuotes = inWindow(quotes, w1, w0);
+    const curSamples = inWindow(samples, w0, now + DAY_MS);
+    const prevSamples = inWindow(samples, w1, w0);
+
+    const days = [];
+    for (let i = DAYS - 1; i >= 0; i -= 1) days.push(dayKey(now - i * DAY_MS));
+    const bucket = (rows, valueFn = () => 1) => {
+      const m = Object.fromEntries(days.map((d) => [d, 0]));
+      rows.forEach((r) => {
+        const k = dayKey(r.createdAt);
+        if (k in m) m[k] += valueFn(r);
+      });
+      return days.map((d) => Math.round(m[d] * 100) / 100);
+    };
+
+    const prod = new Map();
+    quotes.forEach((q) =>
+      (q.items || []).forEach((it) => {
+        const k = it.productName || 'Unknown';
+        const cur = prod.get(k) || { label: k, kg: 0, valueUsd: 0 };
+        cur.kg += Number(it.quantityKg || 0);
+        cur.valueUsd += Number(it.lineTotalInr || 0) * INR_TO_USD;
+        prod.set(k, cur);
+      })
+    );
+    const topProducts = [...prod.values()]
+      .sort((a, b) => b.valueUsd - a.valueUsd)
+      .slice(0, 6)
+      .map((p) => ({ ...p, valueUsd: Math.round(p.valueUsd) }));
+
+    // Lead scoring: bigger quantities, detailed message and freshness => hotter lead
+    const kgFrom = (txt) => {
+      const m = String(txt || '').replace(/,/g, '').match(/([\d.]+)\s*(kg|mt|ton|tonne|tons)?/i);
+      if (!m) return 0;
+      const n = parseFloat(m[1]) || 0;
+      return /mt|ton/i.test(m[2] || '') ? n * 1000 : n;
+    };
+    const hotLeads = enquiries
+      .filter((e) => e.status === 'New' || e.status === 'Contacted')
+      .map((e) => {
+        const kg = kgFrom(e.quantity);
+        const ageDays = (now - new Date(e.createdAt).getTime()) / DAY_MS;
+        const score = Math.max(
+          5,
+          Math.min(99, Math.round(35 + Math.min(40, Math.log10(kg + 1) * 12) + (e.message ? 8 : 0) + Math.max(0, 15 - ageDays * 2)))
+        );
+        return {
+          id: e._id,
+          code: e.enquiryCode,
+          company: e.companyName,
+          name: e.name,
+          product: e.productInterest,
+          quantity: e.quantity,
+          status: e.status,
+          score,
+          createdAt: e.createdAt,
+        };
+      })
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 6);
+
+    const feed = [
+      ...enquiries.slice(0, 8).map((e) => ({ type: 'enquiry', title: `New enquiry from ${e.companyName}`, detail: `${e.productInterest} • ${e.quantity}`, at: e.createdAt })),
+      ...quotes.slice(0, 8).map((q) => ({ type: 'quote', title: `Quote ${q.quoteCode} (${q.status})`, detail: `${q.companyName} • $${Math.round(quoteValue(q)).toLocaleString('en-US')}`, at: q.createdAt })),
+      ...samples.slice(0, 8).map((s) => ({ type: 'sample', title: `Sample kit ${s.sampleCode} (${s.status})`, detail: `${s.companyName} • ${s.country}`, at: s.createdAt })),
+      ...blends.slice(0, 4).map((b) => ({ type: 'blend', title: 'OEM blend request', detail: b.companyName || b.email || '', at: b.createdAt })),
+    ]
+      .sort((a, b) => new Date(b.at) - new Date(a.at))
+      .slice(0, 12);
+
+    const me = req.admin?.id ? await db.adminUsers.findById(req.admin.id) : null;
+    const failed7d = auditLogs.filter((l) => l.action === 'ADMIN_LOGIN_FAILED' && now - new Date(l.createdAt).getTime() < 7 * DAY_MS);
+    const security =
+      role === 'super_admin'
+        ? {
+            mfaEnabled: Boolean(me?.mfaEnabled),
+            lastLoginAt: me?.lastLoginAt || null,
+            totalAdmins: admins.length,
+            adminsWithoutMfa: admins.filter((a) => !a.mfaEnabled).length,
+            failedLogins7d: failed7d.length,
+            recentFailures: failed7d.slice(0, 5).map((l) => ({ at: l.createdAt, ip: l.ip, details: l.details })),
+          }
+        : { mfaEnabled: Boolean(me?.mfaEnabled), lastLoginAt: me?.lastLoginAt || null };
+
+    res.json({
+      generatedAt: new Date().toISOString(),
+      rangeDays: DAYS,
+      kpis: {
+        pipelineUsd: Math.round(pipelineUsd),
+        wonUsd: Math.round(wonUsd),
+        avgDealUsd: quotes.length ? Math.round(sumUsd(quotes) / quotes.length) : 0,
+        winRatePct: quotes.length ? Math.round((won.length / quotes.length) * 100) : 0,
+        enquiryToQuotePct: enquiries.length ? Math.min(100, Math.round((quotes.length / enquiries.length) * 100)) : 0,
+        newEnquiries: enquiries.filter((e) => e.status === 'New').length,
+        totalEnquiries: enquiries.length,
+        totalQuotes: quotes.length,
+        openQuotes: open.length,
+        approvedQuotes: won.length,
+        totalSamples: samples.length,
+        totalBlends: blends.length,
+        totalTours: tours.length,
+        blogViews: blogs.reduce((a, b) => a + Number(b.views || 0), 0),
+        publishedBlogs: blogs.filter((b) => b.status === 'Published').length,
+        deltas: {
+          enquiries: pctDelta(curEnq.length, prevEnq.length),
+          quotes: pctDelta(curQuotes.length, prevQuotes.length),
+          samples: pctDelta(curSamples.length, prevSamples.length),
+          pipeline: pctDelta(Math.round(sumUsd(curQuotes)), Math.round(sumUsd(prevQuotes))),
+        },
+        last30: { enquiries: curEnq.length, quotes: curQuotes.length, samples: curSamples.length },
+      },
+      series: {
+        days,
+        enquiries: bucket(enquiries),
+        quotes: bucket(quotes),
+        samples: bucket(samples),
+        quoteValueUsd: bucket(quotes, quoteValue),
+      },
+      funnel: [
+        { label: 'Enquiries', value: enquiries.length },
+        { label: 'Qualified / Closed', value: enquiries.filter((e) => ['Qualified', 'Closed'].includes(e.status)).length },
+        { label: 'Quotes sent', value: quotes.length },
+        { label: 'Approved', value: won.length },
+      ],
+      enquiryStatus: countBy(enquiries, (e) => e.status),
+      quoteStatus: countBy(quotes, (q) => q.status),
+      sampleStatus: countBy(samples, (s) => s.status),
+      topProducts,
+      demandByInterest: countBy(enquiries, (e) => e.productInterest).slice(0, 6),
+      countries: countBy(samples, (s) => s.country).slice(0, 6),
+      destinations: countBy(quotes, (q) => q.destination),
+      topBlogs: [...blogs].sort((a, b) => Number(b.views || 0) - Number(a.views || 0)).slice(0, 5).map((b) => ({ label: b.title, value: Number(b.views || 0) })),
+      hotLeads: canSales ? hotLeads : [],
+      activity: canSales ? feed : [],
+      security,
     });
   } catch (err) {
     next(err);

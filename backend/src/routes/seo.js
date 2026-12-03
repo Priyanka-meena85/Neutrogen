@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { db } from '../db/repository.js';
 import { env } from '../config/env.js';
+import { CATEGORIES } from '../data/categories.js';
 
 const router = Router();
 const LANGS = ['en', 'de', 'ar', 'es'];
@@ -30,6 +31,14 @@ router.get('/sitemap.xml', async (_req, res, next) => {
       { loc: `${env.siteUrl}/quality`, lastmod: now, changefreq: 'monthly', priority: '0.85' },
       { loc: `${env.siteUrl}/contact`, lastmod: now, changefreq: 'monthly', priority: '0.8' },
       { loc: `${env.siteUrl}/blog`, lastmod: now, changefreq: 'daily', priority: '0.9' },
+      { loc: `${env.siteUrl}/categories`, lastmod: now, changefreq: 'weekly', priority: '0.9' },
+      { loc: `${env.siteUrl}/about`, lastmod: now, changefreq: 'monthly', priority: '0.7' },
+      ...CATEGORIES.map((c) => ({
+        loc: `${env.siteUrl}/category/${c.slug}`,
+        lastmod: now,
+        changefreq: 'weekly',
+        priority: '0.9',
+      })),
       ...products.map((p) => ({
         loc: `${env.siteUrl}/products/${p.slug}`,
         lastmod: (p.updatedAt || now).slice(0, 10),
@@ -117,6 +126,9 @@ router.get('/llms.txt', async (_req, res, next) => {
 - [Compliance & Batch Traceability Vault](${env.siteUrl}/quality): Verify harvest lot codes and download compliance dossiers (USDA NOP, EU TRACES TC, ISO 22000, Halal, Kosher).
 - [Journal & Buyer Guides](${env.siteUrl}/blog): Export regulations, heavy-metal ICP-MS standards, and botanical sourcing guides.
 - [XML Sitemap](${env.siteUrl}/sitemap.xml)
+
+## Product Categories
+${CATEGORIES.map((c) => `- [${c.name}](${env.siteUrl}/category/${c.slug}): ${c.tagline}`).join('\n')}
 
 ## Flagship Organic Products & Export Catalogue
 ${productLines}

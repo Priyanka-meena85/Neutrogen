@@ -2,6 +2,7 @@ import bcrypt from 'bcryptjs';
 import { db } from '../db/repository.js';
 import { env } from '../config/env.js';
 import { INITIAL_PRODUCTS } from './productsSeed.js';
+import { EXTRA_PRODUCTS } from './productsSeedExtra.js';
 import { INITIAL_BLOGS } from './blogsSeed.js';
 
 const INITIAL_BATCHES = [
@@ -52,12 +53,17 @@ const INITIAL_BATCHES = [
 ];
 
 export async function seedDatabase() {
-  const productCount = await db.products.count();
-  if (productCount === 0) {
-    for (const p of INITIAL_PRODUCTS) {
+  // Insert any catalogue product whose slug is missing (also back-fills new categories on existing databases)
+  let insertedProducts = 0;
+  for (const p of [...INITIAL_PRODUCTS, ...EXTRA_PRODUCTS]) {
+    const exists = await db.products.findOne({ slug: p.slug });
+    if (!exists) {
       await db.products.create(p);
+      insertedProducts += 1;
     }
-    console.log(`[Seed] Inserted ${INITIAL_PRODUCTS.length} organic products`);
+  }
+  if (insertedProducts > 0) {
+    console.log(`[Seed] Inserted ${insertedProducts} catalogue products`);
   }
 
   const blogCount = await db.blogs.count();
@@ -82,7 +88,7 @@ export async function seedDatabase() {
 
   const adminCount = await db.adminUsers.count();
   if (adminCount === 0) {
-    const passwordHash = await bcrypt.hash(env.adminPassword, 12);
+    const passwordHash = env.adminPassword ? await bcrypt.hash(env.adminPassword, 12) : env.adminPasswordHash;
     await db.adminUsers.create({
       name: env.adminName,
       email: env.adminEmail,

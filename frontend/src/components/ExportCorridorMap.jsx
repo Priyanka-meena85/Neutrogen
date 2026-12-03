@@ -95,7 +95,7 @@ export default function ExportCorridorMap() {
                   <path
                     d={`M${HUB.x},${HUB.y} Q${midX},${midY} ${c.x},${c.y}`}
                     fill="none"
-                    stroke={isSelected ? '#FF7A1A' : '#2E9E5B'}
+                    stroke={isSelected ? '#C9A227' : '#2A8F65'}
                     strokeWidth={isSelected ? 3 : 1.5}
                     strokeDasharray={isSelected ? 'none' : '5 5'}
                     opacity={isSelected ? 1 : 0.6}
@@ -104,7 +104,7 @@ export default function ExportCorridorMap() {
                     cx={c.x}
                     cy={c.y}
                     r={isSelected ? 8 : 5.5}
-                    fill={isSelected ? '#FF7A1A' : '#FFF8EC'}
+                    fill={isSelected ? '#C9A227' : '#FFF8EC'}
                     stroke="#0B3D2E"
                     strokeWidth="2"
                   />
@@ -112,7 +112,7 @@ export default function ExportCorridorMap() {
                     x={c.x}
                     y={c.y - 12}
                     textAnchor="middle"
-                    fill={isSelected ? '#FF7A1A' : '#FFF8EC'}
+                    fill={isSelected ? '#C9A227' : '#FFF8EC'}
                     fontSize="10"
                     fontWeight="700"
                   >
@@ -123,7 +123,7 @@ export default function ExportCorridorMap() {
             })}
 
             {/* Origin Hub */}
-            <circle cx={HUB.x} cy={HUB.y} r="9" fill="#2E9E5B" stroke="#FFF8EC" strokeWidth="2.5" />
+            <circle cx={HUB.x} cy={HUB.y} r="9" fill="#2A8F65" stroke="#FFF8EC" strokeWidth="2.5" />
             <text x={HUB.x} y={HUB.y + 22} textAnchor="middle" fill="#FFF8EC" fontSize="10" fontWeight="700">
               INDIA HUB
             </text>
@@ -139,7 +139,7 @@ export default function ExportCorridorMap() {
                 onClick={() => setActive(c)}
                 className={`rounded-full px-3 py-1.5 text-xs font-bold transition ${
                   c.id === active.id
-                    ? 'bg-harvest text-white'
+                    ? 'bg-harvest text-forest-dark'
                     : 'bg-white/10 text-cream hover:bg-white/20'
                 }`}
               >

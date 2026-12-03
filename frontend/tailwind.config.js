@@ -9,14 +9,15 @@ export default {
           dark: '#07291E',
           light: '#135943',
         },
+        // Brand palette: 1) Forest green (primary)  2) Ivory cream (secondary)  3) Premium gold (highlight)
         leaf: {
-          DEFAULT: '#2E9E5B',
-          light: '#E7F6ED',
+          DEFAULT: '#2A8F65',
+          light: '#E6F1EC',
         },
         harvest: {
-          DEFAULT: '#FF7A1A',
-          dark: '#E66509',
-          light: '#FFF1E5',
+          DEFAULT: '#D4AF37',
+          dark: '#B8891F',
+          light: '#FBF4DC',
         },
         cream: {
           DEFAULT: '#FFF8EC',

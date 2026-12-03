@@ -191,7 +191,7 @@ export default function FarmAndQuality() {
                   href={getApiUrl(`/api/compliance/${activeDoc.id}/sample.pdf`)}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-harvest px-6 py-3.5 font-heading text-xs font-extrabold text-white shadow-soft transition hover:bg-harvest-dark lg:w-auto"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-harvest px-6 py-3.5 font-heading text-xs font-extrabold text-forest-dark shadow-soft transition hover:bg-harvest-dark lg:w-auto"
                 >
                   <FileDown className="h-4 w-4" />
                   Download Compliance PDF
@@ -245,7 +245,7 @@ export default function FarmAndQuality() {
               <button
                 type="submit"
                 disabled={loading}
-                className="rounded-2xl bg-harvest px-5 py-3 font-heading text-sm font-bold text-white transition hover:bg-harvest-dark disabled:opacity-60"
+                className="rounded-2xl bg-harvest px-5 py-3 font-heading text-sm font-bold text-forest-dark transition hover:bg-harvest-dark disabled:opacity-60"
               >
                 {loading ? 'Checking...' : 'Verify'}
               </button>

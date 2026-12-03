@@ -6,6 +6,7 @@ import { useQuote } from '../context/QuoteContext';
 import SeoHead from '../components/SeoHead';
 import Hero from '../components/Hero';
 import TrustMarquee from '../components/TrustMarquee';
+import { HomeCertifications, HomeClosingCta, HomeJourney, HomeStats } from '../components/home/HomeSections';
 
 const WhyNeutrazine = lazy(() => import('../components/WhyNeutrazine'));
 const ProductCatalog = lazy(() => import('../components/ProductCatalog'));
@@ -92,9 +93,11 @@ export default function HomePage() {
       />
       <Hero />
       <TrustMarquee />
+      <HomeStats />
 
       <Suspense fallback={<div className="py-12 text-center text-xs font-bold text-forest">Loading catalogue...</div>}>
         <WhyNeutrazine />
+        <HomeCertifications />
         <ProductCatalog products={products} loading={loadingProducts} />
         <div className="mx-auto max-w-7xl px-4 pb-6 text-center sm:px-6 lg:px-8">
           <Link
@@ -115,6 +118,7 @@ export default function HomePage() {
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
+        <HomeJourney />
         <ProcessStepper />
         <FarmAndQuality />
         <section className="mx-auto max-w-7xl px-4 pb-8 sm:px-6 lg:px-8">
@@ -124,6 +128,7 @@ export default function HomePage() {
         <TestimonialsCarousel />
         <FaqAccordion />
         <EnquiryForm products={products} />
+        <HomeClosingCta />
         <SmartFobBanner />
         <Footer latestBlogs={blogs} />
       </Suspense>

@@ -3,6 +3,8 @@ import { Package, Plane } from 'lucide-react';
 import { apiRequest } from '../lib/api';
 import { useQuote } from '../context/QuoteContext';
 import SeoHead from '../components/SeoHead';
+import PageHero from '../components/PageHero';
+import ContactCards from '../components/inner/ContactCards';
 import PlantTourSection from '../components/PlantTourSection';
 import EnquiryForm from '../components/EnquiryForm';
 import FaqAccordion from '../components/FaqAccordion';
@@ -32,20 +34,18 @@ export default function ContactPage() {
         ogImage={siteConfig.defaultOgImage}
       />
 
-      <section className="bg-gradient-to-br from-forest to-forest-dark py-14 text-white">
-        <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
-          <span className="inline-block rounded-full bg-white/10 px-4 py-1 text-xs font-bold uppercase tracking-wider text-harvest">
-            Global Export Desk
-          </span>
-          <h1 className="mt-3 font-heading text-3xl font-extrabold sm:text-5xl">
-            {t('contactHeading')}
-          </h1>
-          <p className="mx-auto mt-3 max-w-2xl text-sm text-cream/85 sm:text-base">
-            Direct B2B trade support for USA, EU, UK, GCC, and APAC buyers—with 4-hour response
-            guarantee.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Global Export Desk"
+        title={t('contactHeading')}
+        subtitle="Direct B2B trade support for USA, EU, UK, GCC, and APAC buyers, with a 4-hour response guarantee."
+        stats={[
+          { label: 'Response', value: '< 4 hrs' },
+          { label: 'Regions', value: 'USA • EU • GCC' },
+          { label: 'Samples', value: '$99 / 5 SKUs' },
+          { label: 'MOQ', value: '25 kg' },
+        ]}
+      />
+      <ContactCards siteConfig={siteConfig} />
 
       {/* Highlighted $99 Sample Kit Banner */}
       <section className="mx-auto max-w-7xl px-4 pt-12 sm:px-6 lg:px-8">
@@ -67,7 +67,7 @@ export default function ContactPage() {
           <button
             type="button"
             onClick={() => setSampleModalOpen(true)}
-            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-harvest px-6 py-3 font-heading text-xs font-extrabold text-white shadow-soft hover:bg-harvest-dark"
+            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-harvest px-6 py-3 font-heading text-xs font-extrabold text-forest-dark shadow-soft hover:bg-harvest-dark"
           >
             <Package className="h-4 w-4" />
             Configure Sample Box

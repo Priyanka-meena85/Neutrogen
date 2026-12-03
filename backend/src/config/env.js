@@ -36,9 +36,10 @@ const WEAK_ADMIN_PASSWORDS = new Set(['admin', '12345', '123456', 'password', 'C
 
 if (
   strictSecurity &&
-  (!process.env.ADMIN_PASSWORD || WEAK_ADMIN_PASSWORDS.has(process.env.ADMIN_PASSWORD))
+  process.env.ADMIN_PASSWORD &&
+  WEAK_ADMIN_PASSWORDS.has(process.env.ADMIN_PASSWORD)
 ) {
-  throw new Error('FATAL: ADMIN_PASSWORD must be changed from default placeholders in production.');
+  throw new Error('FATAL: ADMIN_PASSWORD is a weak/default placeholder; choose a strong one or remove it to use the built-in credential.');
 }
 
 if (isProd && process.env.DB_MODE === 'mongodb' && !process.env.MONGO_URI) {
@@ -81,9 +82,10 @@ if (isProd && !process.env.JWT_SECRET) {
   console.warn('[SecurityWarning] JWT_SECRET env var not set; set a >=32 char secret in Vercel dashboard.');
 }
 
-if (isProd && !process.env.ADMIN_PASSWORD) {
-  console.warn('[SecurityWarning] ADMIN_PASSWORD env var not set; admin login is locked until you set it in Vercel.');
-}
+// Built-in dedicated super-admin credential. Only a bcrypt hash is stored here (never the password),
+// so it works after deployment without any setup. Override with ADMIN_PASSWORD or ADMIN_PASSWORD_HASH.
+const BUILTIN_ADMIN_PASSWORD_HASH =
+  '$2a$12$zw4sJALMBjVxrZfszgb/j.JrZjxIXz/TEbz0ShzBQuyJkXZZScdB2';
 
 export const env = {
   nodeEnv: NODE_ENV,
@@ -102,9 +104,8 @@ export const env = {
   ),
   adminName: process.env.ADMIN_NAME || 'Neutrazine Super Admin',
   adminEmail: (process.env.ADMIN_EMAIL || 'admin@neutrazineagrotec.com').toLowerCase(),
-  // In production never fall back to the publicly known default password.
-  adminPassword:
-    process.env.ADMIN_PASSWORD ||
-    (isProd ? crypto.randomBytes(24).toString('hex') : 'ChangeMe!Neutrazine2026'),
+  // Plaintext only when explicitly provided via env; otherwise the built-in bcrypt hash is used.
+  adminPassword: process.env.ADMIN_PASSWORD || '',
+  adminPasswordHash: process.env.ADMIN_PASSWORD_HASH || BUILTIN_ADMIN_PASSWORD_HASH,
   stripeWebhookSecret: process.env.STRIPE_WEBHOOK_SECRET || '',
 };

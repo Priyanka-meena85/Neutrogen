@@ -1,0 +1,25 @@
+{
+  "name": "Neutrazine Agrotec — NutroGen Agro",
+  "short_name": "NutroGen",
+  "description": "Organic Moringa, Ashwagandha & Safed Musli export catalogue, bulk quotes, sample kits and buyer portal.",
+  "id": "/",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FFF8EC",
+  "theme_color": "#0B3D2E",
+  "lang": "en",
+  "categories": ["business", "food", "shopping"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Get Export Quote", "short_name": "Quote", "url": "/bulk-quote?source=pwa", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Products", "short_name": "Products", "url": "/products?source=pwa", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Buyer Portal", "short_name": "Buyer", "url": "/buyer?source=pwa", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

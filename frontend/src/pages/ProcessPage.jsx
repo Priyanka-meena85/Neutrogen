@@ -2,6 +2,9 @@ import { useEffect, useState } from 'react';
 import { apiRequest } from '../lib/api';
 import { useQuote } from '../context/QuoteContext';
 import SeoHead from '../components/SeoHead';
+import PageHero from '../components/PageHero';
+import TrustStrip from '../components/inner/TrustStrip';
+import ProcessInsights from '../components/inner/ProcessInsights';
 import ProcessStepper from '../components/ProcessStepper';
 import ShadeDrySlider from '../components/ShadeDrySlider';
 import WhyNeutrazine from '../components/WhyNeutrazine';
@@ -26,22 +29,21 @@ export default function ProcessPage() {
         ogImage={siteConfig.defaultOgImage}
       />
 
-      <section className="bg-gradient-to-br from-forest to-forest-dark py-14 text-white">
-        <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
-          <span className="inline-block rounded-full bg-white/10 px-4 py-1 text-xs font-bold uppercase tracking-wider text-harvest">
-            Manufacturing &amp; Phytochemistry
-          </span>
-          <h1 className="mt-3 font-heading text-3xl font-extrabold sm:text-5xl">
-            {t('processHeading')}
-          </h1>
-          <p className="mx-auto mt-3 max-w-2xl text-sm text-cream/85 sm:text-base">
-            Engineered to preserve delicate chlorophyll, Withanolides, and Curcuminoids while
-            eliminating microbes without chemical Ethylene Oxide (EtO).
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Manufacturing & Phytochemistry"
+        title={t('processHeading')}
+        subtitle="Engineered to preserve delicate chlorophyll, Withanolides, and Curcuminoids while eliminating microbes without chemical Ethylene Oxide (EtO)."
+        stats={[
+          { label: 'Stages', value: '8' },
+          { label: 'Drying temp', value: '< 42°C' },
+          { label: 'Sterilization', value: 'EtO-Free' },
+          { label: 'Testing', value: 'Per batch' },
+        ]}
+      />
+      <TrustStrip />
 
       <ProcessStepper />
+      <ProcessInsights />
       <ShadeDrySlider />
       <WhyNeutrazine />
       <Footer latestBlogs={blogs} />

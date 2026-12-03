@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react';
-import { BookOpen, Search } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, Clock, Search } from 'lucide-react';
 import { apiRequest } from '../lib/api';
 import { useQuote } from '../context/QuoteContext';
 import SeoHead from '../components/SeoHead';
 import BlogCard from '../components/BlogCard';
+import PageHero from '../components/PageHero';
+import SmartImage from '../components/SmartImage';
 import Footer from '../components/Footer';
 
 const CATEGORIES = [
@@ -50,22 +53,17 @@ export default function BlogListPage() {
         ogImage={siteConfig.defaultOgImage}
       />
 
-      {/* Blog Hero */}
-      <section className="bg-gradient-to-br from-forest to-forest-dark py-16 text-white">
-        <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-4 py-1 text-xs font-bold uppercase tracking-wider text-harvest">
-            <BookOpen className="h-3.5 w-3.5" />
-            B2B Knowledge Hub
-          </span>
-          <h1 className="mt-4 font-heading text-3xl font-extrabold sm:text-5xl">
-            Neutrazine Journal — Learn, Source &amp; Grow
-          </h1>
-          <p className="mx-auto mt-3 max-w-2xl text-sm text-cream/85 sm:text-base">
-            Actionable guides for hotel chefs, spice manufacturers, food processors, and global
-            agro importers.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="B2B Knowledge Hub"
+        title="Neutrazine Journal — Learn, Source & Grow"
+        subtitle="Actionable guides for hotel chefs, spice manufacturers, food processors, and global agro importers."
+        stats={[
+          { label: 'Articles', value: pagination.total || '6+' },
+          { label: 'Topics', value: '4' },
+          { label: 'Audience', value: 'Importers & brands' },
+          { label: 'Updated', value: 'Regularly' },
+        ]}
+      />
 
       {/* Filters & Grid */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
@@ -135,11 +133,43 @@ export default function BlogListPage() {
             </p>
           </div>
         ) : (
-          <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {blogs.map((blog) => (
+          <>
+          {category === 'All' && !search && page === 1 && blogs[0] && (
+            <Link
+              to={`/blog/${blogs[0].slug}`}
+              className="group mt-8 grid overflow-hidden rounded-3xl border border-forest/10 bg-white shadow-soft transition hover:shadow-elevated md:grid-cols-2"
+            >
+              <SmartImage
+                src={blogs[0].coverImage}
+                alt={blogs[0].coverImageAlt || blogs[0].title}
+                className="h-60 w-full object-cover transition duration-500 group-hover:scale-105 md:h-full"
+              />
+              <div className="flex flex-col justify-center p-7 sm:p-10">
+                <span className="w-fit rounded-full bg-harvest-light px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-harvest-dark">
+                  Featured &bull; {blogs[0].category}
+                </span>
+                <h2 className="mt-3 font-heading text-2xl font-extrabold leading-snug text-forest sm:text-3xl">
+                  {blogs[0].title}
+                </h2>
+                {blogs[0].excerpt && <p className="mt-3 line-clamp-3 text-sm text-charcoal-muted">{blogs[0].excerpt}</p>}
+                <div className="mt-5 flex items-center gap-4 text-xs font-bold text-forest">
+                  <span className="inline-flex items-center gap-1">
+                    <Clock className="h-3.5 w-3.5 text-harvest" />
+                    {blogs[0].readingTime || '5 min read'}
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-leaf">
+                    Read article <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-1" />
+                  </span>
+                </div>
+              </div>
+            </Link>
+          )}
+          <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {(category === 'All' && !search && page === 1 ? blogs.slice(1) : blogs).map((blog) => (
               <BlogCard key={blog._id || blog.slug} blog={blog} />
             ))}
           </div>
+          </>
         )}
 
         {/* Pagination */}

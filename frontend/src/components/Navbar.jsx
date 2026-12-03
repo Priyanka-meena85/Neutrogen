@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import {
+  ChevronDown,
   Globe,
   Languages,
   Leaf,
@@ -12,10 +13,14 @@ import {
   X,
 } from 'lucide-react';
 import { CURRENCIES, useQuote } from '../context/QuoteContext';
+import { CATEGORIES, categoryIcon } from '../lib/categories';
+import InstallAppButton from './InstallAppButton';
 import { LANGUAGES } from '../lib/i18n';
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [megaOpen, setMegaOpen] = useState(false);
+  const [mobileCats, setMobileCats] = useState(false);
   const {
     basket,
     setDrawerOpen,
@@ -33,6 +38,7 @@ export default function Navbar() {
     { label: t('navProcess'), to: '/process' },
     { label: t('navQuote'), to: '/bulk-quote' },
     { label: t('navQuality'), to: '/quality' },
+    { label: 'About', to: '/about' },
     { label: t('navBlog'), to: '/blog' },
     { label: t('navContact'), to: '/contact' },
   ];
@@ -136,7 +142,63 @@ export default function Navbar() {
 
           {/* Center Navigation Links */}
           <nav className="hidden items-center gap-5 lg:flex xl:gap-6" aria-label="Primary Navigation">
-            {NAV_LINKS.map((item) => (
+            {NAV_LINKS.map((item) =>
+              item.to === '/products' ? (
+                <div
+                  key={item.to}
+                  className="relative"
+                  onMouseEnter={() => setMegaOpen(true)}
+                  onMouseLeave={() => setMegaOpen(false)}
+                >
+                  <NavLink
+                    to="/products"
+                    onClick={() => setMegaOpen(false)}
+                    className={({ isActive }) =>
+                      `inline-flex items-center gap-1 whitespace-nowrap py-1 text-sm font-semibold transition-colors ${
+                        isActive ? 'text-harvest-dark' : 'text-charcoal hover:text-leaf'
+                      }`
+                    }
+                  >
+                    {item.label}
+                    <ChevronDown className={`h-3.5 w-3.5 transition ${megaOpen ? 'rotate-180' : ''}`} />
+                  </NavLink>
+                  {megaOpen && (
+                    <div className="absolute left-1/2 top-full z-50 w-[640px] -translate-x-1/2 pt-3">
+                      <div className="gold-frame rounded-3xl bg-white p-4 shadow-elevated" style={{ background: '#fff' }}>
+                        <div className="grid grid-cols-2 gap-1.5">
+                          {CATEGORIES.map((c) => {
+                            const Icon = categoryIcon(c);
+                            return (
+                              <Link
+                                key={c.slug}
+                                to={`/category/${c.slug}`}
+                                onClick={() => setMegaOpen(false)}
+                                className="group flex items-start gap-3 rounded-2xl p-3 transition hover:bg-cream"
+                              >
+                                <span className="bg-emerald-rich flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[#F1D98A]">
+                                  <Icon className="h-5 w-5" />
+                                </span>
+                                <span>
+                                  <span className="block text-sm font-extrabold text-forest group-hover:text-harvest-dark">{c.name}</span>
+                                  <span className="block text-[11px] leading-snug text-charcoal-muted">{c.tagline}</span>
+                                </span>
+                              </Link>
+                            );
+                          })}
+                        </div>
+                        <div className="mt-3 flex items-center justify-between rounded-2xl bg-cream px-4 py-2.5 text-xs font-bold">
+                          <Link to="/categories" onClick={() => setMegaOpen(false)} className="text-forest hover:text-harvest-dark">
+                            View all categories →
+                          </Link>
+                          <Link to="/products" onClick={() => setMegaOpen(false)} className="text-forest hover:text-harvest-dark">
+                            Full catalogue &amp; compare →
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              ) : (
               <NavLink
                 key={item.to}
                 to={item.to}
@@ -151,11 +213,13 @@ export default function Navbar() {
               >
                 {item.label}
               </NavLink>
-            ))}
+              )
+            )}
           </nav>
 
           {/* Right Actions */}
           <div className="flex shrink-0 items-center gap-2.5">
+            <InstallAppButton />
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
@@ -171,7 +235,7 @@ export default function Navbar() {
 
             <Link
               to="/bulk-quote"
-              className="hidden shrink-0 whitespace-nowrap rounded-full bg-harvest px-5 py-2.5 text-xs font-extrabold text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-harvest-dark sm:inline-flex"
+              className="hidden shrink-0 whitespace-nowrap rounded-full bg-gold-gradient px-5 py-2.5 text-xs font-extrabold text-forest-dark ring-1 ring-white/30 hover:brightness-110 shadow-soft transition hover:-translate-y-0.5 hover:bg-harvest-dark sm:inline-flex"
             >
               {t('ctaQuote')}
             </Link>
@@ -193,8 +257,8 @@ export default function Navbar() {
         <div className="border-b border-forest/10 bg-cream px-4 py-4 lg:hidden">
           <div className="flex flex-col gap-1.5">
             {NAV_LINKS.map((item) => (
+              <div key={item.to}>
               <NavLink
-                key={item.to}
                 to={item.to}
                 end={item.to === '/'}
                 onClick={() => setMobileOpen(false)}
@@ -206,6 +270,23 @@ export default function Navbar() {
               >
                 {item.label}
               </NavLink>
+              {item.to === '/products' && (
+                <div className="ml-3 mt-1">
+                  <button type="button" onClick={() => setMobileCats((v) => !v)} className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-extrabold text-harvest-dark">
+                    Shop by category <ChevronDown className={`h-4 w-4 transition ${mobileCats ? 'rotate-180' : ''}`} />
+                  </button>
+                  {mobileCats && (
+                    <div className="grid gap-1 pb-1">
+                      {CATEGORIES.map((c) => (
+                        <Link key={c.slug} to={`/category/${c.slug}`} onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-xs font-bold text-charcoal hover:bg-forest/5">
+                          {c.name}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+              </div>
             ))}
             <div className="grid grid-cols-2 gap-2 pt-2">
               <select

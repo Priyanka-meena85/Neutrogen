@@ -107,7 +107,7 @@ export default function PlantTourSection() {
               </h3>
               <p className="mt-2 text-sm text-cream/85">
                 Booking Reference:{' '}
-                <span className="rounded-lg bg-harvest px-2.5 py-1 font-extrabold text-white">
+                <span className="rounded-lg bg-harvest px-2.5 py-1 font-extrabold text-forest-dark">
                   {tourCode}
                 </span>
               </p>
@@ -203,7 +203,7 @@ export default function PlantTourSection() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex items-center gap-2 rounded-full bg-harvest px-6 py-3 font-heading text-xs font-extrabold text-white shadow-soft hover:bg-harvest-dark disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-full bg-harvest px-6 py-3 font-heading text-xs font-extrabold text-forest-dark shadow-soft hover:bg-harvest-dark disabled:opacity-60"
               >
                 <Calendar className="h-4 w-4" />
                 {submitting ? 'Scheduling...' : 'Schedule Live Video Audit'}

@@ -44,17 +44,20 @@ export const corsMiddleware = cors({
 
 export const globalRateLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  max: 300,
+  max: 1500,
   standardHeaders: true,
   legacyHeaders: false,
+  // Never throttle local development; protects only deployed environments
+  skip: () => !env.isProd,
   message: { error: 'Too many requests. Please try again shortly.' },
 });
 
 export const authRateLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  max: 15,
+  max: 30,
   standardHeaders: true,
   legacyHeaders: false,
+  skipSuccessfulRequests: true,
   message: { error: 'Too many login attempts. Please wait 15 minutes and try again.' },
 });
 

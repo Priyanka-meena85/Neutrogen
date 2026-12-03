@@ -8,12 +8,12 @@ const FALLBACK_SVG =
         <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stop-color="#0B3D2E"/>
           <stop offset="65%" stop-color="#135943"/>
-          <stop offset="100%" stop-color="#2E9E5B"/>
+          <stop offset="100%" stop-color="#2A8F65"/>
         </linearGradient>
       </defs>
       <rect width="800" height="560" fill="url(#g)"/>
       <text x="50%" y="48%" text-anchor="middle" fill="#FFF8EC" font-family="sans-serif" font-weight="700" font-size="30">NEUTRAZINE AGROTEC</text>
-      <text x="50%" y="56%" text-anchor="middle" fill="#FF7A1A" font-family="sans-serif" font-weight="600" font-size="18">Preserving Nature. Delivering Quality.</text>
+      <text x="50%" y="56%" text-anchor="middle" fill="#C9A227" font-family="sans-serif" font-weight="600" font-size="18">Preserving Nature. Delivering Quality.</text>
     </svg>`
   );
 

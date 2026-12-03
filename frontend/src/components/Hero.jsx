@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   Award,
@@ -11,34 +12,6 @@ import {
 } from 'lucide-react';
 import { useQuote } from '../context/QuoteContext';
 import SmartImage from './SmartImage';
-
-function AnimatedCounter({ target, suffix = '', label }) {
-  const [count, setCount] = useState(target);
-
-  useEffect(() => {
-    let start = Math.floor(target * 0.7);
-    const timer = setInterval(() => {
-      start += Math.max(1, Math.ceil((target - start) / 4));
-      if (start >= target) {
-        setCount(target);
-        clearInterval(timer);
-      } else {
-        setCount(start);
-      }
-    }, 30);
-    return () => clearInterval(timer);
-  }, [target]);
-
-  return (
-    <div className="rounded-2xl border border-white/15 bg-white/10 px-4 py-3">
-      <div className="font-heading text-2xl font-extrabold text-white sm:text-3xl">
-        {count}
-        <span className="text-harvest">{suffix}</span>
-      </div>
-      <div className="mt-0.5 text-xs font-medium text-cream/85">{label}</div>
-    </div>
-  );
-}
 
 const YIELD_PRESETS = [
   {
@@ -96,9 +69,14 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative overflow-hidden bg-gradient-to-br from-forest via-forest-dark to-[#062219] text-white"
+      className="bg-emerald-rich relative overflow-hidden text-white"
     >
-      <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-leaf/20 blur-3xl" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-[0.06]"
+        style={{ backgroundImage: 'radial-gradient(#fff 1px, transparent 1px)', backgroundSize: '24px 24px' }}
+      />
+      <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-harvest/15 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-harvest/20 blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
@@ -112,7 +90,7 @@ export default function Hero() {
 
             <h1 className="mt-4 font-heading text-3xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-[3.2rem]">
               {t('heroTitlePrefix')}{' '}
-              <span className="text-harvest">{t('heroTitleHighlight')}</span>{' '}
+              <span className="text-gold-gradient">{t('heroTitleHighlight')}</span>{' '}
               {t('heroTitleSuffix')}
             </h1>
 
@@ -137,23 +115,31 @@ export default function Hero() {
               ))}
             </div>
 
-            {/* 3. Single Clear Primary CTA */}
-            <div className="mt-7">
+            {/* 3. Primary + secondary CTA */}
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <button
                 type="button"
                 onClick={() => scrollTo('bulk-quote')}
-                className="inline-flex min-h-[54px] w-full items-center justify-center gap-2.5 rounded-full bg-harvest px-8 py-3.5 font-heading text-base font-extrabold text-white shadow-elevated transition hover:bg-harvest-dark sm:w-auto"
+                className="group inline-flex min-h-[54px] items-center justify-center gap-2.5 rounded-full bg-gold-gradient px-8 py-3.5 font-heading text-base font-extrabold text-forest-dark shadow-elevated ring-1 ring-white/30 transition hover:-translate-y-0.5 hover:brightness-110"
               >
                 {t('ctaQuote')}
-                <ArrowRight className="h-5 w-5" />
+                <ArrowRight className="h-5 w-5 transition group-hover:translate-x-1" />
               </button>
+              <Link
+                to="/products"
+                className="inline-flex min-h-[54px] items-center justify-center gap-2 rounded-full border border-[#D4AF37]/50 bg-white/5 px-7 py-3.5 font-heading text-base font-extrabold text-white backdrop-blur transition hover:bg-white/15"
+              >
+                Browse Catalogue
+              </Link>
             </div>
 
-            <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <AnimatedCounter target={24} suffix="M" label="Botanical Shelf Life" />
-              <AnimatedCounter target={40} suffix="+" label="Organic & Superfood SKUs" />
-              <AnimatedCounter target={500} suffix="+" label="Global B2B Buyers" />
-              <AnimatedCounter target={18} suffix="+" label="Export Destinations" />
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/10 pt-5 text-xs font-semibold text-cream/80">
+              {['Batch-wise COA', 'TRACES TC & Phytosanitary', 'DHL Sample Kits in 4–7 days', '4-hour response desk'].map((item) => (
+                <span key={item} className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 className="h-4 w-4 text-harvest" />
+                  {item}
+                </span>
+              ))}
             </div>
           </div>
 
@@ -168,6 +154,13 @@ export default function Hero() {
                 className="aspect-[16/10] w-full object-cover object-center"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-forest-dark/90 via-transparent to-transparent" />
+              <div className="absolute bottom-14 right-3 z-10 flex items-center gap-2 rounded-2xl border border-harvest/60 bg-forest-dark/85 px-3 py-2 text-[11px] font-bold text-white shadow-elevated backdrop-blur">
+                <Award className="h-4 w-4 text-harvest" />
+                <span>
+                  <span className="block text-harvest">Premium Grade</span>
+                  Batch-tested • EtO-Free
+                </span>
+              </div>
               <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs">
                 <span className="rounded-full bg-leaf px-3 py-1 font-bold text-white">
                   NutroGen Agro • From Farm to Wellness

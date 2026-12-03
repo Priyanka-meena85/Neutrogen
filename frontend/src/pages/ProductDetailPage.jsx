@@ -266,7 +266,7 @@ export default function ProductDetailPage() {
               <button
                 type="button"
                 onClick={() => addToBasket(product, product.moqKg, activeGrade)}
-                className="inline-flex items-center gap-2 rounded-full bg-harvest px-7 py-3.5 font-heading text-sm font-extrabold text-white shadow-soft transition hover:bg-harvest-dark"
+                className="inline-flex items-center gap-2 rounded-full bg-harvest px-7 py-3.5 font-heading text-sm font-extrabold text-forest-dark shadow-soft transition hover:bg-harvest-dark"
               >
                 <Plus className="h-4 w-4" />
                 Add {product.moqKg}kg to Quote Basket

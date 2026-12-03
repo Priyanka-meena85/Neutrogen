@@ -246,7 +246,7 @@ export default function CustomBlendBuilder() {
               </h3>
               <p className="mt-2 text-sm text-charcoal-muted">
                 Formulation Reference:{' '}
-                <span className="rounded-lg bg-harvest px-2.5 py-1 font-extrabold text-white">
+                <span className="rounded-lg bg-harvest px-2.5 py-1 font-extrabold text-forest-dark">
                   {blendCode}
                 </span>
               </p>

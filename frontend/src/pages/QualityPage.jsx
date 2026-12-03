@@ -2,6 +2,9 @@ import { useEffect, useState } from 'react';
 import { apiRequest } from '../lib/api';
 import { useQuote } from '../context/QuoteContext';
 import SeoHead from '../components/SeoHead';
+import PageHero from '../components/PageHero';
+import TrustStrip from '../components/inner/TrustStrip';
+import QualityVault from '../components/inner/QualityVault';
 import FarmAndQuality from '../components/FarmAndQuality';
 import ExportCorridorMap from '../components/ExportCorridorMap';
 import Footer from '../components/Footer';
@@ -25,21 +28,20 @@ export default function QualityPage() {
         ogImage={siteConfig.defaultOgImage}
       />
 
-      <section className="bg-gradient-to-br from-forest to-forest-dark py-14 text-white">
-        <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
-          <span className="inline-block rounded-full bg-white/10 px-4 py-1 text-xs font-bold uppercase tracking-wider text-harvest">
-            Quality Assurance &amp; Export Logistics
-          </span>
-          <h1 className="mt-3 font-heading text-3xl font-extrabold sm:text-5xl">
-            {t('qualityHeading')}
-          </h1>
-          <p className="mx-auto mt-3 max-w-2xl text-sm text-cream/85 sm:text-base">
-            Download port-clearance dossiers, verify live batch COA records, and explore sea/air
-            delivery corridors worldwide.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Quality Assurance & Export Logistics"
+        title={t('qualityHeading')}
+        subtitle="Download port-clearance dossiers, verify live batch COA records, and explore sea/air delivery corridors worldwide."
+        stats={[
+          { label: 'Testing', value: 'Every batch' },
+          { label: 'Lab standard', value: 'ISO-17025' },
+          { label: 'Documents', value: 'TC • COA • Phyto' },
+          { label: 'Traceability', value: 'Farm to port' },
+        ]}
+      />
+      <TrustStrip />
 
+      <QualityVault />
       <FarmAndQuality />
 
       <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">

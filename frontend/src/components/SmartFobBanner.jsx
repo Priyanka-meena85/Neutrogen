@@ -65,7 +65,7 @@ export default function SmartFobBanner() {
       </button>
 
       <div className="flex items-start gap-3 pr-10">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-harvest text-white">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-harvest text-forest-dark">
           <Sparkles className="h-5 w-5" />
         </span>
         <div>
@@ -82,7 +82,7 @@ export default function SmartFobBanner() {
                 handleClose();
                 setSampleModalOpen(true);
               }}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-harvest px-4 py-2 text-xs font-extrabold text-white"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-harvest px-4 py-2 text-xs font-extrabold text-forest-dark"
             >
               <Package className="h-3.5 w-3.5" />
               $99 Sample Kit

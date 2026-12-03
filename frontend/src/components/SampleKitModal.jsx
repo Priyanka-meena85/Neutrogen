@@ -142,7 +142,7 @@ export default function SampleKitModal() {
               </h3>
               <p className="mt-2 text-sm text-charcoal-muted">
                 Dispatch Reference:{' '}
-                <span className="rounded-lg bg-harvest px-2.5 py-1 font-heading font-extrabold text-white">
+                <span className="rounded-lg bg-harvest px-2.5 py-1 font-heading font-extrabold text-forest-dark">
                   {sampleCode}
                 </span>
               </p>
@@ -161,7 +161,7 @@ export default function SampleKitModal() {
                   type="button"
                   disabled={paying}
                   onClick={handleInstantCheckout}
-                  className="mt-4 w-full rounded-full bg-harvest py-3 text-xs font-extrabold text-white shadow-soft hover:bg-harvest-dark disabled:opacity-60"
+                  className="mt-4 w-full rounded-full bg-harvest py-3 text-xs font-extrabold text-forest-dark shadow-soft hover:bg-harvest-dark disabled:opacity-60"
                 >
                   {paying ? 'Processing Checkout...' : 'Pay $99 Now & Generate DHL Tracking'}
                 </button>
@@ -282,7 +282,7 @@ export default function SampleKitModal() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="flex w-full items-center justify-center gap-2 rounded-full bg-harvest py-3.5 font-heading text-sm font-extrabold text-white shadow-soft transition hover:bg-harvest-dark disabled:opacity-60"
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-harvest py-3.5 font-heading text-sm font-extrabold text-forest-dark shadow-soft transition hover:bg-harvest-dark disabled:opacity-60"
               >
                 <Send className="h-4 w-4" />
                 {submitting ? 'Logging Sample Request...' : 'Request 5-SKU Sample Kit ($99 DHL)'}

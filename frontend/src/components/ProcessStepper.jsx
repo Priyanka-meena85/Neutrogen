@@ -144,7 +144,7 @@ export default function ProcessStepper() {
                 onClick={() => setActiveIdx(idx)}
                 className={`flex flex-col items-start rounded-2xl border p-3 text-left transition ${
                   active
-                    ? 'border-harvest bg-harvest text-white shadow-elevated'
+                    ? 'border-harvest bg-harvest text-forest-dark shadow-elevated'
                     : 'border-white/15 bg-white/5 text-cream/85 hover:bg-white/10'
                 }`}
               >
@@ -180,7 +180,7 @@ export default function ProcessStepper() {
             </div>
             <div className="lg:col-span-7">
               <div className="flex flex-wrap items-center gap-3">
-                <span className="rounded-full bg-harvest px-3.5 py-1 text-xs font-bold text-white">
+                <span className="rounded-full bg-harvest px-3.5 py-1 text-xs font-bold text-forest-dark">
                   Stage 0{current.id} of 08
                 </span>
                 <span className="rounded-full border border-leaf/40 bg-leaf/15 px-3.5 py-1 text-xs font-bold text-cream">

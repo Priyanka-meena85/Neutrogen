@@ -45,7 +45,7 @@ export default function ProductCard({ product, onOpenModal, onAddToQuote }) {
           title="Compare side-by-side"
           className={`absolute right-3 top-3 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-bold shadow-sm transition ${
             isCompared
-              ? 'bg-harvest text-white'
+              ? 'bg-harvest text-forest-dark'
               : 'bg-white/90 text-forest hover:bg-forest hover:text-white'
           }`}
         >
@@ -120,7 +120,7 @@ export default function ProductCard({ product, onOpenModal, onAddToQuote }) {
           <button
             type="button"
             onClick={() => onAddToQuote(product, product.moqKg)}
-            className="inline-flex items-center gap-1.5 rounded-full bg-harvest px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-harvest-dark"
+            className="inline-flex items-center gap-1.5 rounded-full bg-harvest px-4 py-2 text-xs font-bold text-forest-dark shadow-sm transition hover:bg-harvest-dark"
           >
             <Plus className="h-3.5 w-3.5" />
             {t('btnAddToQuote')}

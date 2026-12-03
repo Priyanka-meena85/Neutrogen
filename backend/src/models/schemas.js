@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { CATEGORY_NAMES } from '../data/categories.js';
 
 const productSchema = new mongoose.Schema(
   {
@@ -7,10 +8,10 @@ const productSchema = new mongoose.Schema(
     slug: { type: String, required: true, unique: true, lowercase: true, trim: true },
     category: {
       type: String,
-      enum: ['Organic Botanicals', 'Superfoods', 'Vegetables', 'Fruits'],
+      enum: CATEGORY_NAMES,
       required: true,
     },
-    form: { type: String, enum: ['Flakes', 'Powder', 'Capsules'], required: true },
+    form: { type: String, enum: ['Flakes', 'Powder', 'Capsules', 'Extract', 'Whole / Cut'], required: true },
     hsCode: { type: String, default: '1211.90' },
     activeCompounds: { type: String, default: '100% Pure Whole Plant' },
     certifications: [{ type: String }],

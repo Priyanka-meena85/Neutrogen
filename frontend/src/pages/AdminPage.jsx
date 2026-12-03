@@ -7,7 +7,9 @@ import {
   FileDown,
   FileSpreadsheet,
   FlaskConical,
+  Kanban,
   Lock,
+  Menu,
   LogOut,
   Mail,
   Package,
@@ -18,6 +20,7 @@ import {
   Trash2,
   Users,
   Video,
+  X,
 } from 'lucide-react';
 import {
   apiRequest,
@@ -25,11 +28,15 @@ import {
   getApiUrl,
 } from '../lib/api';
 import SeoHead from '../components/SeoHead';
+import { CATEGORIES } from '../lib/categories';
 import BlogSeoEditor from '../components/admin/BlogSeoEditor';
 import GlobalSeoPanel from '../components/admin/GlobalSeoPanel';
+import AdminDashboard from '../components/admin/AdminDashboard';
+import PipelineBoard from '../components/admin/PipelineBoard';
 
 const ALL_TABS = [
   { id: 'dashboard', label: 'Dashboard', icon: BarChart3, roles: ['super_admin', 'export_sales', 'seo_editor'] },
+  { id: 'pipeline', label: 'Pipeline', icon: Kanban, roles: ['super_admin', 'export_sales'] },
   { id: 'enquiries', label: 'Enquiries', icon: Mail, roles: ['super_admin', 'export_sales'] },
   { id: 'quotes', label: 'Quotes', icon: FileSpreadsheet, roles: ['super_admin', 'export_sales'] },
   { id: 'samples', label: 'Sample Kits', icon: Plane, roles: ['super_admin', 'export_sales'] },
@@ -58,6 +65,9 @@ export default function AdminPage() {
 
   const [activeTab, setActiveTab] = useState('dashboard');
   const [stats, setStats] = useState(null);
+  const [analytics, setAnalytics] = useState(null);
+  const [analyticsLoading, setAnalyticsLoading] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [auditLogs, setAuditLogs] = useState([]);
   const [enquiries, setEnquiries] = useState([]);
   const [quotes, setQuotes] = useState([]);
@@ -243,6 +253,50 @@ export default function AdminPage() {
     };
     return () => es.close();
   }, [admin, token, loadAllAdminData]);
+
+  const refreshAnalytics = useCallback(async () => {
+    setAnalyticsLoading(true);
+    try {
+      const res = await apiRequest('/api/admin/analytics', { token });
+      setAnalytics(res);
+    } catch {
+      // keep last good snapshot
+    } finally {
+      setAnalyticsLoading(false);
+    }
+  }, [token]);
+
+  // Real-time data: poll KPIs every 20s while the tab is visible
+  useEffect(() => {
+    if (!admin) return undefined;
+    refreshAnalytics();
+    const timer = setInterval(() => {
+      if (document.visibilityState === 'visible') refreshAnalytics();
+    }, 20000);
+    return () => clearInterval(timer);
+  }, [admin, refreshAnalytics]);
+
+  // Security: auto sign-out after 20 minutes of inactivity
+  useEffect(() => {
+    if (!admin) return undefined;
+    let timer;
+    const arm = () => {
+      clearTimeout(timer);
+      timer = setTimeout(async () => {
+        await apiRequest('/api/admin/logout', { method: 'POST' }).catch(() => {});
+        setToken('');
+        setAdmin(null);
+        setLoginError('Signed out automatically after 20 minutes of inactivity.');
+      }, 20 * 60 * 1000);
+    };
+    const events = ['mousemove', 'keydown', 'click', 'scroll', 'touchstart'];
+    events.forEach((ev) => window.addEventListener(ev, arm, { passive: true }));
+    arm();
+    return () => {
+      clearTimeout(timer);
+      events.forEach((ev) => window.removeEventListener(ev, arm));
+    };
+  }, [admin]);
 
   const handleLogout = async () => {
     await apiRequest('/api/admin/logout', { method: 'POST' }).catch(() => {});
@@ -575,55 +629,79 @@ export default function AdminPage() {
     );
   }
 
+  const activeLabel = visibleTabs.find((t) => t.id === activeTab)?.label || 'Dashboard';
+  const goTab = (id) => {
+    setActiveTab(id);
+    setCreatingBlog(false);
+    setEditingBlog(null);
+    setMenuOpen(false);
+  };
+
   return (
-    <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <SeoHead title="Admin Dashboard & SEO CMS | Neutrazine Agrotec" />
+    <div className="min-h-screen lg:flex">
+      <SeoHead title="Admin CRM | Neutrazine Agrotec" />
 
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-forest p-6 text-white shadow-soft">
-        <div>
-          <div className="flex items-center gap-2 text-xs font-bold text-harvest">
-            <ShieldCheck className="h-4 w-4" />
-            <span>Authenticated: {admin.email}</span>
-            <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] uppercase text-white">
-              {role.replace('_', ' ')}
-            </span>
+      {/* Sidebar */}
+      <aside
+        className={`fixed inset-y-0 left-0 z-40 flex w-64 flex-col bg-gradient-to-b from-forest-dark to-forest text-white shadow-elevated transition-transform lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${menuOpen ? 'translate-x-0' : '-translate-x-full'}`}
+      >
+        <div className="flex items-center justify-between px-5 py-5">
+          <div>
+            <div className="font-heading text-lg font-extrabold leading-none">NutroGen <span className="text-harvest">CRM</span></div>
+            <div className="mt-1 text-[10px] font-bold uppercase tracking-widest text-cream/60">Export Command Center</div>
           </div>
-          <h1 className="mt-1 font-heading text-2xl font-extrabold">
-            Neutrazine Global Export &amp; SEO Command Center
-          </h1>
-        </div>
-        <button
-          type="button"
-          onClick={handleLogout}
-          className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-xs font-bold text-white hover:bg-white/20"
-        >
-          <LogOut className="h-4 w-4" />
-          Sign Out
-        </button>
-      </div>
-
-      <div className="mt-6 flex flex-wrap gap-2">
-        {visibleTabs.map((tab) => (
-          <button
-            key={tab.id}
-            type="button"
-            onClick={() => {
-              setActiveTab(tab.id);
-              setCreatingBlog(false);
-              setEditingBlog(null);
-            }}
-            className={`inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-extrabold transition ${
-              activeTab === tab.id
-                ? 'bg-harvest text-white shadow-soft'
-                : 'border border-forest/15 bg-white text-forest hover:bg-forest/5'
-            }`}
-          >
-            <tab.icon className="h-4 w-4" />
-            {tab.label}
+          <button type="button" className="lg:hidden" onClick={() => setMenuOpen(false)} aria-label="Close menu">
+            <X className="h-5 w-5" />
           </button>
-        ))}
-      </div>
+        </div>
+        <nav className="flex-1 space-y-1 overflow-y-auto px-3 pb-4" aria-label="Admin sections">
+          {visibleTabs.map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => goTab(tab.id)}
+              className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-xs font-extrabold transition ${
+                activeTab === tab.id ? 'bg-harvest text-forest-dark shadow-soft' : 'text-cream/80 hover:bg-white/10'
+              }`}
+            >
+              <tab.icon className="h-4 w-4" />
+              {tab.label}
+              {tab.id === 'enquiries' && analytics?.kpis?.newEnquiries > 0 && (
+                <span className="ml-auto rounded-full bg-white px-2 py-0.5 text-[10px] font-extrabold text-harvest-dark">{analytics.kpis.newEnquiries}</span>
+              )}
+            </button>
+          ))}
+        </nav>
+        <div className="border-t border-white/10 p-4">
+          <div className="flex items-center gap-2 text-[11px] font-bold text-cream/80">
+            <ShieldCheck className="h-4 w-4 text-harvest" />
+            <span className="truncate">{admin.email}</span>
+          </div>
+          <div className="mt-1 text-[10px] font-extrabold uppercase tracking-wider text-harvest">{role.replace('_', ' ')}</div>
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-white/10 py-2 text-xs font-bold hover:bg-white/20"
+          >
+            <LogOut className="h-4 w-4" />
+            Sign Out
+          </button>
+        </div>
+      </aside>
+      {menuOpen && <button type="button" aria-label="Close menu overlay" className="fixed inset-0 z-30 bg-black/40 lg:hidden" onClick={() => setMenuOpen(false)} />}
 
+      <div className="min-w-0 flex-1">
+        <header className="sticky top-0 z-20 flex items-center gap-3 border-b border-forest/10 bg-white/90 px-4 py-3 backdrop-blur sm:px-6">
+          <button type="button" className="rounded-lg border border-forest/15 p-2 lg:hidden" onClick={() => setMenuOpen(true)} aria-label="Open menu">
+            <Menu className="h-4 w-4 text-forest" />
+          </button>
+          <h1 className="font-heading text-lg font-extrabold text-forest">{activeLabel}</h1>
+          <span className="ml-auto hidden items-center gap-2 rounded-full bg-leaf-light px-3 py-1 text-[11px] font-extrabold text-forest sm:inline-flex">
+            <span className="h-2 w-2 rounded-full bg-leaf" /> Secure session • auto sign-out 20 min
+          </span>
+        </header>
+
+        <main className="px-4 pb-12 pt-2 sm:px-6">
       {liveAlert && (
         <div className="mt-4 rounded-2xl border border-leaf/30 bg-leaf-light px-4 py-3 text-xs font-extrabold text-forest shadow-sm">
           ● Live Feed Alert: {liveAlert}
@@ -631,66 +709,25 @@ export default function AdminPage() {
       )}
 
       {/* DASHBOARD */}
-      {activeTab === 'dashboard' && stats && (
-        <div className="mt-6 space-y-6">
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            {[
-              { label: 'Total Enquiries', value: stats.totalEnquiries, sub: `${stats.newEnquiries} New` },
-              { label: 'Export Quotes', value: stats.totalQuotes, sub: 'Proforma Pipeline' },
-              { label: 'Sample Kits', value: stats.totalSampleOrders || 0, sub: 'DHL R&D Orders' },
-              {
-                label: 'Blog Articles',
-                value: stats.totalBlogs,
-                sub: `${stats.publishedBlogs} Live • ${stats.draftBlogs} Draft`,
-              },
-              { label: 'Article Views', value: stats.totalViews.toLocaleString(), sub: `${stats.totalProducts} SKUs` },
-            ].map((kpi) => (
-              <div key={kpi.label} className="rounded-3xl border border-forest/10 bg-white p-5 shadow-soft">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-charcoal-muted">
-                  {kpi.label}
-                </div>
-                <div className="mt-2 font-heading text-3xl font-extrabold text-forest">
-                  {kpi.value}
-                </div>
-                <div className="mt-1 text-xs font-semibold text-leaf">{kpi.sub}</div>
-              </div>
-            ))}
-          </div>
+      {activeTab === 'dashboard' && (
+        <AdminDashboard
+          data={analytics}
+          role={role}
+          loading={analyticsLoading}
+          onRefresh={refreshAnalytics}
+          onNavigate={goTab}
+          auditLogs={auditLogs}
+        />
+      )}
 
-          {role === 'super_admin' && (
-            <div className="rounded-3xl border border-forest/10 bg-white p-6 shadow-soft">
-              <h2 className="font-heading text-lg font-extrabold text-forest">Security Audit Trail</h2>
-              <div className="mt-4 overflow-x-auto">
-                <table className="w-full text-left text-xs">
-                  <thead>
-                    <tr className="border-b border-forest/10 text-charcoal-muted">
-                      <th className="py-2 pr-4">Time</th>
-                      <th className="py-2 pr-4">Admin</th>
-                      <th className="py-2 pr-4">Action</th>
-                      <th className="py-2 pr-4">Details</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-forest/5">
-                    {auditLogs.map((log) => (
-                      <tr key={log._id}>
-                        <td className="py-2.5 pr-4 text-charcoal-muted">
-                          {new Date(log.createdAt).toLocaleString()}
-                        </td>
-                        <td className="py-2.5 pr-4 font-semibold text-forest">{log.adminEmail}</td>
-                        <td className="py-2.5 pr-4">
-                          <span className="rounded-full bg-cream px-2.5 py-0.5 font-bold text-forest">
-                            {log.action}
-                          </span>
-                        </td>
-                        <td className="py-2.5 pr-4 text-charcoal">{log.details}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          )}
-        </div>
+      {/* PIPELINE */}
+      {activeTab === 'pipeline' && (
+        <PipelineBoard
+          enquiries={enquiries}
+          quotes={quotes}
+          onMoveEnquiry={updateEnquiryStatus}
+          onMoveQuote={updateQuoteStatus}
+        />
       )}
 
       {/* ENQUIRIES */}
@@ -1070,7 +1107,7 @@ export default function AdminPage() {
             <button
               type="button"
               onClick={() => openProductEditor(null)}
-              className="inline-flex items-center gap-1.5 rounded-full bg-harvest px-5 py-2.5 text-xs font-extrabold text-white shadow-soft"
+              className="inline-flex items-center gap-1.5 rounded-full bg-harvest px-5 py-2.5 text-xs font-extrabold text-forest-dark shadow-soft"
             >
               <Plus className="h-4 w-4" />
               Add Product
@@ -1106,10 +1143,11 @@ export default function AdminPage() {
                 onChange={(e) => setProductForm({ ...productForm, category: e.target.value })}
                 className="rounded-xl border border-forest/15 px-3.5 py-2 text-xs font-bold"
               >
-                <option value="Organic Botanicals">Organic Botanicals</option>
-                <option value="Superfoods">Superfoods</option>
-                <option value="Vegetables">Vegetables</option>
-                <option value="Fruits">Fruits</option>
+                {CATEGORIES.map((c) => (
+                  <option key={c.slug} value={c.name}>
+                    {c.name}
+                  </option>
+                ))}
               </select>
               <select
                 value={productForm.form}
@@ -1119,6 +1157,8 @@ export default function AdminPage() {
                 <option value="Powder">Powder</option>
                 <option value="Capsules">Capsules</option>
                 <option value="Flakes">Flakes</option>
+                <option value="Extract">Extract</option>
+                <option value="Whole / Cut">Whole / Cut</option>
               </select>
               <input
                 placeholder="Active Compounds (e.g. >2.5% Withanolides)"
@@ -1275,7 +1315,7 @@ export default function AdminPage() {
                   <button
                     type="button"
                     onClick={() => setCreatingBlog(true)}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-harvest px-5 py-2.5 text-xs font-extrabold text-white shadow-soft"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-harvest px-5 py-2.5 text-xs font-extrabold text-forest-dark shadow-soft"
                   >
                     <Plus className="h-4 w-4" />
                     Add New Blog
@@ -1456,7 +1496,7 @@ export default function AdminPage() {
               />
               <button
                 type="submit"
-                className="rounded-full bg-harvest px-6 py-2.5 text-xs font-extrabold text-white"
+                className="rounded-full bg-harvest px-6 py-2.5 text-xs font-extrabold text-forest-dark"
               >
                 Change Password
               </button>
@@ -1737,6 +1777,8 @@ export default function AdminPage() {
           )}
         </div>
       )}
-    </main>
+        </main>
+      </div>
+    </div>
   );
 }

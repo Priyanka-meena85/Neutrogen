@@ -47,6 +47,16 @@ export default function Footer({ latestBlogs = [] }) {
                 </Link>
               </li>
               <li>
+                <Link to="/categories" className="hover:text-white">
+                  All Product Categories
+                </Link>
+              </li>
+              <li>
+                <Link to="/about" className="hover:text-white">
+                  About Neutrazine
+                </Link>
+              </li>
+              <li>
                 <Link to="/process" className="hover:text-white">
                   8-Stage Steam &amp; Drying Process
                 </Link>

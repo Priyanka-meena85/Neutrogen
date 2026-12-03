@@ -111,7 +111,7 @@ export default function DistributorMarginCalc() {
         <div className="space-y-4 rounded-3xl bg-gradient-to-br from-forest to-forest-dark p-6 text-white lg:col-span-5">
           <div className="flex items-center justify-between border-b border-white/15 pb-3">
             <span className="text-xs font-bold uppercase text-cream/80">Distributor Economics</span>
-            <span className="rounded-full bg-harvest px-3 py-1 text-xs font-extrabold text-white">
+            <span className="rounded-full bg-harvest px-3 py-1 text-xs font-extrabold text-forest-dark">
               {marginPct}% Gross Margin
             </span>
           </div>

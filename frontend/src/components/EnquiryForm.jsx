@@ -50,7 +50,7 @@ export default function EnquiryForm({ products = [] }) {
         {/* Left Info */}
         <div className="flex flex-col justify-between rounded-3xl bg-forest p-7 text-white lg:col-span-5">
           <div>
-            <span className="inline-block rounded-full bg-harvest px-3.5 py-1 text-xs font-bold text-white">
+            <span className="inline-block rounded-full bg-harvest px-3.5 py-1 text-xs font-bold text-forest-dark">
               Direct B2B Trade Desk
             </span>
             <h2 className="mt-4 font-heading text-3xl font-extrabold leading-tight">
@@ -105,7 +105,7 @@ export default function EnquiryForm({ products = [] }) {
               </h3>
               <p className="mt-2 text-sm text-charcoal-muted">
                 Your Reference Enquiry ID is{' '}
-                <span className="rounded-lg bg-harvest px-2.5 py-1 font-heading font-extrabold text-white">
+                <span className="rounded-lg bg-harvest px-2.5 py-1 font-heading font-extrabold text-forest-dark">
                   {successId}
                 </span>
               </p>
@@ -231,7 +231,7 @@ export default function EnquiryForm({ products = [] }) {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-harvest py-4 font-heading text-sm font-extrabold text-white shadow-soft transition hover:bg-harvest-dark disabled:opacity-60"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-harvest py-4 font-heading text-sm font-extrabold text-forest-dark shadow-soft transition hover:bg-harvest-dark disabled:opacity-60"
               >
                 <Send className="h-4 w-4" />
                 {submitting ? 'Submitting Enquiry...' : 'Submit B2B Enquiry'}

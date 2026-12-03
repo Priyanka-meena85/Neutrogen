@@ -15,7 +15,9 @@ export const IS_SERVERLESS = Boolean(
 export const BACKEND_ROOT = path.resolve(__dirname, '../..');
 export const REPO_ROOT = path.resolve(__dirname, '../../..');
 
-export const DATA_DIR = IS_SERVERLESS
+export const DATA_DIR = process.env.NZ_DATA_DIR
+  ? process.env.NZ_DATA_DIR
+  : IS_SERVERLESS
   ? path.join(os.tmpdir(), 'nutrogen-data')
   : path.join(BACKEND_ROOT, 'data');
 

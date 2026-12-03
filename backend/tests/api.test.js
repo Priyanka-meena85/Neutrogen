@@ -1,3 +1,4 @@
+import './setup-env.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
@@ -525,7 +526,7 @@ test('LLMS.txt, Bing Verification, SSRF Protection, CSRF, BOLA/IDOR & TOTP MFA w
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       email: process.env.ADMIN_EMAIL || 'admin@neutrazineagrotec.com',
-      password: process.env.ADMIN_PASSWORD || 'ChangeMe!Neutrazine2026',
+      password: process.env.ADMIN_PASSWORD,
     }),
   });
   const step1Data = await loginStep1.json();
@@ -549,7 +550,7 @@ test('LLMS.txt, Bing Verification, SSRF Protection, CSRF, BOLA/IDOR & TOTP MFA w
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${step2Data.token}` },
     body: JSON.stringify({
-      currentPassword: process.env.ADMIN_PASSWORD || 'ChangeMe!Neutrazine2026',
+      currentPassword: process.env.ADMIN_PASSWORD,
     }),
   });
 });

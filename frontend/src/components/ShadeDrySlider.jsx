@@ -24,7 +24,7 @@ export default function ShadeDrySlider() {
           {/* Right Side: Sun-Dried Brown Scorched */}
           <div className="absolute inset-0 flex flex-col justify-between bg-gradient-to-br from-[#6B4E2B] via-[#593E1E] to-[#3B2813] p-6 text-right text-cream">
             <div className="ml-auto max-w-xs rounded-2xl bg-black/35 p-4 backdrop-blur-sm">
-              <div className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#FFB076]">
+              <div className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#E6CE7A]">
                 <Sun className="h-4 w-4" />
                 Conventional Open Sun-Drying (65°C+ UV)
               </div>
@@ -42,7 +42,7 @@ export default function ShadeDrySlider() {
           {/* Left Side Clipped: NutroGen Shade-Dried Emerald */}
           <div
             style={{ width: `${splitPct}%` }}
-            className="absolute inset-y-0 left-0 overflow-hidden bg-gradient-to-br from-[#197843] via-[#0B3D2E] to-[#2E9E5B]"
+            className="absolute inset-y-0 left-0 overflow-hidden bg-gradient-to-br from-[#197843] via-[#0B3D2E] to-[#2A8F65]"
           >
             <div className="flex h-full w-[min(90vw,56rem)] flex-col justify-between p-6 text-left text-white">
               <div className="max-w-xs rounded-2xl bg-black/25 p-4 backdrop-blur-sm">
@@ -67,7 +67,7 @@ export default function ShadeDrySlider() {
             style={{ left: `${splitPct}%` }}
             className="pointer-events-none absolute inset-y-0 w-0.5 bg-white shadow-lg"
           >
-            <div className="absolute left-1/2 top-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-harvest text-white shadow-elevated">
+            <div className="absolute left-1/2 top-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-harvest text-forest-dark shadow-elevated">
               <MoveHorizontal className="h-5 w-5" />
             </div>
           </div>

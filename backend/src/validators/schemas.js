@@ -1,3 +1,4 @@
+import { CATEGORY_NAMES } from '../data/categories.js';
 import { z } from 'zod';
 import { cleanPlainText, isValidSafeUrl } from '../utils/sanitize.js';
 
@@ -181,8 +182,8 @@ export const productSchema = z.object({
     .string()
     .optional()
     .transform((v) => cleanPlainText(v || '').toLowerCase()),
-  category: z.enum(['Organic Botanicals', 'Superfoods', 'Vegetables', 'Fruits']),
-  form: z.enum(['Flakes', 'Powder', 'Capsules']),
+  category: z.enum(CATEGORY_NAMES),
+  form: z.enum(['Flakes', 'Powder', 'Capsules', 'Extract', 'Whole / Cut']),
   hsCode: z
     .string()
     .optional()

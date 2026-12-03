@@ -3,9 +3,9 @@ import { CheckCircle2, ImagePlus, Palette, Send, Sparkles } from 'lucide-react';
 import { apiRequest } from '../lib/api';
 
 const FINISH_STYLES = [
-  { id: 'cream', label: 'Matte Cream & Forest', bg: 'bg-[#FFF8EC]', text: 'text-[#0B3D2E]', border: 'border-[#2E9E5B]' },
+  { id: 'cream', label: 'Matte Cream & Forest', bg: 'bg-[#FFF8EC]', text: 'text-[#0B3D2E]', border: 'border-[#2A8F65]' },
   { id: 'kraft', label: 'Natural Eco Kraft', bg: 'bg-[#D9C29C]', text: 'text-[#2B1D0E]', border: 'border-[#5A3E1B]' },
-  { id: 'dark', label: 'Luxury Emerald Foil', bg: 'bg-[#0B3D2E]', text: 'text-[#FFF8EC]', border: 'border-[#FF7A1A]' },
+  { id: 'dark', label: 'Luxury Emerald Foil', bg: 'bg-[#0B3D2E]', text: 'text-[#FFF8EC]', border: 'border-[#C9A227]' },
 ];
 
 export default function OemMockupStudio() {
@@ -124,7 +124,7 @@ export default function OemMockupStudio() {
               <div className="mt-2 font-heading text-sm font-black leading-tight">
                 {productTitle || 'ORGANIC MORINGA'}
               </div>
-              <span className="mt-2 rounded-full bg-harvest px-2.5 py-0.5 text-[9px] font-extrabold text-white">
+              <span className="mt-2 rounded-full bg-harvest px-2.5 py-0.5 text-[9px] font-extrabold text-forest-dark">
                 100% ORGANIC • LAB TESTED
               </span>
             </div>
@@ -269,7 +269,7 @@ export default function OemMockupStudio() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex items-center gap-2 rounded-full bg-harvest px-6 py-3 text-xs font-extrabold text-white shadow-soft hover:bg-harvest-dark"
+                className="inline-flex items-center gap-2 rounded-full bg-harvest px-6 py-3 text-xs font-extrabold text-forest-dark shadow-soft hover:bg-harvest-dark"
               >
                 <Send className="h-3.5 w-3.5" />
                 {submitting ? 'Submitting OEM Specs...' : 'Request OEM Pricing & Dielines'}

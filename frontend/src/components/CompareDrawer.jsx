@@ -30,7 +30,7 @@ export default function CompareDrawer() {
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="rounded-full bg-harvest px-3.5 py-1 text-xs font-extrabold text-white hover:bg-harvest-dark"
+            className="rounded-full bg-harvest px-3.5 py-1 text-xs font-extrabold text-forest-dark hover:bg-harvest-dark"
           >
             Compare Specs
           </button>
@@ -172,7 +172,7 @@ export default function CompareDrawer() {
                               addToBasket(p, p.moqKg);
                               setOpen(false);
                             }}
-                            className="inline-flex items-center gap-1 rounded-full bg-harvest px-3.5 py-2 text-xs font-bold text-white"
+                            className="inline-flex items-center gap-1 rounded-full bg-harvest px-3.5 py-2 text-xs font-bold text-forest-dark"
                           >
                             <Plus className="h-3.5 w-3.5" />
                             Add to Quote

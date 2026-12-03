@@ -1,3 +1,4 @@
+import { CATEGORIES } from '../data/categories.js';
 import { Router } from 'express';
 import crypto from 'crypto';
 import { db } from '../db/repository.js';
@@ -209,6 +210,25 @@ router.get('/seo/public', async (_req, res, next) => {
       gstPlaceholder: settings?.gstPlaceholder || '27AABCN0000A1Z5 (Placeholder)',
       cinPlaceholder: settings?.cinPlaceholder || 'U15100MH2026PTC000000 (Placeholder)',
     });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.get('/categories', async (_req, res, next) => {
+  try {
+    const products = await db.products.find({});
+    const categories = CATEGORIES.map((c) => {
+      const items = products.filter((p) => p.category === c.name);
+      return {
+        ...c,
+        productCount: items.length,
+        sampleProducts: items.slice(0, 3).map((p) => ({ name: p.name, slug: p.slug, image: p.image })),
+        image: items[0]?.image || '/images/nutrogen-flyer.webp',
+        minMoqKg: items.length ? Math.min(...items.map((p) => Number(p.moqKg || 0)).filter(Boolean)) : null,
+      };
+    });
+    res.json({ categories });
   } catch (err) {
     next(err);
   }

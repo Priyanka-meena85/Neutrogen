@@ -149,7 +149,7 @@ export default function QuoteCalculator({ products, compactHeader = false }) {
                       onClick={() => setQuantityKg(preset.qty)}
                       className={`rounded-full px-3 py-1 text-[11px] font-bold transition ${
                         quantityKg === preset.qty
-                          ? 'bg-harvest text-white'
+                          ? 'bg-harvest text-forest-dark'
                           : 'border border-forest/15 bg-cream/60 text-forest hover:border-leaf'
                       }`}
                     >
@@ -333,7 +333,7 @@ export default function QuoteCalculator({ products, compactHeader = false }) {
               <button
                 type="button"
                 onClick={() => addToBasket(product, quantityKg)}
-                className="flex w-full items-center justify-center gap-2 rounded-full bg-harvest py-3.5 font-heading text-sm font-extrabold text-white shadow-elevated transition hover:bg-harvest-dark"
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-harvest py-3.5 font-heading text-sm font-extrabold text-forest-dark shadow-elevated transition hover:bg-harvest-dark"
               >
                 <Plus className="h-4 w-4" />
                 Add to Export Quote Basket ({quantityKg} kg)

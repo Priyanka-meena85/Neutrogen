@@ -3,16 +3,15 @@ import { ArrowUpDown, Layers, RotateCcw, Search } from 'lucide-react';
 import ProductCard from './ProductCard';
 import ProductModal from './ProductModal';
 import { useQuote } from '../context/QuoteContext';
+import { CATEGORIES } from '../lib/categories';
 
 const FILTER_TABS = [
   'All',
-  'Organic Botanicals',
-  'Superfoods',
-  'Vegetables',
-  'Fruits',
+  ...CATEGORIES.map((c) => c.name),
   'Powders',
   'Capsules',
   'Flakes',
+  'Extract',
 ];
 
 const APPLICATION_TABS = [
@@ -44,7 +43,8 @@ export default function ProductCatalog({ products = [], loading }) {
         (activeTab === 'Powders' && formLower.includes('powder')) ||
         (activeTab === 'Capsules' &&
           (formLower.includes('caps') || nameLower.includes('caps'))) ||
-        (activeTab === 'Flakes' && formLower.includes('flake'));
+        (activeTab === 'Flakes' && formLower.includes('flake')) ||
+        (activeTab === 'Extract' && formLower.includes('extract'));
 
       const matchesApp =
         activeApp === 'All Applications' || (p.applications || []).includes(activeApp);
@@ -135,7 +135,7 @@ export default function ProductCatalog({ products = [], loading }) {
             onClick={() => setActiveApp(app)}
             className={`rounded-full px-3 py-1 text-[11px] font-bold transition ${
               activeApp === app
-                ? 'bg-harvest text-white'
+                ? 'bg-harvest text-forest-dark'
                 : 'bg-cream-warm text-forest hover:bg-harvest/15'
             }`}
           >

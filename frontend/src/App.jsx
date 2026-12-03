@@ -1,5 +1,5 @@
 import { Suspense, lazy } from 'react';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { QuoteProvider } from './context/QuoteContext';
 import Navbar from './components/Navbar';
 import MobileQuickBar from './components/MobileQuickBar';
@@ -20,6 +20,9 @@ const BuyerPortalPage = lazy(() => import('./pages/BuyerPortalPage'));
 const BlogListPage = lazy(() => import('./pages/BlogListPage'));
 const BlogDetailPage = lazy(() => import('./pages/BlogDetailPage'));
 const AdminPage = lazy(() => import('./pages/AdminPage'));
+const CategoriesPage = lazy(() => import('./pages/CategoriesPage'));
+const CategoryPage = lazy(() => import('./pages/CategoryPage'));
+const AboutPage = lazy(() => import('./pages/AboutPage'));
 
 function RouteLoader() {
   return (
@@ -29,17 +32,20 @@ function RouteLoader() {
   );
 }
 
-export default function App() {
+function Shell() {
+  // The Admin CRM is a standalone workspace: hide public-site chrome there.
+  const isAdmin = useLocation().pathname.startsWith('/admin');
   return (
-    <BrowserRouter>
-      <QuoteProvider>
-        <div className="min-h-screen bg-cream pb-20 text-charcoal sm:pb-0">
-          <Navbar />
+        <div className={`min-h-screen text-charcoal ${isAdmin ? 'bg-[#F3F6F4]' : 'bg-cream pb-20 sm:pb-0'}`}>
+          {!isAdmin && <Navbar />}
           <Suspense fallback={<RouteLoader />}>
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/products" element={<ProductsPage />} />
               <Route path="/products/:slug" element={<ProductDetailPage />} />
+              <Route path="/categories" element={<CategoriesPage />} />
+              <Route path="/category/:slug" element={<CategoryPage />} />
+              <Route path="/about" element={<AboutPage />} />
               <Route path="/process" element={<ProcessPage />} />
               <Route path="/bulk-quote" element={<BulkQuotePage />} />
               <Route path="/quality" element={<QualityPage />} />
@@ -50,18 +56,30 @@ export default function App() {
               <Route path="/admin" element={<AdminPage />} />
             </Routes>
           </Suspense>
-          <Suspense fallback={null}>
-            <QuoteDrawer />
-            <SampleKitModal />
-            <CompareDrawer />
-          </Suspense>
-          <MobileQuickBar />
-          <div className="hidden sm:block">
-            <Suspense fallback={null}>
-              <WhatsAppButton />
-            </Suspense>
-          </div>
+          {!isAdmin && (
+            <>
+              <Suspense fallback={null}>
+                <QuoteDrawer />
+                <SampleKitModal />
+                <CompareDrawer />
+              </Suspense>
+              <MobileQuickBar />
+              <div className="hidden sm:block">
+                <Suspense fallback={null}>
+                  <WhatsAppButton />
+                </Suspense>
+              </div>
+            </>
+          )}
         </div>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <QuoteProvider>
+        <Shell />
       </QuoteProvider>
     </BrowserRouter>
   );

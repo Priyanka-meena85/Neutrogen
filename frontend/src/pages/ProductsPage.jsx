@@ -2,6 +2,9 @@ import { useEffect, useState } from 'react';
 import { apiRequest } from '../lib/api';
 import { useQuote } from '../context/QuoteContext';
 import SeoHead from '../components/SeoHead';
+import PageHero from '../components/PageHero';
+import TrustStrip from '../components/inner/TrustStrip';
+import ProductsCta from '../components/inner/ProductsCta';
 import ProductCatalog from '../components/ProductCatalog';
 import SmartFobBanner from '../components/SmartFobBanner';
 import Footer from '../components/Footer';
@@ -32,20 +35,19 @@ export default function ProductsPage() {
         ogImage={siteConfig.defaultOgImage}
       />
 
-      <section className="bg-gradient-to-br from-forest to-forest-dark py-14 text-white">
-        <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
-          <span className="inline-block rounded-full bg-white/10 px-4 py-1 text-xs font-bold uppercase tracking-wider text-harvest">
-            B2B Botanicals &amp; Superfoods
-          </span>
-          <h1 className="mt-3 font-heading text-3xl font-extrabold sm:text-5xl">
-            Export-Ready Organic Ingredients Catalogue
-          </h1>
-          <p className="mx-auto mt-3 max-w-2xl text-sm text-cream/85 sm:text-base">
-            Filter by botanical category, form, or end-use application—and compare up to 3 SKUs
-            side-by-side before downloading Technical Data Sheets (PDF).
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="B2B Botanicals & Superfoods"
+        title="Export-Ready Organic Ingredients Catalogue"
+        subtitle="Filter by botanical category, form, or end-use application, and compare up to 3 SKUs side-by-side before downloading Technical Data Sheets (PDF)."
+        stats={[
+          { label: 'Live SKUs', value: loading ? '...' : products.length || '12+' },
+          { label: 'MOQ from', value: '25 kg' },
+          { label: 'Shelf life', value: '18-24 mo' },
+          { label: 'Batch COA', value: 'Included' },
+        ]}
+      />
+      <TrustStrip />
+      <ProductsCta />
 
       <ProductCatalog products={products} loading={loading} />
       <SmartFobBanner />

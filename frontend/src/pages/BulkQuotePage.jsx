@@ -2,15 +2,15 @@ import { useEffect, useState } from 'react';
 import {
   BadgePercent,
   Calculator,
-  Container,
   FlaskConical,
   Globe2,
   Layers,
-  ShieldCheck,
 } from 'lucide-react';
 import { apiRequest } from '../lib/api';
 import { useQuote } from '../context/QuoteContext';
 import SeoHead from '../components/SeoHead';
+import PageHero from '../components/PageHero';
+import QuoteSteps from '../components/inner/QuoteSteps';
 import QuoteCalculator from '../components/QuoteCalculator';
 import DistributorMarginCalc from '../components/DistributorMarginCalc';
 import DutyEstimator from '../components/DutyEstimator';
@@ -54,35 +54,18 @@ export default function BulkQuotePage() {
         ogImage={siteConfig.defaultOgImage}
       />
 
-      <section className="bg-gradient-to-br from-forest to-forest-dark py-10 text-white">
-        <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
-          <span className="inline-block rounded-full bg-white/10 px-4 py-1 text-xs font-bold uppercase tracking-wider text-harvest">
-            Export Pricing &amp; OEM Formulation Workspace
-          </span>
-          <h1 className="mt-2.5 font-heading text-3xl font-extrabold sm:text-4xl lg:text-5xl">
-            {t('quoteHeading')}
-          </h1>
-          <p className="mx-auto mt-2.5 max-w-2xl text-sm text-cream/85">
-            Benchmark live FOB/CIF container rates, simulate pharmacy margins, check destination
-            customs duties, or design private-label pouches.
-          </p>
-
-          <div className="mt-5 flex flex-wrap justify-center gap-2 text-[11px] font-bold">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-1.5 text-cream">
-              <ShieldCheck className="h-3.5 w-3.5 text-harvest" />
-              0% Export GST (LUT)
-            </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-1.5 text-cream">
-              <Container className="h-3.5 w-3.5 text-leaf" />
-              MOQ 25 kg to 20ft FCL
-            </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-1.5 text-cream">
-              <Globe2 className="h-3.5 w-3.5 text-harvest" />
-              Live Multi-Currency Proforma PDF
-            </span>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Export Pricing & OEM Formulation Workspace"
+        title={t('quoteHeading')}
+        subtitle="Benchmark live FOB/CIF container rates, simulate pharmacy margins, check destination customs duties, or design private-label pouches."
+        stats={[
+          { label: 'Export GST', value: '0% (LUT)' },
+          { label: 'MOQ', value: '25 kg → FCL' },
+          { label: 'Currencies', value: 'Live FX' },
+          { label: 'Output', value: 'Proforma PDF' },
+        ]}
+      />
+      <QuoteSteps />
 
       {/* Interactive Workspace Tool Switcher */}
       <div className="sticky top-[64px] z-30 border-b border-forest/10 bg-cream/95 backdrop-blur-md lg:top-[96px]">

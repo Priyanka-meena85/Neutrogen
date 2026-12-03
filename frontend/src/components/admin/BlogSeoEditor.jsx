@@ -161,7 +161,7 @@ export default function BlogSeoEditor({ initialBlog, token, onSaved, onCancel })
 
   const badgeColors = {
     Green: 'bg-leaf text-white',
-    Yellow: 'bg-harvest text-white',
+    Yellow: 'bg-harvest text-forest-dark',
     Red: 'bg-red-600 text-white',
   };
 
@@ -474,7 +474,7 @@ export default function BlogSeoEditor({ initialBlog, token, onSaved, onCancel })
               type="button"
               disabled={saving}
               onClick={() => handleSave('Published')}
-              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-harvest py-3 text-xs font-extrabold text-white shadow-soft transition hover:bg-harvest-dark disabled:opacity-60"
+              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-harvest py-3 text-xs font-extrabold text-forest-dark shadow-soft transition hover:bg-harvest-dark disabled:opacity-60"
             >
               <Save className="h-4 w-4" />
               {saving ? 'Saving...' : 'Publish Article'}

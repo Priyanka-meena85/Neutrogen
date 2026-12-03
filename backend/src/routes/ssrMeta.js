@@ -1,6 +1,7 @@
 import fs from 'fs';
 import { db } from '../db/repository.js';
 import { env } from '../config/env.js';
+import { CATEGORY_BY_SLUG } from '../data/categories.js';
 import { DIST_INDEX } from '../config/paths.js';
 
 function escapeHtml(str) {
@@ -64,6 +65,18 @@ export async function resolvePageMeta(urlPath) {
   if (STATIC_META[cleanPath]) {
     title = STATIC_META[cleanPath].title;
     description = STATIC_META[cleanPath].description;
+  } else if (cleanPath === '/categories') {
+    title = 'Product Categories — Botanicals, Extracts, Spices, Teas & Seeds | Neutrazine';
+    description = 'Browse all organic ingredient categories: botanicals, superfoods, extracts, spices, herbal teas, seeds and more.';
+  } else if (cleanPath === '/about') {
+    title = 'About Neutrazine Agrotec — Organic Botanical Manufacturer & Exporter';
+    description = 'Learn about our farm-to-export process, facilities, quality commitments and the team behind NutroGen Agro.';
+  } else if (cleanPath.startsWith('/category/')) {
+    const cat = CATEGORY_BY_SLUG[cleanPath.replace('/category/', '').toLowerCase()];
+    if (cat) {
+      title = cat.metaTitle;
+      description = cat.metaDescription;
+    }
   } else if (cleanPath.startsWith('/products/')) {
     const slug = cleanPath.replace('/products/', '').toLowerCase();
     const prod = await db.products.findOne({ slug });
