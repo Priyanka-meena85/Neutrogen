@@ -4,6 +4,8 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   BarChart3,
   BookText,
+  Contact,
+  Copy,
   Download,
   Eye,
   FileDown,
@@ -12,6 +14,8 @@ import {
   Kanban,
   Lock,
   Menu,
+  MessageSquare,
+  LineChart,
   LogOut,
   Mail,
   Package,
@@ -35,10 +39,17 @@ import BlogSeoEditor from '../components/admin/BlogSeoEditor';
 import GlobalSeoPanel from '../components/admin/GlobalSeoPanel';
 import AdminDashboard from '../components/admin/AdminDashboard';
 import PipelineBoard from '../components/admin/PipelineBoard';
+import ProductBulkTools from '../components/admin/ProductBulkTools';
+import CustomersPanel from '../components/admin/CustomersPanel';
+import ReportsPanel from '../components/admin/ReportsPanel';
+import InboxPanel from '../components/admin/InboxPanel';
 
 const ALL_TABS = [
   { id: 'dashboard', label: 'Dashboard', icon: BarChart3, roles: ['super_admin', 'export_sales', 'seo_editor'] },
   { id: 'pipeline', label: 'Pipeline', icon: Kanban, roles: ['super_admin', 'export_sales'] },
+  { id: 'customers', label: 'Customers', icon: Contact, roles: ['super_admin', 'export_sales'] },
+  { id: 'inbox', label: 'Messages', icon: MessageSquare, roles: ['super_admin', 'export_sales'] },
+  { id: 'reports', label: 'Reports', icon: LineChart, roles: ['super_admin', 'export_sales'] },
   { id: 'enquiries', label: 'Enquiries', icon: Mail, roles: ['super_admin', 'export_sales'] },
   { id: 'quotes', label: 'Quotes', icon: FileSpreadsheet, roles: ['super_admin', 'export_sales'] },
   { id: 'samples', label: 'Sample Kits', icon: Plane, roles: ['super_admin', 'export_sales'] },
@@ -79,6 +90,7 @@ export default function AdminPage() {
   const [liveAlert, setLiveAlert] = useState('');
   const [products, setProducts] = useState([]);
   const [blogs, setBlogs] = useState([]);
+  const [inboxUnread, setInboxUnread] = useState(0);
   const [seo, setSeo] = useState(null);
   const [teamUsers, setTeamUsers] = useState([]);
   const [buyersList, setBuyersList] = useState([]);
@@ -255,6 +267,13 @@ export default function AdminPage() {
     };
     return () => es.close();
   }, [admin, token, loadAllAdminData]);
+
+  useEffect(() => {
+    if (!admin || !['super_admin', 'export_sales'].includes(admin.role)) return;
+    apiRequest('/api/admin/crm/messages', { token })
+      .then((res) => setInboxUnread(res.unread || 0))
+      .catch(() => {});
+  }, [admin, token, liveAlert]);
 
   const refreshAnalytics = useCallback(async () => {
     setAnalyticsLoading(true);
@@ -468,6 +487,11 @@ export default function AdminPage() {
     if (!window.confirm('Delete this product from catalog?')) return;
     await apiRequest(`/api/admin/products/${id}`, { method: 'DELETE', token });
     setProducts((prev) => prev.filter((p) => p._id !== id));
+  };
+
+  const duplicateProduct = async (id) => {
+    await apiRequest(`/api/admin/crm/products/${id}/duplicate`, { method: 'POST', token });
+    await loadAllAdminData(token, role);
   };
 
   const deleteBlog = async (id) => {
@@ -686,6 +710,9 @@ export default function AdminPage() {
             >
               <tab.icon className="h-4 w-4" />
               {tab.label}
+              {tab.id === 'inbox' && inboxUnread > 0 && (
+                <span className="ml-auto rounded-full bg-white px-2 py-0.5 text-[10px] font-extrabold text-red-600">{inboxUnread}</span>
+              )}
               {tab.id === 'enquiries' && analytics?.kpis?.newEnquiries > 0 && (
                 <span className="ml-auto rounded-full bg-white px-2 py-0.5 text-[10px] font-extrabold text-harvest-dark">{analytics.kpis.newEnquiries}</span>
               )}
@@ -749,6 +776,10 @@ export default function AdminPage() {
           onMoveQuote={updateQuoteStatus}
         />
       )}
+
+      {activeTab === 'customers' && <CustomersPanel token={token} />}
+      {activeTab === 'inbox' && <InboxPanel token={token} onUnread={setInboxUnread} />}
+      {activeTab === 'reports' && <ReportsPanel token={token} />}
 
       {/* ENQUIRIES */}
       {activeTab === 'enquiries' && (
@@ -1162,6 +1193,8 @@ export default function AdminPage() {
             </button>
           </div>
 
+          <ProductBulkTools token={token} onChanged={() => loadAllAdminData(token, role)} />
+
           {productFormOpen && (
             <form
               onSubmit={saveProduct}
@@ -1313,6 +1346,15 @@ export default function AdminPage() {
                         className="rounded-lg bg-cream px-3 py-1 font-bold text-forest hover:bg-forest/10"
                       >
                         Edit
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => duplicateProduct(p._id)}
+                        className="rounded-lg p-1 text-forest hover:bg-forest/10"
+                        aria-label={`Duplicate ${p.name}`}
+                        title="Duplicate (saved as hidden copy)"
+                      >
+                        <Copy className="inline h-4 w-4" />
                       </button>
                       <button
                         type="button"

@@ -144,4 +144,6 @@ export const db = {
   seoSettings: wrapModel(Models.SeoSettings, 'seoSettings'),
   auditLogs: wrapModel(Models.AuditLog, 'auditLogs'),
   batchRecords: wrapModel(Models.BatchRecord, 'batchRecords'),
+  crmItems: wrapModel(Models.CrmItem, 'crmItems'),
+  messages: wrapModel(Models.Message, 'messages'),
 };

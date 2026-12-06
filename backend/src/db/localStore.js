@@ -18,6 +18,8 @@ const EMPTY_DB = {
   seoSettings: [],
   auditLogs: [],
   batchRecords: [],
+  crmItems: [],
+  messages: [],
 };
 
 let cache = null;

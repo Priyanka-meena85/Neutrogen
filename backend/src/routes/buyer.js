@@ -15,6 +15,8 @@ import {
   signBuyerToken,
 } from '../middleware/auth.js';
 import { buyerRegisterSchema, loginSchema } from '../validators/schemas.js';
+import { cleanPlainText } from '../utils/sanitize.js';
+import { emitAdminEvent } from '../services/eventBus.js';
 
 const router = Router();
 
@@ -155,6 +157,83 @@ router.get('/quotes/:id', requireBuyer, async (req, res, next) => {
       return res.status(404).json({ error: 'Quote not found' });
     }
     res.json({ quote: record });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// --- Saved products (wishlist) ---
+router.get('/wishlist', requireBuyer, async (req, res, next) => {
+  try {
+    const buyer = await db.buyerUsers.findById(req.buyer._id || req.buyer.id);
+    res.json({ wishlist: buyer?.wishlist || [] });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.put('/wishlist', requireBuyer, async (req, res, next) => {
+  try {
+    const wanted = Array.isArray(req.body?.wishlist) ? req.body.wishlist.map((s) => String(s)).slice(0, 100) : null;
+    if (!wanted) return res.status(400).json({ error: 'wishlist must be a list of product slugs' });
+    // Keep only slugs that exist in the catalogue
+    const products = await db.products.find({});
+    const valid = new Set(products.map((p) => p.slug));
+    const wishlist = [...new Set(wanted.filter((s) => valid.has(s)))];
+    await db.buyerUsers.updateById(req.buyer._id || req.buyer.id, { wishlist });
+    res.json({ wishlist });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// --- Messages with the NutraGen export desk ---
+router.get('/messages', requireBuyer, async (req, res, next) => {
+  try {
+    const email = req.buyer.email.toLowerCase();
+    const messages = await db.messages.find({ buyerEmail: email }, { sort: { createdAt: 1 } });
+    for (const m of messages) {
+      if (m.from === 'team' && !m.readByBuyer) await db.messages.updateById(m._id, { readByBuyer: true });
+    }
+    res.json({ messages });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.get('/messages/unread', requireBuyer, async (req, res, next) => {
+  try {
+    const msgs = await db.messages.find({ buyerEmail: req.buyer.email.toLowerCase(), from: 'team' });
+    res.json({ unread: msgs.filter((m) => !m.readByBuyer).length });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.post('/messages', requireBuyer, async (req, res, next) => {
+  try {
+    const email = req.buyer.email.toLowerCase();
+    const text = cleanPlainText(String(req.body?.text || '')).slice(0, 2000);
+    if (!text) return res.status(400).json({ error: 'Message cannot be empty' });
+    // Only attach a reference that belongs to this buyer
+    let reference = String(req.body?.reference || '').trim();
+    if (reference) {
+      const mine = await db.quotes.findOwnedByEmail(email);
+      if (!mine.some((q) => q.quoteCode === reference)) reference = '';
+    }
+    const message = await db.messages.create({
+      buyerEmail: email,
+      buyerName: req.buyer.name || '',
+      companyName: req.buyer.companyName || '',
+      reference,
+      from: 'buyer',
+      senderName: req.buyer.name || req.buyer.companyName || email,
+      text,
+      readByTeam: false,
+      readByBuyer: true,
+    });
+    emitAdminEvent('buyer-message', `New message from ${message.companyName || email}`);
+    res.status(201).json({ message });
   } catch (err) {
     next(err);
   }

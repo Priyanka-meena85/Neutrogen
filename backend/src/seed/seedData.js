@@ -3,6 +3,7 @@ import { db } from '../db/repository.js';
 import { env } from '../config/env.js';
 import { INITIAL_PRODUCTS } from './productsSeed.js';
 import { EXTRA_PRODUCTS } from './productsSeedExtra.js';
+import { VEGETABLE_PRODUCTS } from './productsSeedVegetables.js';
 import { INITIAL_BLOGS } from './blogsSeed.js';
 
 const INITIAL_BATCHES = [
@@ -55,11 +56,14 @@ const INITIAL_BATCHES = [
 export async function seedDatabase() {
   // Insert any catalogue product whose slug is missing (also back-fills new categories on existing databases)
   let insertedProducts = 0;
-  for (const p of [...INITIAL_PRODUCTS, ...EXTRA_PRODUCTS]) {
+  for (const p of [...INITIAL_PRODUCTS, ...EXTRA_PRODUCTS, ...VEGETABLE_PRODUCTS]) {
     const exists = await db.products.findOne({ slug: p.slug });
     if (!exists) {
       await db.products.create(p);
       insertedProducts += 1;
+    } else if (VEGETABLE_PRODUCTS.includes(p) && exists.needsReview && exists.image === '/images/moringa-powder.webp') {
+      // Replace the earlier generic placeholder with the NutraGen-branded pack image
+      await db.products.updateById(exists._id, { image: p.image });
     } else if (p.needsReview && exists.needsReview === undefined) {
       // Back-fill the placeholder flag on databases seeded before it existed
       await db.products.updateById(exists._id, { needsReview: true });

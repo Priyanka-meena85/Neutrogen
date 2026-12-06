@@ -266,6 +266,36 @@ const buyerUserSchema = new mongoose.Schema(
     contractDiscountPct: { type: Number, default: 0, min: 0, max: 35 },
     passwordHash: { type: String, required: true },
     tokenVersion: { type: Number, default: 0 },
+    // Saved product slugs (buyer portal wishlist)
+    wishlist: [{ type: String }],
+  },
+  { timestamps: true }
+);
+
+const crmItemSchema = new mongoose.Schema(
+  {
+    customerEmail: { type: String, required: true, lowercase: true, index: true },
+    type: { type: String, enum: ['note', 'task', 'tag'], required: true },
+    text: { type: String, required: true },
+    dueAt: { type: Date, default: null },
+    done: { type: Boolean, default: false },
+    createdBy: { type: String, default: '' },
+  },
+  { timestamps: true }
+);
+
+const messageSchema = new mongoose.Schema(
+  {
+    buyerEmail: { type: String, required: true, lowercase: true, index: true },
+    buyerName: { type: String, default: '' },
+    companyName: { type: String, default: '' },
+    // Optional link to a quote/order code, e.g. QT-XXXX
+    reference: { type: String, default: '' },
+    from: { type: String, enum: ['buyer', 'team'], required: true },
+    senderName: { type: String, default: '' },
+    text: { type: String, required: true },
+    readByTeam: { type: Boolean, default: false },
+    readByBuyer: { type: Boolean, default: false },
   },
   { timestamps: true }
 );
@@ -298,5 +328,7 @@ export const Models = {
   AdminUser: mongoose.models.AdminUser || mongoose.model('AdminUser', adminUserSchema),
   SeoSettings: mongoose.models.SeoSettings || mongoose.model('SeoSettings', seoSettingsSchema),
   AuditLog: mongoose.models.AuditLog || mongoose.model('AuditLog', auditLogSchema),
+  CrmItem: mongoose.models.CrmItem || mongoose.model('CrmItem', crmItemSchema),
+  Message: mongoose.models.Message || mongoose.model('Message', messageSchema),
   BatchRecord: mongoose.models.BatchRecord || mongoose.model('BatchRecord', batchRecordSchema),
 };

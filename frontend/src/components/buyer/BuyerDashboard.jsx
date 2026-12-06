@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { getApiUrl } from '../../lib/api';
 import OrderTimeline from './OrderTimeline';
+import BuyerExtras from './BuyerExtras';
 import { useQuote } from '../../context/QuoteContext';
 import {
   AreaChart,
@@ -353,6 +354,8 @@ export default function BuyerDashboard({ buyer, orders, products }) {
           </div>
         </ChartCard>
       )}
+
+      <BuyerExtras products={products} quotes={quotes} />
 
       {/* Records */}
       <section className="rounded-2xl border border-forest/10 bg-white p-5 shadow-soft">

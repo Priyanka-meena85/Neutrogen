@@ -26,6 +26,7 @@ import {
 import { buildOtpAuthUri, generateBase32Secret, verifyTotpCode } from '../utils/totp.js';
 import { recordAudit } from '../middleware/audit.js';
 import { adminEventBus } from '../services/eventBus.js';
+import crmRoutes from './adminCrm.js';
 import {
   blogSchema,
   changePasswordSchema,
@@ -226,6 +227,7 @@ router.get('/session', async (req, res) => {
 
 // All routes below require valid Admin JWT (Bearer or HttpOnly cookie)
 router.use(requireAdmin);
+router.use('/crm', crmRoutes);
 
 // Admin Multi-Factor Authentication (TOTP Setup / Enable / Disable)
 router.post('/mfa/setup', async (req, res, next) => {

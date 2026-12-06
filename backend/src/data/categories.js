@@ -39,14 +39,14 @@ export const CATEGORIES = [
     icon: 'Carrot',
     tagline: 'Dehydrated vegetable powders for food & beverage',
     description:
-      'Beetroot, Spinach, Carrot and other dehydrated vegetable powders with strong natural colour and flavour — ideal for functional beverages, seasonings, bakery and baby-food applications.',
+      'Tomato, Green Chilli, Okra, Carrot, Capsicum, Bottle Gourd, Bitter Gourd, Raw Banana, Beetroot and Spinach powders with strong natural colour and flavour — ideal for functional beverages, seasonings, bakery and baby-food applications.',
     benefits: ['Natural colour & nutrition', 'Free-flowing fine powders', 'Low microbial load', 'Consistent batch colour'],
     faqs: [
       { q: 'Are vegetable powders suitable as natural colourants?', a: 'Beetroot and Spinach powders are widely used for natural colour. We supply colour-consistent lots with a batch COA.' },
     ],
-    metaTitle: 'Dehydrated Vegetable Powders Supplier India | Beetroot, Spinach',
+    metaTitle: 'Vegetable Powders Supplier India | Tomato, Okra, Carrot, Beetroot',
     metaDescription:
-      'Organic dehydrated vegetable powders — Beetroot, Spinach and more. Natural colour, low microbial load, bulk export from India.',
+      'Dehydrated vegetable powders — Tomato, Green Chilli, Okra, Carrot, Capsicum, Bottle Gourd, Bitter Gourd, Raw Banana, Beetroot. Bulk export from India.',
   },
   {
     slug: 'fruit-powders',
