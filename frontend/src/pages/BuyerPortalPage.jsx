@@ -124,6 +124,16 @@ export default function BuyerPortalPage() {
                   await apiRequest('/api/buyer/logout', { method: 'POST' }).catch(() => {});
                   setBuyerToken('');
                   setBuyer(null);
+                  setMode('login');
+                  setLoginForm({ email: '', password: '' });
+                  setRegForm({
+                    name: '',
+                    companyName: '',
+                    email: '',
+                    phone: '',
+                    country: 'United States',
+                    password: '',
+                  });
                 }}
                 className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-4 py-2 text-xs font-bold text-white hover:bg-white/25"
               >

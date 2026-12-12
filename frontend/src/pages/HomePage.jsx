@@ -1,9 +1,10 @@
-import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import { apiRequest } from '../lib/api';
 import { useQuote } from '../context/QuoteContext';
 import SeoHead from '../components/SeoHead';
 import Hero from '../components/Hero';
 import { Reveal } from '../components/motion';
+import TrustStrip from '../components/inner/TrustStrip';
 import { HomeCategories, HomeJourney, HomeLaunch, HomeStats } from '../components/home/HomeSections';
 import { HomeClosingCta, HomeFaq, HomeIndustries, HomeWhy } from '../components/home/HomeExtra';
 import FeaturedProducts from '../components/home/FeaturedProducts';
@@ -16,17 +17,38 @@ export default function HomePage() {
   const [products, setProducts] = useState([]);
   const [blogs, setBlogs] = useState([]);
   const [loadingProducts, setLoadingProducts] = useState(true);
+  const [productsError, setProductsError] = useState(false);
+  const [reloadTick, setReloadTick] = useState(0);
 
   useEffect(() => {
+    let cancelled = false;
+    setLoadingProducts(true);
+    setProductsError(false);
+
     Promise.all([
-      apiRequest('/api/products').catch(() => ({ products: [] })),
+      apiRequest('/api/products'),
       apiRequest('/api/blogs?limit=3').catch(() => ({ blogs: [] })),
-    ]).then(([prodRes, blogRes]) => {
-      setProducts(prodRes.products || []);
-      setBlogs(blogRes.blogs || []);
-      setLoadingProducts(false);
-    });
-  }, []);
+    ])
+      .then(([prodRes, blogRes]) => {
+        if (cancelled) return;
+        setProducts(prodRes.products || []);
+        setBlogs(blogRes.blogs || []);
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setProducts([]);
+        setProductsError(true);
+      })
+      .finally(() => {
+        if (!cancelled) setLoadingProducts(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [reloadTick]);
+
+  const retryProducts = useCallback(() => setReloadTick((n) => n + 1), []);
 
   const pageSchemas = useMemo(() => {
     const siteUrl = (import.meta.env.VITE_SITE_URL || window.location.origin).replace(/\/$/, '');
@@ -60,9 +82,17 @@ export default function HomePage() {
         schema={pageSchemas}
       />
       <Hero />
+      <TrustStrip />
       <HomeStats />
       <Reveal><HomeCategories products={products} /></Reveal>
-      <Reveal><FeaturedProducts products={products} loading={loadingProducts} /></Reveal>
+      <Reveal>
+        <FeaturedProducts
+          products={products}
+          loading={loadingProducts}
+          error={productsError}
+          onRetry={retryProducts}
+        />
+      </Reveal>
       <Reveal><HomeIndustries /></Reveal>
       <Reveal><HomeJourney /></Reveal>
       <Reveal><HomeWhy /></Reveal>

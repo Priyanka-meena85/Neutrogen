@@ -94,13 +94,16 @@ export default function QuoteDrawer() {
             exit={{ x: '100%' }}
             transition={{ type: 'spring', damping: 28, stiffness: 260 }}
             onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="quote-drawer-heading"
             className="flex h-full w-full max-w-lg flex-col bg-cream shadow-2xl"
           >
             <div className="flex items-center justify-between border-b border-forest/10 bg-forest px-6 py-4 text-white">
               <div className="flex items-center gap-2.5">
                 <ShoppingBag className="h-5 w-5 text-harvest" />
                 <div>
-                  <h2 className="font-heading text-base font-extrabold">Export &amp; Bulk Quote Basket</h2>
+                  <h2 id="quote-drawer-heading" className="font-heading text-base font-extrabold">Export &amp; Bulk Quote Basket</h2>
                   <p className="text-[11px] text-cream/75">
                     {basket.length} SKU{basket.length === 1 ? '' : 's'} • Currency: {currency}
                   </p>
@@ -118,7 +121,7 @@ export default function QuoteDrawer() {
 
             <div className="flex-1 overflow-y-auto p-6">
               {submittedQuote ? (
-                <div className="rounded-3xl border border-leaf/30 bg-white p-6 text-center shadow-soft">
+                <div role="status" aria-live="polite" className="rounded-3xl border border-leaf/30 bg-white p-6 text-center shadow-soft">
                   <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-leaf-light text-leaf">
                     <CheckCircle2 className="h-8 w-8" />
                   </div>
@@ -128,6 +131,10 @@ export default function QuoteDrawer() {
                   <p className="mt-1 text-sm text-charcoal-muted">
                     Reference ID:{' '}
                     <span className="font-bold text-harvest">{submittedQuote.quoteCode}</span>
+                  </p>
+                  <p className="mt-2 text-xs text-charcoal-muted">
+                    <strong>What happens next:</strong> the export desk reviews your spec and replies with
+                    confirmed pricing within 4 business hours. Download the proforma now or confirm over WhatsApp.
                   </p>
                   <div className="mt-4 space-y-1.5 rounded-2xl bg-cream p-4 text-left text-xs">
                     <div className="flex justify-between">
@@ -263,78 +270,110 @@ export default function QuoteDrawer() {
                       Buyer &amp; Export Dispatch Details
                     </h3>
                     {error && (
-                      <div className="rounded-xl bg-red-50 p-3 text-xs font-semibold text-red-700">
+                      <div role="alert" aria-live="assertive" className="rounded-xl bg-red-50 p-3 text-xs font-semibold text-red-700">
                         {error}
                       </div>
                     )}
                     <div className="grid gap-3 sm:grid-cols-2">
-                      <input
-                        required
-                        placeholder="Company Name *"
-                        value={form.companyName}
-                        onChange={(e) => setForm({ ...form, companyName: e.target.value })}
-                        className="rounded-xl border border-forest/15 bg-white px-3.5 py-2.5 text-xs outline-none focus:border-leaf"
-                      />
-                      <input
-                        required
-                        placeholder="Your Name *"
-                        value={form.contactName}
-                        onChange={(e) => setForm({ ...form, contactName: e.target.value })}
-                        className="rounded-xl border border-forest/15 bg-white px-3.5 py-2.5 text-xs outline-none focus:border-leaf"
-                      />
-                      <input
-                        required
-                        type="email"
-                        placeholder="Business Email *"
-                        value={form.email}
-                        onChange={(e) => setForm({ ...form, email: e.target.value })}
-                        className="rounded-xl border border-forest/15 bg-white px-3.5 py-2.5 text-xs outline-none focus:border-leaf"
-                      />
-                      <input
-                        required
-                        placeholder="Phone / WhatsApp *"
-                        value={form.phone}
-                        onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                        className="rounded-xl border border-forest/15 bg-white px-3.5 py-2.5 text-xs outline-none focus:border-leaf"
-                      />
+                      <div>
+                        <label htmlFor="qd-company" className="sr-only">Company Name</label>
+                        <input
+                          id="qd-company"
+                          required
+                          placeholder="Company Name *"
+                          value={form.companyName}
+                          onChange={(e) => setForm({ ...form, companyName: e.target.value })}
+                          className="w-full rounded-xl border border-forest/15 bg-white px-3.5 py-2.5 text-xs outline-none focus:border-leaf"
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="qd-contact" className="sr-only">Your Name</label>
+                        <input
+                          id="qd-contact"
+                          required
+                          placeholder="Your Name *"
+                          value={form.contactName}
+                          onChange={(e) => setForm({ ...form, contactName: e.target.value })}
+                          className="w-full rounded-xl border border-forest/15 bg-white px-3.5 py-2.5 text-xs outline-none focus:border-leaf"
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="qd-email" className="sr-only">Business Email</label>
+                        <input
+                          id="qd-email"
+                          required
+                          type="email"
+                          placeholder="Business Email *"
+                          value={form.email}
+                          onChange={(e) => setForm({ ...form, email: e.target.value })}
+                          className="w-full rounded-xl border border-forest/15 bg-white px-3.5 py-2.5 text-xs outline-none focus:border-leaf"
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="qd-phone" className="sr-only">Phone / WhatsApp</label>
+                        <input
+                          id="qd-phone"
+                          required
+                          placeholder="Phone / WhatsApp *"
+                          value={form.phone}
+                          onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                          className="w-full rounded-xl border border-forest/15 bg-white px-3.5 py-2.5 text-xs outline-none focus:border-leaf"
+                        />
+                      </div>
                     </div>
                     <div className="grid grid-cols-3 gap-2">
-                      <select
-                        value={form.destination}
-                        onChange={(e) => setForm({ ...form, destination: e.target.value })}
-                        className="rounded-xl border border-forest/15 bg-white px-2.5 py-2.5 text-xs font-semibold text-forest"
-                      >
-                        <option value="Export">Global Export</option>
-                        <option value="India">India</option>
-                      </select>
-                      <select
-                        value={form.incoterm}
-                        onChange={(e) => setForm({ ...form, incoterm: e.target.value })}
-                        className="rounded-xl border border-forest/15 bg-white px-2.5 py-2.5 text-xs font-semibold text-forest"
-                      >
-                        <option value="FOB Nhava Sheva">FOB Nhava Sheva</option>
-                        <option value="CIF Air / Sea">CIF Air / Sea</option>
-                        <option value="Ex-Works India">Ex-Works India</option>
-                      </select>
-                      <select
-                        value={form.packaging}
-                        onChange={(e) => setForm({ ...form, packaging: e.target.value })}
-                        className="rounded-xl border border-forest/15 bg-white px-2.5 py-2.5 text-xs font-semibold text-forest"
-                      >
-                        <option value="25kg Bulk">25kg Bulk</option>
-                        <option value="5kg">5kg Bags</option>
-                        <option value="1kg">1kg Pouches</option>
-                        <option value="500g">500g Packs</option>
-                        <option value="200g">200g Retail</option>
-                      </select>
+                      <div>
+                        <label htmlFor="qd-destination" className="sr-only">Destination</label>
+                        <select
+                          id="qd-destination"
+                          value={form.destination}
+                          onChange={(e) => setForm({ ...form, destination: e.target.value })}
+                          className="w-full rounded-xl border border-forest/15 bg-white px-2.5 py-2.5 text-xs font-semibold text-forest"
+                        >
+                          <option value="Export">Global Export</option>
+                          <option value="India">India</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label htmlFor="qd-incoterm" className="sr-only">Incoterm</label>
+                        <select
+                          id="qd-incoterm"
+                          value={form.incoterm}
+                          onChange={(e) => setForm({ ...form, incoterm: e.target.value })}
+                          className="w-full rounded-xl border border-forest/15 bg-white px-2.5 py-2.5 text-xs font-semibold text-forest"
+                        >
+                          <option value="FOB Nhava Sheva">FOB Nhava Sheva</option>
+                          <option value="CIF Air / Sea">CIF Air / Sea</option>
+                          <option value="Ex-Works India">Ex-Works India</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label htmlFor="qd-packaging" className="sr-only">Packaging</label>
+                        <select
+                          id="qd-packaging"
+                          value={form.packaging}
+                          onChange={(e) => setForm({ ...form, packaging: e.target.value })}
+                          className="w-full rounded-xl border border-forest/15 bg-white px-2.5 py-2.5 text-xs font-semibold text-forest"
+                        >
+                          <option value="25kg Bulk">25kg Bulk</option>
+                          <option value="5kg">5kg Bags</option>
+                          <option value="1kg">1kg Pouches</option>
+                          <option value="500g">500g Packs</option>
+                          <option value="200g">200g Retail</option>
+                        </select>
+                      </div>
                     </div>
-                    <textarea
-                      rows={2}
-                      placeholder="Target port, USDA/EU TC needs, or private-label notes (optional)"
-                      value={form.notes}
-                      onChange={(e) => setForm({ ...form, notes: e.target.value })}
-                      className="w-full rounded-xl border border-forest/15 bg-white px-3.5 py-2.5 text-xs outline-none focus:border-leaf"
-                    />
+                    <div>
+                      <label htmlFor="qd-notes" className="sr-only">Notes</label>
+                      <textarea
+                        id="qd-notes"
+                        rows={2}
+                        placeholder="Target port, USDA/EU TC needs, or private-label notes (optional)"
+                        value={form.notes}
+                        onChange={(e) => setForm({ ...form, notes: e.target.value })}
+                        className="w-full rounded-xl border border-forest/15 bg-white px-3.5 py-2.5 text-xs outline-none focus:border-leaf"
+                      />
+                    </div>
                     <button
                       type="submit"
                       disabled={submitting}

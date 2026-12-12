@@ -72,8 +72,8 @@ export default function CompareDrawer() {
                 Side-by-Side Formulator &amp; Spec Matrix
               </h2>
               <p className="mt-1 text-xs text-charcoal-muted">
-                Compare botanicals on active compounds, cost per 3g serving, mesh size, moisture, and
-                export HS codes.
+                Compare botanicals on form, active compounds, cost per 3g serving, mesh size, moisture,
+                certifications, packaging, typical use and export HS codes.
               </p>
 
               <div className="mt-6 overflow-x-auto rounded-2xl border border-forest/15 bg-white">
@@ -103,6 +103,14 @@ export default function CompareDrawer() {
                       {compareList.map((p) => (
                         <td key={p._id} className="p-3.5 italic text-leaf">
                           {p.botanicalName || '—'}
+                        </td>
+                      ))}
+                    </tr>
+                    <tr>
+                      <td className="p-3.5 font-bold text-forest">Category / Form</td>
+                      {compareList.map((p) => (
+                        <td key={p._id} className="p-3.5">
+                          {p.category} • {p.form}
                         </td>
                       ))}
                     </tr>
@@ -159,6 +167,38 @@ export default function CompareDrawer() {
                       {compareList.map((p) => (
                         <td key={p._id} className="p-3.5">
                           {p.moqKg} kg • {p.shelfLife}
+                        </td>
+                      ))}
+                    </tr>
+                    <tr>
+                      <td className="p-3.5 font-bold text-forest">Certifications</td>
+                      {compareList.map((p) => (
+                        <td key={p._id} className="p-3.5">
+                          <div className="flex flex-wrap gap-1">
+                            {(p.certifications || []).length > 0
+                              ? p.certifications.map((c) => (
+                                  <span key={c} className="rounded-full bg-leaf-light px-2 py-0.5 text-[10px] font-bold text-forest">
+                                    {c}
+                                  </span>
+                                ))
+                              : <span className="text-charcoal-muted">—</span>}
+                          </div>
+                        </td>
+                      ))}
+                    </tr>
+                    <tr>
+                      <td className="p-3.5 font-bold text-forest">Export Packaging</td>
+                      {compareList.map((p) => (
+                        <td key={p._id} className="p-3.5">
+                          {(p.packagingOptions || []).join(', ') || '—'}
+                        </td>
+                      ))}
+                    </tr>
+                    <tr>
+                      <td className="p-3.5 font-bold text-forest">Typical Use</td>
+                      {compareList.map((p) => (
+                        <td key={p._id} className="p-3.5">
+                          {(p.uses || []).slice(0, 3).join(', ') || '—'}
                         </td>
                       ))}
                     </tr>

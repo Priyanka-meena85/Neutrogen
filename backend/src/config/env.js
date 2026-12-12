@@ -42,8 +42,14 @@ if (
   throw new Error('FATAL: ADMIN_PASSWORD is a weak/default placeholder; choose a strong one or remove it to use the built-in credential.');
 }
 
-if (isProd && process.env.DB_MODE === 'mongodb' && !process.env.MONGO_URI) {
+if (isProd && !IS_SERVERLESS && process.env.DB_MODE === 'mongodb' && !process.env.MONGO_URI) {
   throw new Error('FATAL: MONGO_URI must be configured when DB_MODE=mongodb.');
+}
+
+if (isProd && IS_SERVERLESS && process.env.DB_MODE === 'mongodb' && !process.env.MONGO_URI) {
+  // Never hard-crash the serverless function for this — connectDatabase() already
+  // falls back to the local ephemeral store when MONGO_URI is missing/unreachable.
+  console.warn('[SecurityWarning] DB_MODE=mongodb but MONGO_URI is not set; falling back to the local store.');
 }
 
 const vercelOrigins = [

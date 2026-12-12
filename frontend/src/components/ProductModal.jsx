@@ -13,6 +13,7 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
+import { organicClaim } from '../lib/certifications';
 import { Link } from 'react-router-dom';
 import { useQuote } from '../context/QuoteContext';
 import { getApiUrl } from '../lib/api';
@@ -55,6 +56,9 @@ export default function ProductModal({ product, onClose, onAddToQuote }) {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95 }}
           onClick={(e) => e.stopPropagation()}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="product-modal-heading"
           className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl bg-cream p-6 shadow-elevated sm:p-8"
         >
           <button
@@ -92,6 +96,9 @@ export default function ProductModal({ product, onClose, onAddToQuote }) {
                 </div>
                 <div className="mt-1 text-xs font-semibold text-leaf">
                   Minimum Order Quantity: {product.moqKg} kg
+                </div>
+                <div className="mt-1 text-[11px] font-medium text-charcoal-muted">
+                  Samples: 3–5 days (DHL/FedEx Air) • Bulk: 10–14 day export dispatch
                 </div>
                 {product.hsCode && !product.needsReview && (
                   <div className="mt-1 text-[11px] font-mono text-charcoal-muted">
@@ -133,11 +140,11 @@ export default function ProductModal({ product, onClose, onAddToQuote }) {
                 </span>
                 <span className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-xs font-bold text-forest">
                   <ShieldCheck className="h-3.5 w-3.5 text-leaf" />
-                  USDA / EU Organic Ready
+                  {organicClaim(product.certifications)}
                 </span>
               </div>
 
-              <h3 className="mt-3 font-heading text-2xl font-extrabold text-forest sm:text-3xl">
+              <h3 id="product-modal-heading" className="mt-3 font-heading text-2xl font-extrabold text-forest sm:text-3xl">
                 {product.translations?.[lang]?.name || product.name}
               </h3>
               {product.botanicalName && (
@@ -224,7 +231,7 @@ export default function ProductModal({ product, onClose, onAddToQuote }) {
               </div>
 
               {(product.certifications || []).length > 0 && (
-                <div className="mt-4 flex flex-wrap gap-1.5">
+                <div className="mt-4 flex flex-wrap items-center gap-1.5">
                   {product.certifications.map((cert) => (
                     <span
                       key={cert}
@@ -234,6 +241,13 @@ export default function ProductModal({ product, onClose, onAddToQuote }) {
                       {cert}
                     </span>
                   ))}
+                  <Link
+                    to="/quality"
+                    onClick={onClose}
+                    className="inline-flex items-center gap-1 text-[11px] font-bold text-leaf underline-offset-2 hover:underline"
+                  >
+                    Verify &amp; download certificates →
+                  </Link>
                 </div>
               )}
 

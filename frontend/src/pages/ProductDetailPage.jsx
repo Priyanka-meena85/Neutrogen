@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { apiRequest, getApiUrl } from '../lib/api';
 import { CATEGORIES } from '../lib/categories';
+import { organicClaim } from '../lib/certifications';
 import { useQuote } from '../context/QuoteContext';
 import SeoHead from '../components/SeoHead';
 import SmartImage from '../components/SmartImage';
@@ -176,7 +177,7 @@ export default function ProductDetailPage() {
               </span>
               <span className="inline-flex items-center gap-1 rounded-full bg-cream px-3.5 py-1 text-xs font-bold text-forest">
                 <ShieldCheck className="h-3.5 w-3.5 text-leaf" />
-                USDA &amp; EU Organic Ready
+                {organicClaim(product.certifications)}
               </span>
             </div>
 
@@ -247,6 +248,11 @@ export default function ProductDetailPage() {
               </div>
             </div>
 
+            <div className="mt-3 flex items-center gap-2 rounded-2xl border border-forest/10 bg-cream/40 p-3 text-xs font-semibold text-forest">
+              <Ship className="h-4 w-4 shrink-0 text-harvest" />
+              <span>Samples: 3–5 days (DHL/FedEx Air) • Bulk: 10–14 day export dispatch</span>
+            </div>
+
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
               <div className="flex items-center gap-2 rounded-2xl border border-forest/10 p-3 text-xs font-semibold text-forest">
                 <Droplets className="h-4 w-4 text-leaf" />
@@ -276,6 +282,23 @@ export default function ProductDetailPage() {
                 </span>
               ))}
             </div>
+
+            {(product.certifications || []).length > 0 && (
+              <div className="mt-4 flex flex-wrap items-center gap-1.5">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-charcoal-muted">Certified:</span>
+                {product.certifications.map((cert) => (
+                  <span
+                    key={cert}
+                    className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[11px] font-bold text-forest shadow-sm"
+                  >
+                    {cert}
+                  </span>
+                ))}
+                <Link to="/quality" className="inline-flex items-center gap-1 text-[11px] font-bold text-leaf underline-offset-2 hover:underline">
+                  Verify &amp; download certificates →
+                </Link>
+              </div>
+            )}
 
             <div className="mt-6 flex flex-wrap items-center gap-4">
               <button

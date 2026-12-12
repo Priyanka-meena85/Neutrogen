@@ -121,6 +121,9 @@ export default function SampleKitModal() {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95 }}
           onClick={(e) => e.stopPropagation()}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="sample-kit-heading"
           className="relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-3xl bg-cream p-6 shadow-elevated sm:p-8"
         >
           <button
@@ -133,11 +136,11 @@ export default function SampleKitModal() {
           </button>
 
           {sampleCode ? (
-            <div className="rounded-3xl bg-white p-8 text-center shadow-soft">
+            <div role="status" aria-live="polite" className="rounded-3xl bg-white p-8 text-center shadow-soft">
               <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-leaf-light text-leaf">
                 <CheckCircle2 className="h-9 w-9" />
               </div>
-              <h3 className="mt-4 font-heading text-2xl font-extrabold text-forest">
+              <h3 id="sample-kit-heading" className="mt-4 font-heading text-2xl font-extrabold text-forest">
                 R&amp;D Sample Kit Logged!
               </h3>
               <p className="mt-2 text-sm text-charcoal-muted">
@@ -147,8 +150,9 @@ export default function SampleKitModal() {
                 </span>
               </p>
               <p className="mt-3 text-xs text-charcoal-muted">
-                Our export team will email your DHL Express invoice ($99 USD — 100% credited on your
-                first bulk PO) and batch COAs within 4 business hours.
+                <strong>What happens next:</strong> our export team will email your DHL Express invoice
+                ($99 USD — 100% credited on your first bulk PO) and batch COAs within 4 business hours.
+                Samples ship via DHL/FedEx Air Express within 3–5 business days of payment.
               </p>
 
               {paidOrder ? (
@@ -190,7 +194,7 @@ export default function SampleKitModal() {
                     <Plane className="h-3 w-3" />
                     DHL Express Worldwide • $99 Flat Fee
                   </span>
-                  <h2 className="mt-1 font-heading text-2xl font-extrabold text-forest">
+                  <h2 id="sample-kit-heading" className="mt-1 font-heading text-2xl font-extrabold text-forest">
                     Order 5-SKU Organic R&amp;D Sample Box
                   </h2>
                   <p className="text-xs text-charcoal-muted">
@@ -201,7 +205,7 @@ export default function SampleKitModal() {
               </div>
 
               {error && (
-                <div className="rounded-2xl bg-red-50 p-3 text-xs font-semibold text-red-700">
+                <div role="alert" aria-live="assertive" className="rounded-2xl bg-red-50 p-3 text-xs font-semibold text-red-700">
                   {error}
                 </div>
               )}
@@ -233,50 +237,74 @@ export default function SampleKitModal() {
               </div>
 
               <div className="grid gap-3 sm:grid-cols-2">
-                <input
-                  required
-                  placeholder="Company Name *"
-                  value={form.companyName}
-                  onChange={(e) => setForm({ ...form, companyName: e.target.value })}
-                  className="rounded-xl border border-forest/15 bg-white px-3.5 py-2.5 text-xs outline-none focus:border-leaf"
-                />
-                <input
-                  required
-                  placeholder="R&D / Buyer Name *"
-                  value={form.contactName}
-                  onChange={(e) => setForm({ ...form, contactName: e.target.value })}
-                  className="rounded-xl border border-forest/15 bg-white px-3.5 py-2.5 text-xs outline-none focus:border-leaf"
-                />
-                <input
-                  required
-                  type="email"
-                  placeholder="Business Email *"
-                  value={form.email}
-                  onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  className="rounded-xl border border-forest/15 bg-white px-3.5 py-2.5 text-xs outline-none focus:border-leaf"
-                />
-                <input
-                  required
-                  placeholder="Phone / WhatsApp *"
-                  value={form.phone}
-                  onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                  className="rounded-xl border border-forest/15 bg-white px-3.5 py-2.5 text-xs outline-none focus:border-leaf"
-                />
-                <input
-                  required
-                  placeholder="Destination Country (e.g. USA, Germany, UAE) *"
-                  value={form.country}
-                  onChange={(e) => setForm({ ...form, country: e.target.value })}
-                  className="rounded-xl border border-forest/15 bg-white px-3.5 py-2.5 text-xs outline-none focus:border-leaf sm:col-span-2"
-                />
-                <textarea
-                  required
-                  rows={2}
-                  placeholder="Full Courier Delivery Street Address & Postal Code *"
-                  value={form.shippingAddress}
-                  onChange={(e) => setForm({ ...form, shippingAddress: e.target.value })}
-                  className="rounded-xl border border-forest/15 bg-white px-3.5 py-2.5 text-xs outline-none focus:border-leaf sm:col-span-2"
-                />
+                <div>
+                  <label htmlFor="sk-company" className="sr-only">Company Name</label>
+                  <input
+                    id="sk-company"
+                    required
+                    placeholder="Company Name *"
+                    value={form.companyName}
+                    onChange={(e) => setForm({ ...form, companyName: e.target.value })}
+                    className="w-full rounded-xl border border-forest/15 bg-white px-3.5 py-2.5 text-xs outline-none focus:border-leaf"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="sk-contact" className="sr-only">R&amp;D / Buyer Name</label>
+                  <input
+                    id="sk-contact"
+                    required
+                    placeholder="R&D / Buyer Name *"
+                    value={form.contactName}
+                    onChange={(e) => setForm({ ...form, contactName: e.target.value })}
+                    className="w-full rounded-xl border border-forest/15 bg-white px-3.5 py-2.5 text-xs outline-none focus:border-leaf"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="sk-email" className="sr-only">Business Email</label>
+                  <input
+                    id="sk-email"
+                    required
+                    type="email"
+                    placeholder="Business Email *"
+                    value={form.email}
+                    onChange={(e) => setForm({ ...form, email: e.target.value })}
+                    className="w-full rounded-xl border border-forest/15 bg-white px-3.5 py-2.5 text-xs outline-none focus:border-leaf"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="sk-phone" className="sr-only">Phone / WhatsApp</label>
+                  <input
+                    id="sk-phone"
+                    required
+                    placeholder="Phone / WhatsApp *"
+                    value={form.phone}
+                    onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                    className="w-full rounded-xl border border-forest/15 bg-white px-3.5 py-2.5 text-xs outline-none focus:border-leaf"
+                  />
+                </div>
+                <div className="sm:col-span-2">
+                  <label htmlFor="sk-country" className="sr-only">Destination Country</label>
+                  <input
+                    id="sk-country"
+                    required
+                    placeholder="Destination Country (e.g. USA, Germany, UAE) *"
+                    value={form.country}
+                    onChange={(e) => setForm({ ...form, country: e.target.value })}
+                    className="w-full rounded-xl border border-forest/15 bg-white px-3.5 py-2.5 text-xs outline-none focus:border-leaf"
+                  />
+                </div>
+                <div className="sm:col-span-2">
+                  <label htmlFor="sk-address" className="sr-only">Full Courier Delivery Street Address &amp; Postal Code</label>
+                  <textarea
+                    id="sk-address"
+                    required
+                    rows={2}
+                    placeholder="Full Courier Delivery Street Address & Postal Code *"
+                    value={form.shippingAddress}
+                    onChange={(e) => setForm({ ...form, shippingAddress: e.target.value })}
+                    className="w-full rounded-xl border border-forest/15 bg-white px-3.5 py-2.5 text-xs outline-none focus:border-leaf"
+                  />
+                </div>
               </div>
 
               <button

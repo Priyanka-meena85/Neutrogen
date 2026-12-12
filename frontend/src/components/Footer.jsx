@@ -105,18 +105,24 @@ export default function Footer({ latestBlogs = [] }) {
             <h3 className="font-heading text-sm font-extrabold uppercase tracking-wider text-harvest">
               Latest Insights
             </h3>
-            <ul className="mt-4 space-y-3 text-xs text-cream/85">
-              {latestBlogs.slice(0, 3).map((b) => (
-                <li key={b._id || b.slug}>
-                  <Link
-                    to={`/blog/${b.slug}`}
-                    className="line-clamp-2 font-medium leading-snug hover:text-harvest"
-                  >
-                    {b.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            {latestBlogs.length > 0 ? (
+              <ul className="mt-4 space-y-3 text-xs text-cream/85">
+                {latestBlogs.slice(0, 3).map((b) => (
+                  <li key={b._id || b.slug}>
+                    <Link
+                      to={`/blog/${b.slug}`}
+                      className="line-clamp-2 font-medium leading-snug hover:text-harvest"
+                    >
+                      {b.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-4 text-xs text-cream/70">
+                Latest articles couldn't load right now. <Link to="/blog" className="font-bold text-harvest hover:underline">Visit the journal →</Link>
+              </p>
+            )}
           </div>
 
           <div>

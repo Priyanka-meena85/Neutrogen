@@ -38,21 +38,27 @@ export default function Hero() {
               NutraGen Agro Tech brings farm-traceable moringa, ashwagandha, turmeric, superfood powders, extracts, spices and teas straight from India to your formulation — fresh brand, clean-label standards, personal service.
             </p>
 
-            <div style={{ animationDelay: '0.36s' }} className="nz-rise mt-7 flex flex-col gap-3 sm:flex-row">
-              <button
-                type="button"
-                onClick={() => setSampleModalOpen(true)}
-                className="group inline-flex min-h-[54px] items-center justify-center gap-2.5 rounded-full bg-gold-gradient px-8 py-3.5 font-heading text-base font-extrabold text-forest-dark shadow-elevated ring-1 ring-white/30 transition hover:-translate-y-0.5 hover:brightness-110"
-              >
-                Request a launch sample kit
-                <ArrowRight className="h-5 w-5 transition group-hover:translate-x-1" />
-              </button>
-              <Link
-                to="/categories"
-                className="inline-flex min-h-[54px] items-center justify-center gap-2 rounded-full border border-[#D4AF37]/50 bg-white/5 px-7 py-3.5 font-heading text-base font-extrabold text-white backdrop-blur transition hover:bg-white/15"
-              >
-                Explore categories
-              </Link>
+            <div style={{ animationDelay: '0.36s' }} className="nz-rise mt-7 flex flex-col gap-4 sm:flex-row sm:items-start">
+              <div className="flex flex-col gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setSampleModalOpen(true)}
+                  className="group inline-flex min-h-[54px] items-center justify-center gap-2.5 rounded-full bg-gold-gradient px-8 py-3.5 font-heading text-base font-extrabold text-forest-dark shadow-elevated ring-1 ring-white/30 transition hover:-translate-y-0.5 hover:brightness-110"
+                >
+                  Get a sample kit
+                  <ArrowRight className="h-5 w-5 transition group-hover:translate-x-1" />
+                </button>
+                <span className="pl-1 text-xs font-semibold text-cream/70">New buyer? Trial 5 SKUs first</span>
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <Link
+                  to="/bulk-quote"
+                  className="inline-flex min-h-[54px] items-center justify-center gap-2 rounded-full border border-[#D4AF37]/50 bg-white/5 px-7 py-3.5 font-heading text-base font-extrabold text-white backdrop-blur transition hover:bg-white/15"
+                >
+                  Request a bulk quote
+                </Link>
+                <span className="pl-1 text-xs font-semibold text-cream/70">Know your spec? Get pricing direct</span>
+              </div>
             </div>
 
             <ul style={{ animationDelay: '0.48s' }} className="nz-rise mt-9 grid gap-3 border-t border-white/10 pt-6 sm:grid-cols-3">
