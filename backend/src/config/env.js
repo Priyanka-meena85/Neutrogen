@@ -32,14 +32,20 @@ if (
   throw new Error('FATAL: JWT_SECRET must be set to a strong >=32 char secret in production.');
 }
 
-const WEAK_ADMIN_PASSWORDS = new Set(['admin', '12345', '123456', 'password', 'ChangeMe!Neutrazine2026']);
+const WEAK_ADMIN_PASSWORDS = new Set(['admin', '12345', '123456', 'password', 'changeme!neutrazine2026']);
+// Brand-derived passwords (e.g. "neutragen@2026") are guessable regardless of
+// punctuation/suffix, so they're rejected by substring match, not exact match.
+const BRAND_TOKENS = ['neutragen', 'nutragen', 'neutrazine', 'agrotec'];
 
-if (
-  strictSecurity &&
-  process.env.ADMIN_PASSWORD &&
-  WEAK_ADMIN_PASSWORDS.has(process.env.ADMIN_PASSWORD)
-) {
-  throw new Error('FATAL: ADMIN_PASSWORD is a weak/default placeholder; choose a strong one or remove it to use the built-in credential.');
+function isWeakAdminPassword(pw) {
+  const normalized = pw.toLowerCase().replace(/[^a-z0-9]/g, '');
+  return pw.length < 12 || WEAK_ADMIN_PASSWORDS.has(pw.toLowerCase()) || BRAND_TOKENS.some((token) => normalized.includes(token));
+}
+
+if (strictSecurity && process.env.ADMIN_PASSWORD && isWeakAdminPassword(process.env.ADMIN_PASSWORD)) {
+  throw new Error(
+    'FATAL: ADMIN_PASSWORD is weak, too short, or guessable (brand-derived); choose a strong 12+ char secret or remove it to use the built-in credential.'
+  );
 }
 
 if (isProd && !IS_SERVERLESS && process.env.DB_MODE === 'mongodb' && !process.env.MONGO_URI) {
@@ -88,6 +94,10 @@ const fallbackSecret = IS_SERVERLESS
 
 if (isProd && !process.env.JWT_SECRET) {
   console.warn('[SecurityWarning] JWT_SECRET env var not set; set a >=32 char secret in Vercel dashboard.');
+}
+
+if (isProd && IS_SERVERLESS && process.env.ADMIN_PASSWORD && isWeakAdminPassword(process.env.ADMIN_PASSWORD)) {
+  console.warn('[SecurityWarning] ADMIN_PASSWORD is weak, too short, or guessable; set a strong 12+ char secret in Vercel dashboard.');
 }
 
 // Built-in dedicated super-admin credential. Only a bcrypt hash is stored here (never the password),
