@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "NutraGen Agro (NutraGen Agro Tech) — Full-Stack B2B Botanical Export & OEM Platform",
+  "description": "NutraGen Agro Tech — full-stack botanical exports and ecommerce platform",
   "engines": {
     "node": "22.x"
   },
@@ -14,9 +14,11 @@
   "scripts": {
     "dev:backend": "npm --workspace=backend run dev",
     "dev:frontend": "npm --workspace=frontend run dev",
-    "build": "npm --workspace=frontend run build",
-    "vercel-build": "npm --workspace=frontend run build",
-    "start": "npm --workspace=backend run start",
+    "dev": "npm --prefix web run dev",
+    "dev:web": "npm --prefix web run dev",
+    "build": "npm --prefix web run build",
+    "vercel-build": "npm --prefix web run build",
+    "start": "npm --prefix web run start",
     "test": "npm --workspace=backend run test"
   }
 }

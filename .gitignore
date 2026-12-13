@@ -11,6 +11,8 @@ frontend/node_modules/
 
 # Build & Runtime Data
 frontend/dist/
+web/.next/
+web/node_modules/
 backend/data/
 backend/uploads/*
 !backend/uploads/.gitkeep

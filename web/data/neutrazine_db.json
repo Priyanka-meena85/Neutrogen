@@ -2434,8 +2434,8 @@
       "role": "super_admin",
       "tokenVersion": 1,
       "createdAt": "2026-12-03T13:29:29.135Z",
-      "updatedAt": "2026-12-13T06:13:56.493Z",
-      "lastLoginAt": "2026-12-13T06:13:56.493Z",
+      "updatedAt": "2026-12-13T07:29:37.527Z",
+      "lastLoginAt": "2026-12-13T07:29:37.526Z",
       "mfaSecret": "",
       "mfaEnabled": false
     },
@@ -3459,6 +3459,71 @@
       "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
       "createdAt": "2026-12-13T06:27:31.050Z",
       "updatedAt": "2026-12-13T06:27:31.050Z"
+    },
+    {
+      "_id": "a060d6be-d7a7-4cda-8dc7-5c5d48a9e2c6",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "ADMIN_LOGIN",
+      "resource": "AdminUser",
+      "resourceId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "details": "Successful login (super_admin)",
+      "ip": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-IN) WindowsPowerShell/5.1.26100.10248",
+      "createdAt": "2026-12-13T07:23:20.781Z",
+      "updatedAt": "2026-12-13T07:23:20.781Z"
+    },
+    {
+      "_id": "f0e55943-a88e-49e2-bbfc-5b23a3d3a467",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "ADMIN_LOGIN",
+      "resource": "AdminUser",
+      "resourceId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "details": "Successful login (super_admin)",
+      "ip": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.150.0 Chrome/150.0.7871.250 Electron/43.8.13 Safari/537.36",
+      "createdAt": "2026-12-13T07:25:39.178Z",
+      "updatedAt": "2026-12-13T07:25:39.178Z"
+    },
+    {
+      "_id": "44e295d6-6742-45e4-a2c4-42222758a0e3",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "ADMIN_LOGIN",
+      "resource": "AdminUser",
+      "resourceId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "details": "Successful login (super_admin)",
+      "ip": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.150.0 Chrome/150.0.7871.250 Electron/43.8.13 Safari/537.36",
+      "createdAt": "2026-12-13T07:26:48.102Z",
+      "updatedAt": "2026-12-13T07:26:48.102Z"
+    },
+    {
+      "_id": "f0b2848a-580b-46fd-8bb0-f92e661e9ac0",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "ADMIN_LOGIN",
+      "resource": "AdminUser",
+      "resourceId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "details": "Successful login (super_admin)",
+      "ip": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.150.0 Chrome/150.0.7871.250 Electron/43.8.13 Safari/537.36",
+      "createdAt": "2026-12-13T07:26:49.933Z",
+      "updatedAt": "2026-12-13T07:26:49.933Z"
+    },
+    {
+      "_id": "b66e32d7-61d6-4727-af60-5771b3e5db3d",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "ADMIN_LOGIN",
+      "resource": "AdminUser",
+      "resourceId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "details": "Successful login (super_admin)",
+      "ip": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-IN) WindowsPowerShell/5.1.26100.10248",
+      "createdAt": "2026-12-13T07:29:37.535Z",
+      "updatedAt": "2026-12-13T07:29:37.535Z"
     }
   ],
   "batchRecords": [

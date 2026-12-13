@@ -29,7 +29,7 @@ export default function OrderStatusPage({ outcome }) {
       })
       .catch(() => setOrder(null))
       .finally(() => setLoading(false));
-  }, [code, email]);
+  }, [clearCart, code, email]);
 
   const isSuccess = outcome === 'success';
 

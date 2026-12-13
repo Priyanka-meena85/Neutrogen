@@ -22,10 +22,14 @@ export async function getFxRates() {
   try {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 3500);
-    const res = await fetch('https://open.er-api.com/v6/latest/INR', {
-      signal: controller.signal,
-    });
-    clearTimeout(timer);
+    let res;
+    try {
+      res = await fetch('https://open.er-api.com/v6/latest/INR', {
+        signal: controller.signal,
+      });
+    } finally {
+      clearTimeout(timer);
+    }
 
     if (res.ok) {
       const json = await res.json();
@@ -51,7 +55,6 @@ export async function getFxRates() {
 
   cached = {
     ...cached,
-    updatedAt: new Date().toISOString(),
     expiresAt: now + 30 * 60 * 1000,
   };
   return cached;
