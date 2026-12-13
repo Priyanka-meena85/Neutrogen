@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ChevronDown, HelpCircle } from 'lucide-react';
 
 const FAQS = [
@@ -28,6 +29,7 @@ const FAQS = [
 
 export default function FaqAccordion() {
   const [openIdx, setOpenIdx] = useState(0);
+  const reduce = useReducedMotion();
 
   return (
     <section className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
@@ -47,25 +49,37 @@ export default function FaqAccordion() {
           return (
             <div
               key={item.q}
-              className="overflow-hidden rounded-2xl border border-forest/10 bg-white shadow-sm"
+              className={`overflow-hidden rounded-2xl border bg-white shadow-sm transition ${
+                isOpen ? 'border-harvest/60 shadow-soft' : 'border-forest/10'
+              }`}
             >
               <button
                 type="button"
+                aria-expanded={isOpen}
                 onClick={() => setOpenIdx(isOpen ? -1 : idx)}
                 className="flex w-full items-center justify-between gap-4 px-6 py-4 text-left font-heading text-sm font-extrabold text-forest sm:text-base"
               >
                 <span>{item.q}</span>
                 <ChevronDown
-                  className={`h-5 w-5 shrink-0 text-harvest transition-transform ${
+                  className={`h-5 w-5 shrink-0 text-harvest transition-transform duration-300 ${
                     isOpen ? 'rotate-180' : ''
                   }`}
                 />
               </button>
-              {isOpen && (
-                <div className="border-t border-forest/10 bg-cream/40 px-6 py-4 text-sm leading-relaxed text-charcoal-muted">
-                  {item.a}
-                </div>
-              )}
+              <AnimatePresence initial={false}>
+                {isOpen && (
+                  <motion.div
+                    initial={reduce ? false : { height: 0, opacity: 0 }}
+                    animate={{ height: 'auto', opacity: 1 }}
+                    exit={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
+                    transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                  >
+                    <div className="border-t border-forest/10 bg-cream/40 px-6 py-4 text-sm leading-relaxed text-charcoal-muted">
+                      {item.a}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
           );
         })}

@@ -45,6 +45,24 @@
   border-radius: 6px;
 }
 
+/* Tactile press feedback on every clickable control, site-wide */
+@media (prefers-reduced-motion: no-preference) {
+  button:not(:disabled),
+  a[class*='rounded-full'],
+  a[class*='rounded-xl'],
+  a[class*='rounded-2xl'] {
+    transition-duration: 0.15s;
+  }
+  button:not(:disabled):active {
+    transform: scale(0.96);
+  }
+  a[class*='rounded-full']:active,
+  a[class*='rounded-xl']:active,
+  a[class*='rounded-2xl']:active {
+    transform: scale(0.97);
+  }
+}
+
 /* Lenis smooth-scroll support */
 html.lenis,
 html.lenis body {
