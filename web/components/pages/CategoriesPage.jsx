@@ -47,7 +47,7 @@ export default function CategoriesPage() {
         '@type': 'ListItem',
         position: i + 1,
         name: c.name,
-        url: `${window.location.origin}/category/${c.slug}`,
+        url: `${process.env.NEXT_PUBLIC_SITE_URL || (typeof window !== 'undefined' ? window.location.origin : '')}/category/${c.slug}`,
       })),
     }),
     []

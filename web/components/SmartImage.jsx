@@ -34,7 +34,7 @@ export default function SmartImage({
       src={imgSrc}
       alt={alt || 'NutraGen Agro Tech organic ingredient'}
       loading={eager ? 'eager' : 'lazy'}
-      fetchpriority={eager ? 'high' : 'low'}
+      fetchPriority={eager ? 'high' : 'low'}
       decoding="async"
       width={width}
       height={height}

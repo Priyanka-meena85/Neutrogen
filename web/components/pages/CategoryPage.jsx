@@ -52,7 +52,7 @@ export default function CategoryPage() {
 
   const schemas = useMemo(() => {
     if (!cat) return [];
-    const origin = window.location.origin;
+    const origin = process.env.NEXT_PUBLIC_SITE_URL || (typeof window !== 'undefined' ? window.location.origin : '');
     return [
       {
         '@context': 'https://schema.org',
