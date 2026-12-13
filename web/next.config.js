@@ -6,7 +6,7 @@ const isProd = process.env.NODE_ENV === 'production';
 const csp = [
   "default-src 'self'",
   `img-src 'self' data: https:${isProd ? '' : ' http:'}`,
-  "script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com",
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://challenges.cloudflare.com",
   "frame-src https://challenges.cloudflare.com",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com data:",
