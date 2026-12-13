@@ -16,7 +16,8 @@ export default {
         },
         harvest: {
           DEFAULT: '#D4AF37',
-          dark: '#B8891F',
+          // Darkened from #B8891F (2.87:1 on harvest-light) to clear WCAG AA 4.5:1 for small text.
+          dark: '#7C5A08',
           light: '#FBF4DC',
         },
         cream: {

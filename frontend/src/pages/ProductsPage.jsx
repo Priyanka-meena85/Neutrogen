@@ -8,6 +8,7 @@ import ProductsCta from '../components/inner/ProductsCta';
 import ProductCatalog from '../components/ProductCatalog';
 import { CatalogueDownload } from '../components/TrustDocs';
 import Footer from '../components/Footer';
+import { Reveal } from '../components/motion';
 
 export default function ProductsPage() {
   const { siteConfig } = useQuote();
@@ -47,10 +48,10 @@ export default function ProductsPage() {
         ]}
       />
       <TrustStrip />
-      <ProductsCta />
+      <Reveal><ProductsCta /></Reveal>
 
-      <ProductCatalog products={products} loading={loading} />
-      <CatalogueDownload />
+      <Reveal><ProductCatalog products={products} loading={loading} /></Reveal>
+      <Reveal><CatalogueDownload /></Reveal>
       <Footer latestBlogs={blogs} />
     </main>
   );

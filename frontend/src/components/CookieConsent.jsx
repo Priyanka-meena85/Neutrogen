@@ -20,7 +20,7 @@ export default function CookieConsent() {
     <div
       role="dialog"
       aria-label="Cookie preferences"
-      className="fixed inset-x-3 bottom-20 z-50 mx-auto max-w-md rounded-2xl border border-harvest/40 bg-forest-dark p-3 text-cream shadow-elevated sm:bottom-4 sm:left-4 sm:right-auto sm:max-w-sm"
+      className="fixed inset-x-3 z-50 mx-auto max-w-md rounded-2xl border border-harvest/40 bg-forest-dark p-3 text-cream shadow-elevated [bottom:calc(5.5rem+env(safe-area-inset-bottom))] sm:bottom-4 sm:left-4 sm:right-auto sm:max-w-sm sm:[bottom:1rem]"
     >
       <div className="flex items-center gap-2.5">
         <Cookie className="h-4 w-4 shrink-0 text-harvest" />

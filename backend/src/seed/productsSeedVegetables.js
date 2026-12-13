@@ -1,4 +1,5 @@
-/* Vegetable powder range (Tomato, Green Chilli, Okra, Carrot, Capsicum, Bottle Gourd, Bitter Gourd, Raw Banana).
+/* Vegetable powder range (Tomato, Green Chilli, Okra, Carrot, Capsicum, Bottle Gourd, Bitter Gourd, Raw Banana, Cucumber).
+   Spinach is already sold separately as "Organic Spinach Leaf Powder" in productsSeed.js — not duplicated here.
    Pack images are NutraGen-branded artwork from scripts/generate-veg-pack-images.mjs — replace with real
    photography from Admin > Products when available. needsReview: true shows "Price on request". Prices are indicative INR/kg. */
 function veg(p) {
@@ -149,5 +150,19 @@ export const VEGETABLE_PRODUCTS = [
     pricePerKg: 360,
     freshEquivalentFactor: 4,
     uses: ['Infant foods & porridges', 'Gluten-free bakery', 'Health foods', 'Smoothies'],
+  }),
+  veg({
+    name: 'Cucumber Powder',
+    botanicalName: 'Cucumis sativus',
+    slug: 'cucumber-powder',
+    hsCode: '0712.90',
+    activeCompounds: 'Natural hydration electrolytes & antioxidants',
+    shortDescription: 'Light, refreshing cucumber powder for hydration blends, skincare masks and everyday cooking.',
+    description:
+      'Cucumbers dehydrated at low temperature and milled to a fine pale-green powder. A mild, refreshing base for hydration drinks, cosmetic face-pack blends, soups and seasoning mixes.',
+    imageAlt: 'NutraGen Cucumber Powder',
+    pricePerKg: 400,
+    freshEquivalentFactor: 18,
+    uses: ['Hydration & wellness drinks', 'Cosmetic face-pack blends', 'Soups & seasonings'],
   }),
 ];

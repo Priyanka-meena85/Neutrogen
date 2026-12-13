@@ -10,6 +10,7 @@ import ShadeDrySlider from '../components/ShadeDrySlider';
 import WhyNeutrazine from '../components/WhyNeutrazine';
 import YieldCalculator from '../components/home/YieldCalculator';
 import Footer from '../components/Footer';
+import { Reveal } from '../components/motion';
 
 export default function ProcessPage() {
   const { t, siteConfig } = useQuote();
@@ -43,11 +44,11 @@ export default function ProcessPage() {
       />
       <TrustStrip />
 
-      <ProcessStepper />
-      <ProcessInsights />
-      <ShadeDrySlider />
-      <YieldCalculator />
-      <WhyNeutrazine />
+      <Reveal><ProcessStepper /></Reveal>
+      <Reveal><ProcessInsights /></Reveal>
+      <Reveal><ShadeDrySlider /></Reveal>
+      <Reveal><YieldCalculator /></Reveal>
+      <Reveal><WhyNeutrazine /></Reveal>
       <Footer latestBlogs={blogs} />
     </main>
   );

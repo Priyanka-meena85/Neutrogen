@@ -241,7 +241,7 @@ export default function EnquiryForm({ products = [] }) {
                 className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-harvest py-4 font-heading text-sm font-extrabold text-forest-dark shadow-soft transition hover:bg-harvest-dark disabled:opacity-60"
               >
                 <Send className="h-4 w-4" />
-                {submitting ? 'Submitting Enquiry...' : 'Submit B2B Enquiry'}
+                {submitting ? 'Submitting Enquiry...' : 'Send Enquiry'}
               </button>
             </form>
           )}

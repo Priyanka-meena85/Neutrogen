@@ -8,9 +8,11 @@ const DB_FILE = path.join(DATA_DIR, 'neutrazine_db.json');
 const EMPTY_DB = {
   products: [],
   blogs: [],
+  blogCategories: [],
   enquiries: [],
   quotes: [],
   sampleOrders: [],
+  orders: [],
   customBlends: [],
   plantTours: [],
   buyerUsers: [],

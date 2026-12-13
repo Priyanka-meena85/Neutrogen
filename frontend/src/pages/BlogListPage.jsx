@@ -8,9 +8,9 @@ import BlogCard from '../components/BlogCard';
 import PageHero from '../components/PageHero';
 import SmartImage from '../components/SmartImage';
 import Footer from '../components/Footer';
+import { Reveal } from '../components/motion';
 
-const CATEGORIES = [
-  'All',
+const FALLBACK_CATEGORIES = [
   'Organic Botanicals',
   'Export Guide',
   'Nutraceutical Business',
@@ -20,7 +20,9 @@ const CATEGORIES = [
 export default function BlogListPage() {
   const { siteConfig } = useQuote();
   const [blogs, setBlogs] = useState([]);
+  const [categories, setCategories] = useState(FALLBACK_CATEGORIES);
   const [category, setCategory] = useState('All');
+  const [type, setType] = useState('All');
   const [search, setSearch] = useState('');
   const [sort, setSort] = useState('newest');
   const [page, setPage] = useState(1);
@@ -28,9 +30,16 @@ export default function BlogListPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    apiRequest('/api/blog-categories')
+      .then((res) => res.categories?.length && setCategories(res.categories))
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
     setLoading(true);
     const params = new URLSearchParams({
       category,
+      type,
       search,
       sort,
       page: String(page),
@@ -43,7 +52,7 @@ export default function BlogListPage() {
       })
       .catch(() => setBlogs([]))
       .finally(() => setLoading(false));
-  }, [category, search, sort, page]);
+  }, [category, type, search, sort, page]);
 
   return (
     <main>
@@ -59,7 +68,7 @@ export default function BlogListPage() {
         subtitle="Actionable guides for hotel chefs, spice manufacturers, food processors, and global agro importers."
         stats={[
           { label: 'Articles', value: pagination.total || '6+' },
-          { label: 'Topics', value: '4' },
+          { label: 'Topics', value: categories.length || '4' },
           { label: 'Audience', value: 'Importers & brands' },
           { label: 'Updated', value: 'Regularly' },
         ]}
@@ -67,9 +76,28 @@ export default function BlogListPage() {
 
       {/* Filters & Grid */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-4 rounded-3xl border border-forest/10 bg-white p-5 shadow-soft lg:flex-row lg:items-center">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-charcoal-muted">Show:</span>
+          {['All', 'Blog', 'Article'].map((t) => (
+            <button
+              key={t}
+              type="button"
+              onClick={() => {
+                setType(t);
+                setPage(1);
+              }}
+              className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
+                type === t ? 'bg-harvest text-forest-dark' : 'border border-forest/15 bg-white text-forest hover:bg-forest/5'
+              }`}
+            >
+              {t === 'All' ? 'All posts' : `${t}s`}
+            </button>
+          ))}
+        </div>
+
+        <div className="mt-4 flex flex-col justify-between gap-4 rounded-3xl border border-forest/10 bg-white p-5 shadow-soft lg:flex-row lg:items-center">
           <div className="flex flex-wrap gap-2">
-            {CATEGORIES.map((cat) => (
+            {['All', ...categories].map((cat) => (
               <button
                 key={cat}
                 type="button"
@@ -135,6 +163,7 @@ export default function BlogListPage() {
         ) : (
           <>
           {category === 'All' && !search && page === 1 && blogs[0] && (
+            <Reveal>
             <Link
               to={`/blog/${blogs[0].slug}`}
               className="group mt-8 grid overflow-hidden rounded-3xl border border-forest/10 bg-white shadow-soft transition hover:shadow-elevated md:grid-cols-2"
@@ -163,10 +192,13 @@ export default function BlogListPage() {
                 </div>
               </div>
             </Link>
+            </Reveal>
           )}
           <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {(category === 'All' && !search && page === 1 ? blogs.slice(1) : blogs).map((blog) => (
-              <BlogCard key={blog._id || blog.slug} blog={blog} />
+            {(category === 'All' && !search && page === 1 ? blogs.slice(1) : blogs).map((blog, i) => (
+              <Reveal key={blog._id || blog.slug} delay={(i % 3) * 0.08}>
+                <BlogCard blog={blog} />
+              </Reveal>
             ))}
           </div>
           </>

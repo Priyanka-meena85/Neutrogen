@@ -10,7 +10,7 @@ export default function MobileQuickBar() {
 
   return (
     <div
-      className="fixed bottom-0 left-0 right-0 z-40 border-t border-forest/15 bg-white/95 px-3 py-2 shadow-2xl backdrop-blur-md sm:hidden"
+      className="fixed bottom-0 left-0 right-0 z-40 border-t border-forest/15 bg-white/95 px-3 pb-[calc(0.5rem+env(safe-area-inset-bottom))] pt-2 shadow-2xl backdrop-blur-md sm:hidden"
       role="region"
       aria-label="Mobile quick contact bar"
     >

@@ -13,7 +13,7 @@ export default function WhatsAppButton() {
   );
 
   return (
-    <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2.5">
+    <div className="fixed bottom-5 right-5 z-40 hidden flex-col items-end gap-2.5 sm:flex">
       {open && (
         <div className="w-72 rounded-3xl border border-forest/15 bg-white p-4 shadow-2xl">
           <div className="flex items-center justify-between border-b border-forest/10 pb-2.5">

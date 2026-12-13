@@ -17,6 +17,7 @@ const items = [
   ['bottle-gourd-powder', 'BOTTLE GOURD', '#E9F1E4', '#1E6B45', '#A3B56A', '#3C9A6B'],
   ['bitter-gourd-powder', 'BITTER GOURD', '#E4ECDC', '#2B4A24', '#6F8F3A', '#3E7B2C'],
   ['raw-banana-powder', 'RAW BANANA', '#EEF0DA', '#4A5D1F', '#B7B77A', '#7C9A2E'],
+  ['cucumber-powder', 'CUCUMBER', '#E7F2E6', '#1E5B3C', '#7FAE6E', '#3E9E63'],
 ];
 
 const svg = ([, label, bg, band, powder, accent]) => {

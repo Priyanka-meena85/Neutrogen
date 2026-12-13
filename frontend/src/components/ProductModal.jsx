@@ -18,6 +18,7 @@ import { Link } from 'react-router-dom';
 import { useQuote } from '../context/QuoteContext';
 import { getApiUrl } from '../lib/api';
 import SmartImage from './SmartImage';
+import RetailBuyBox from './RetailBuyBox';
 
 export default function ProductModal({ product, onClose, onAddToQuote }) {
   const { formatPrice, lang, t } = useQuote();
@@ -128,6 +129,8 @@ export default function ProductModal({ product, onClose, onAddToQuote }) {
                   {t('btnDownloadTds')}
                 </a>
               </div>
+
+              <RetailBuyBox product={product} />
             </div>
 
             <div className="md:col-span-7">

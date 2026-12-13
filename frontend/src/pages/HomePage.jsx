@@ -62,6 +62,16 @@ export default function HomePage() {
         description: siteConfig.siteDescription,
         email: siteConfig.contactEmail,
         telephone: siteConfig.contactPhone,
+        // Real export corridors served (see ExportCorridorMap) plus India for direct retail orders.
+        areaServed: [
+          'India',
+          'United States',
+          'United Kingdom',
+          'European Union',
+          'United Arab Emirates',
+          'Africa',
+          'Asia-Pacific',
+        ],
         address: {
           '@type': 'PostalAddress',
           streetAddress: siteConfig.officeAddress,

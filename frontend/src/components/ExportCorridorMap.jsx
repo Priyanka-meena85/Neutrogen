@@ -47,6 +47,15 @@ const CORRIDORS = [
     airDays: '2–3 Days Air Cargo',
     compliance: 'Phytosanitary + COO',
   },
+  {
+    id: 'africa',
+    label: 'East Africa (Mombasa)',
+    x: 500,
+    y: 215,
+    seaDays: '12–16 Days FCL',
+    airDays: '3–5 Days Air Cargo',
+    compliance: 'KEBS + Phytosanitary',
+  },
 ];
 
 const HUB = { x: 632, y: 175, label: 'Nhava Sheva / Mumbai Hub, India' };

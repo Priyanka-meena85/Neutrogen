@@ -17,6 +17,7 @@ import SeoHead from '../components/SeoHead';
 import SmartImage from '../components/SmartImage';
 import BlogCard from '../components/BlogCard';
 import Footer from '../components/Footer';
+import { Reveal } from '../components/motion';
 
 function slugHeading(text) {
   return String(text)
@@ -326,8 +327,10 @@ export default function BlogDetailPage() {
           <section className="mt-16 border-t border-forest/10 pt-12">
             <h2 className="font-heading text-2xl font-extrabold text-forest">Related Insights</h2>
             <div className="mt-6 grid gap-6 md:grid-cols-3">
-              {related.slice(0, 3).map((rel) => (
-                <BlogCard key={rel._id || rel.slug} blog={rel} />
+              {related.slice(0, 3).map((rel, i) => (
+                <Reveal key={rel._id || rel.slug} delay={i * 0.08}>
+                  <BlogCard blog={rel} />
+                </Reveal>
               ))}
             </div>
           </section>

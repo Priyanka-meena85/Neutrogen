@@ -9,6 +9,7 @@ import FarmAndQuality from '../components/FarmAndQuality';
 import ExportCorridorMap from '../components/ExportCorridorMap';
 import { CatalogueDownload, RegistrationsStrip } from '../components/TrustDocs';
 import Footer from '../components/Footer';
+import { Reveal } from '../components/motion';
 
 export default function QualityPage() {
   const { t, siteConfig } = useQuote();
@@ -42,13 +43,13 @@ export default function QualityPage() {
       />
       <TrustStrip />
 
-      <RegistrationsStrip />
-      <QualityVault />
-      <FarmAndQuality />
-      <CatalogueDownload />
+      <Reveal><RegistrationsStrip /></Reveal>
+      <Reveal><QualityVault /></Reveal>
+      <Reveal><FarmAndQuality /></Reveal>
+      <Reveal><CatalogueDownload /></Reveal>
 
       <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
-        <ExportCorridorMap />
+        <Reveal><ExportCorridorMap /></Reveal>
       </section>
 
       <Footer latestBlogs={blogs} />

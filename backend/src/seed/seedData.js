@@ -5,6 +5,7 @@ import { INITIAL_PRODUCTS } from './productsSeed.js';
 import { EXTRA_PRODUCTS } from './productsSeedExtra.js';
 import { VEGETABLE_PRODUCTS } from './productsSeedVegetables.js';
 import { INITIAL_BLOGS } from './blogsSeed.js';
+import { slugify } from '../utils/sanitize.js';
 
 const INITIAL_BATCHES = [
   {
@@ -73,6 +74,14 @@ export async function seedDatabase() {
     console.log(`[Seed] Inserted ${insertedProducts} catalogue products`);
   }
 
+  const DEFAULT_BLOG_CATEGORIES = ['Organic Botanicals', 'Export Guide', 'Nutraceutical Business', 'Storage & Quality'];
+  for (const name of DEFAULT_BLOG_CATEGORIES) {
+    const exists = await db.blogCategories.findOne({ name });
+    if (!exists) {
+      await db.blogCategories.create({ name, slug: slugify(name) });
+    }
+  }
+
   const blogCount = await db.blogs.count();
   if (blogCount === 0) {
     for (const b of INITIAL_BLOGS) {
@@ -112,13 +121,13 @@ export async function seedDatabase() {
       key: 'global',
       siteTitle: 'NutraGen Agro Tech Private Limited | Organic Moringa, Ashwagandha & Safed Musli',
       siteDescription:
-        'Preserving Nature. Delivering Quality. From Farm to Wellness. Certified Indian manufacturer & exporter of Organic Moringa Capsules, Moringa Leaf Powder, Ashwagandha Powder & Safed Musli Powder.',
+        'Preserving Nature. Delivering Quality. From Farm to Wellness. Certified Indian manufacturer & exporter of Organic Moringa Capsules, Moringa Leaf Powder, Ashwagandha Powder & Safed Musli Powder — serving B2B importers across the USA, UK, Europe, UAE and Africa, plus direct retail orders across India.',
       defaultOgImage: '/images/nutragen-flyer.webp',
       googleAnalyticsId: '',
       gscVerificationCode: '',
       robotsTxt: `User-agent: *\nAllow: /\nDisallow: /admin\nSitemap: ${env.siteUrl}/sitemap.xml\n`,
       contactPhone: '+91 79845 07975',
-      contactEmail: 'exports@neutrazineagrotec.com',
+      contactEmail: 'exports@nutragenagrotech.com',
       whatsappNumber: '917984507975',
       manufacturingAddress: '96, Main Choraha, Raipuria, Pali, Rajasthan, India',
       corporateAddress:

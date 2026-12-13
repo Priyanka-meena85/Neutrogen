@@ -7,6 +7,7 @@ import { useQuote } from '../context/QuoteContext';
 import SeoHead from '../components/SeoHead';
 import PageHero from '../components/PageHero';
 import Footer from '../components/Footer';
+import { Reveal } from '../components/motion';
 
 export default function CategoriesPage() {
   const { siteConfig } = useQuote();
@@ -86,12 +87,12 @@ export default function CategoriesPage() {
         </div>
 
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {visible.map((cat) => {
+          {visible.map((cat, i) => {
             const Icon = categoryIcon(cat);
             const items = productsInCategory(products, cat);
             return (
+              <Reveal key={cat.slug} delay={(i % 4) * 0.08}>
               <Link
-                key={cat.slug}
                 to={`/category/${cat.slug}`}
                 className="group flex flex-col overflow-hidden rounded-3xl border border-forest/10 bg-white shadow-soft transition duration-300 hover:-translate-y-1.5 hover:shadow-elevated"
               >
@@ -129,6 +130,7 @@ export default function CategoriesPage() {
                   </div>
                 </div>
               </Link>
+              </Reveal>
             );
           })}
         </div>
@@ -140,19 +142,21 @@ export default function CategoriesPage() {
       </section>
 
       <section className="px-4 pb-16 sm:px-6 lg:px-8">
-        <div className="bg-emerald-rich gold-frame mx-auto flex max-w-7xl flex-col items-center gap-4 rounded-[2rem] px-6 py-10 text-center text-white sm:px-12">
-          <Globe2 className="h-8 w-8 text-[#F1D98A]" />
-          <h2 className="font-heading text-2xl font-extrabold sm:text-3xl">Can&rsquo;t find the ingredient you need?</h2>
-          <p className="max-w-2xl text-sm text-cream/85">
-            We source and standardize custom botanicals on request. Tell the export desk your specification and target price.
-          </p>
-          <Link
-            to="/contact"
-            className="bg-gold-gradient inline-flex items-center gap-2 rounded-full px-8 py-3 font-heading text-sm font-extrabold text-forest-dark shadow-elevated hover:brightness-110"
-          >
-            Request a custom sourcing quote <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
+        <Reveal y={40}>
+          <div className="bg-emerald-rich gold-frame mx-auto flex max-w-7xl flex-col items-center gap-4 rounded-[2rem] px-6 py-10 text-center text-white sm:px-12">
+            <Globe2 className="h-8 w-8 text-[#F1D98A]" />
+            <h2 className="font-heading text-2xl font-extrabold sm:text-3xl">Can&rsquo;t find the ingredient you need?</h2>
+            <p className="max-w-2xl text-sm text-cream/85">
+              We source and standardize custom botanicals on request. Tell the export desk your specification and target price.
+            </p>
+            <Link
+              to="/contact"
+              className="bg-gold-gradient inline-flex items-center gap-2 rounded-full px-8 py-3 font-heading text-sm font-extrabold text-forest-dark shadow-elevated hover:brightness-110"
+            >
+              Request a custom sourcing quote <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </Reveal>
       </section>
       <Footer latestBlogs={blogs} />
     </main>

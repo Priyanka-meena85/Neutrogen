@@ -7,10 +7,12 @@ import {
   Menu,
   Package,
   ShoppingBag,
+  ShoppingCart,
   UserCheck,
   X,
 } from 'lucide-react';
 import { CURRENCIES, useQuote } from '../context/QuoteContext';
+import { useCart } from '../context/CartContext';
 import { CATEGORIES, categoryIcon } from '../lib/categories';
 import InstallAppButton from './InstallAppButton';
 import { LANGUAGES } from '../lib/i18n';
@@ -29,6 +31,7 @@ export default function Navbar() {
     setLang,
     t,
   } = useQuote();
+  const { items: cartItems, setCartOpen } = useCart();
 
   const NAV_LINKS = [
     { label: t('navProducts'), to: '/products' },
@@ -205,14 +208,26 @@ export default function Navbar() {
             <InstallAppButton />
             <button
               type="button"
+              onClick={() => setCartOpen(true)}
+              aria-label="Open cart"
+              className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-forest/15 bg-white px-3.5 py-2 text-xs font-bold text-forest shadow-sm transition hover:border-leaf"
+            >
+              <ShoppingCart className="h-4 w-4 text-leaf" />
+              <span className="hidden sm:inline">Cart</span>{' '}
+              <span className="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-leaf px-1.5 text-[11px] font-bold text-white">
+                ({cartItems.length})
+              </span>
+            </button>
+            <button
+              type="button"
               onClick={() => setDrawerOpen(true)}
               aria-label="Open quote basket"
               className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-forest/15 bg-white px-3.5 py-2 text-xs font-bold text-forest shadow-sm transition hover:border-leaf"
             >
               <ShoppingBag className="h-4 w-4 text-harvest" />
-              <span className="hidden sm:inline">Quote Bag</span>
+              <span className="hidden sm:inline">Quote Bag</span>{' '}
               <span className="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-forest px-1.5 text-[11px] font-bold text-white">
-                {basket.length}
+                ({basket.length})
               </span>
             </button>
 

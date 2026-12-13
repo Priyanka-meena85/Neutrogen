@@ -93,11 +93,6 @@ export default function Footer({ latestBlogs = [] }) {
                   Contact &amp; R&amp;D Sample Kits
                 </Link>
               </li>
-              <li>
-                <Link to="/admin" className="hover:text-white">
-                  Admin &amp; SEO CMS
-                </Link>
-              </li>
             </ul>
           </div>
 
@@ -120,7 +115,7 @@ export default function Footer({ latestBlogs = [] }) {
               </ul>
             ) : (
               <p className="mt-4 text-xs text-cream/70">
-                Latest articles couldn't load right now. <Link to="/blog" className="font-bold text-harvest hover:underline">Visit the journal →</Link>
+                Explore our market insights and trade reports. <Link to="/blog" className="font-bold text-harvest hover:underline">Read NutraGen Journal →</Link>
               </p>
             )}
           </div>
@@ -152,6 +147,7 @@ export default function Footer({ latestBlogs = [] }) {
           <div className="flex flex-wrap gap-4">
             <Link to="/privacy" className="hover:text-white">Privacy</Link>
             <Link to="/terms" className="hover:text-white">Terms</Link>
+            <Link to="/shipping-returns" className="hover:text-white">Shipping &amp; Returns</Link>
             <button type="button" onClick={resetConsent} className="hover:text-white">Cookie preferences</button>
           </div>
         </div>

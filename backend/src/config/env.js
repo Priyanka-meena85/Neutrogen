@@ -121,9 +121,15 @@ export const env = {
     ''
   ),
   adminName: process.env.ADMIN_NAME || 'NutraGen Super Admin',
-  adminEmail: (process.env.ADMIN_EMAIL || 'admin@neutrazineagrotec.com').toLowerCase(),
+  adminEmail: (process.env.ADMIN_EMAIL || 'admin@nutragenagrotech.com').toLowerCase(),
   // Plaintext only when explicitly provided via env; otherwise the built-in bcrypt hash is used.
   adminPassword: process.env.ADMIN_PASSWORD || '',
   adminPasswordHash: process.env.ADMIN_PASSWORD_HASH || BUILTIN_ADMIN_PASSWORD_HASH,
   stripeWebhookSecret: process.env.STRIPE_WEBHOOK_SECRET || '',
+  // Retail Cart/Checkout payment gateway (UPI/cards via PayU). Empty key/salt falls back to an
+  // instant-verified sandbox checkout (same pattern as the Stripe-less sample-kit flow) so the
+  // full cart -> order -> "paid" flow still works end-to-end before real gateway keys exist.
+  payuMerchantKey: process.env.PAYU_MERCHANT_KEY || '',
+  payuSalt: process.env.PAYU_SALT || '',
+  payuMode: (process.env.PAYU_MODE || 'test').toLowerCase(),
 };
