@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Link, NavLink } from '@/components/router-compat';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   ChevronDown,
   Globe,
@@ -150,41 +151,49 @@ export default function Navbar() {
                     {item.label}
                     <ChevronDown className={`h-3.5 w-3.5 transition ${megaOpen ? 'rotate-180' : ''}`} />
                   </NavLink>
-                  {megaOpen && (
-                    <div className="absolute left-1/2 top-full z-50 w-[640px] -translate-x-1/2 pt-3">
-                      <div className="gold-frame rounded-3xl bg-white p-4 shadow-elevated" style={{ background: '#fff' }}>
-                        <div className="grid grid-cols-2 gap-1.5">
-                          {CATEGORIES.map((c) => {
-                            const Icon = categoryIcon(c);
-                            return (
-                              <Link
-                                key={c.slug}
-                                to={`/category/${c.slug}`}
-                                onClick={() => setMegaOpen(false)}
-                                className="group flex items-start gap-3 rounded-2xl p-3 transition hover:bg-cream"
-                              >
-                                <span className="bg-emerald-rich flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[#F1D98A]">
-                                  <Icon className="h-5 w-5" />
-                                </span>
-                                <span>
-                                  <span className="block text-sm font-extrabold text-forest group-hover:text-harvest-dark">{c.name}</span>
-                                  <span className="block text-[11px] leading-snug text-charcoal-muted">{c.tagline}</span>
-                                </span>
-                              </Link>
-                            );
-                          })}
+                  <AnimatePresence>
+                    {megaOpen && (
+                      <motion.div
+                        initial={{ opacity: 0, y: -8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -8 }}
+                        transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                        className="absolute left-1/2 top-full z-50 w-[640px] -translate-x-1/2 pt-3"
+                      >
+                        <div className="gold-frame rounded-3xl bg-white p-4 shadow-elevated" style={{ background: '#fff' }}>
+                          <div className="grid grid-cols-2 gap-1.5">
+                            {CATEGORIES.map((c) => {
+                              const Icon = categoryIcon(c);
+                              return (
+                                <Link
+                                  key={c.slug}
+                                  to={`/category/${c.slug}`}
+                                  onClick={() => setMegaOpen(false)}
+                                  className="group flex items-start gap-3 rounded-2xl p-3 transition hover:bg-cream"
+                                >
+                                  <span className="bg-emerald-rich flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[#F1D98A] transition-transform group-hover:scale-110">
+                                    <Icon className="h-5 w-5" />
+                                  </span>
+                                  <span>
+                                    <span className="block text-sm font-extrabold text-forest group-hover:text-harvest-dark">{c.name}</span>
+                                    <span className="block text-[11px] leading-snug text-charcoal-muted">{c.tagline}</span>
+                                  </span>
+                                </Link>
+                              );
+                            })}
+                          </div>
+                          <div className="mt-3 flex items-center justify-between rounded-2xl bg-cream px-4 py-2.5 text-xs font-bold">
+                            <Link to="/categories" onClick={() => setMegaOpen(false)} className="text-forest hover:text-harvest-dark">
+                              View all categories →
+                            </Link>
+                            <Link to="/products" onClick={() => setMegaOpen(false)} className="text-forest hover:text-harvest-dark">
+                              Full catalogue &amp; compare →
+                            </Link>
+                          </div>
                         </div>
-                        <div className="mt-3 flex items-center justify-between rounded-2xl bg-cream px-4 py-2.5 text-xs font-bold">
-                          <Link to="/categories" onClick={() => setMegaOpen(false)} className="text-forest hover:text-harvest-dark">
-                            View all categories →
-                          </Link>
-                          <Link to="/products" onClick={() => setMegaOpen(false)} className="text-forest hover:text-harvest-dark">
-                            Full catalogue &amp; compare →
-                          </Link>
-                        </div>
-                      </div>
-                    </div>
-                  )}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
               ) : (
               <NavLink
@@ -253,8 +262,16 @@ export default function Navbar() {
       </div>
 
       {/* Mobile Drawer */}
-      {mobileOpen && (
-        <div className="border-b border-forest/10 bg-cream px-4 py-4 lg:hidden">
+      <AnimatePresence initial={false}>
+        {mobileOpen && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="overflow-hidden border-b border-forest/10 bg-cream lg:hidden"
+          >
+          <div className="px-4 py-4">
           <div className="flex flex-col gap-1.5">
             {NAV_LINKS.map((item) => (
               <div key={item.to}>
@@ -333,8 +350,10 @@ export default function Navbar() {
               </Link>
             </div>
           </div>
-        </div>
-      )}
+          </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

@@ -27,8 +27,9 @@ export default function ProductCard({ product, onOpenModal, onAddToQuote }) {
         <SmartImage
           src={product.image}
           alt={product.imageAlt || product.name}
-          className="h-48 w-full object-cover transition duration-500 group-hover:scale-105"
+          className="h-48 w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
         />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-forest-dark/30 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
         <div className="absolute left-3 top-3 flex flex-wrap items-center gap-1.5">
           <span className="rounded-full bg-forest/90 px-3 py-1 text-[11px] font-bold text-white backdrop-blur-sm">
             {product.category}
@@ -38,14 +39,16 @@ export default function ProductCard({ product, onOpenModal, onAddToQuote }) {
           </span>
         </div>
 
-        <button
+        <motion.button
           type="button"
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
           onClick={(e) => {
             e.stopPropagation();
             toggleCompare(product);
           }}
           title="Compare side-by-side"
-          className={`absolute right-3 top-3 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-bold shadow-sm transition ${
+          className={`absolute right-3 top-3 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-bold shadow-sm transition-colors ${
             isCompared
               ? 'bg-harvest text-forest-dark'
               : 'bg-white/90 text-forest hover:bg-forest hover:text-white'
@@ -53,25 +56,27 @@ export default function ProductCard({ product, onOpenModal, onAddToQuote }) {
         >
           <GitCompareArrows className="h-3 w-3" />
           {isCompared ? 'Compared' : t('btnCompare')}
-        </button>
+        </motion.button>
 
         {product.hsCode && !product.needsReview && (
           <span className="absolute bottom-3 left-3 rounded-full bg-charcoal/75 px-2.5 py-1 text-[10px] font-mono font-semibold text-white backdrop-blur-sm">
             HS {product.hsCode}
           </span>
         )}
-        <button
+        <motion.button
           type="button"
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
           onClick={(e) => {
             e.stopPropagation();
             onOpenModal(product);
           }}
           aria-label={`View specifications for ${product.name}`}
-          className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-bold text-forest opacity-90 shadow-sm transition group-hover:opacity-100"
+          className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-bold text-forest opacity-90 shadow-sm transition-opacity group-hover:opacity-100"
         >
           <Eye className="h-3.5 w-3.5 text-harvest" />
           COA &amp; Specs
-        </button>
+        </motion.button>
       </div>
 
       <div className="flex flex-1 flex-col p-5">
@@ -125,14 +130,16 @@ export default function ProductCard({ product, onOpenModal, onAddToQuote }) {
             </span>
           </div>
 
-          <button
+          <motion.button
             type="button"
+            whileHover={{ scale: 1.04 }}
+            whileTap={{ scale: 0.94 }}
             onClick={() => onAddToQuote(product, product.moqKg)}
-            className="inline-flex items-center gap-1.5 rounded-full bg-harvest px-4 py-2 text-xs font-bold text-forest-dark shadow-sm transition hover:bg-harvest-dark"
+            className="inline-flex items-center gap-1.5 rounded-full bg-harvest px-4 py-2 text-xs font-bold text-forest-dark shadow-sm transition-colors hover:bg-harvest-dark"
           >
             <Plus className="h-3.5 w-3.5" />
             {t('btnAddToQuote')}
-          </button>
+          </motion.button>
         </div>
       </div>
     </motion.article>
