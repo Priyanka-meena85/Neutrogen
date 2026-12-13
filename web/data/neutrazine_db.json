@@ -2403,7 +2403,22 @@
       "updatedAt": "2026-12-13T05:38:41.059Z"
     }
   ],
-  "enquiries": [],
+  "enquiries": [
+    {
+      "_id": "79042457-860e-4b26-b95f-9cf2bb5fe191",
+      "enquiryCode": "NZ-8861",
+      "name": "Test User",
+      "companyName": "Test Co",
+      "phone": "+1234567890",
+      "email": "test@example.com",
+      "productInterest": "Moringa",
+      "quantity": "100kg",
+      "message": "Testing new API route",
+      "status": "New",
+      "createdAt": "2026-12-13T06:50:51.915Z",
+      "updatedAt": "2026-12-13T06:50:51.915Z"
+    }
+  ],
   "quotes": [],
   "sampleOrders": [],
   "orders": [],
