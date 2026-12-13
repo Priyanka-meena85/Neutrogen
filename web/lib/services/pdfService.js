@@ -62,7 +62,7 @@ function drawFooter(doc) {
     .font('Helvetica')
     .fontSize(8)
     .text(
-      'NutraGen Agro Tech Private Limited • Mfg: 96, Main Choraha, Raipuria, Pali, Rajasthan • Corp: 8/B Jay Santoshi Appt., Opp. Jivan Park, N/H 8, Isanpur, Ahmedabad • +91 79845 07975',
+      'NutraGen Agro Tech Private Limited • Mfg: 96, Main Choraha, Raipuria, Pali, Rajasthan • Corp: 8/B Jay Santoshi Appt., Opp. Jivan Park, N/H 8, Isanpur, Ahmedabad • +91 96946 98030',
       48,
       y,
       { align: 'center', width: doc.page.width - 96 }

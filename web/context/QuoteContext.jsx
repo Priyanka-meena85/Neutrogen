@@ -43,9 +43,9 @@ export function QuoteProvider({ children }) {
     googleAnalyticsId: '',
     gscVerificationCode: '',
     bingVerificationCode: '',
-    contactPhone: '+91 79845 07975',
+    contactPhone: '+91 96946 98030',
     contactEmail: 'exports@nutragenagrotech.com',
-    whatsappNumber: '917984507975',
+    whatsappNumber: '919694698030',
     manufacturingAddress: '96, Main Choraha, Raipuria, Pali, Rajasthan, India',
     corporateAddress:
       '8/B Jay Santoshi Appt., Opp. Jivan Park, N/H 8, Isanpur (Near Narol Circle), Ahmedabad, Gujarat, India',

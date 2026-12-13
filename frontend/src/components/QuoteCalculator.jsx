@@ -70,7 +70,7 @@ export default function QuoteCalculator({ products: allProducts, compactHeader =
       ? `10–14 Business Days (${incoterm})`
       : '3–5 Business Days Pan-India';
 
-  const cleanWa = String(siteConfig.whatsappNumber || '917984507975').replace(/\D/g, '');
+  const cleanWa = String(siteConfig.whatsappNumber || '919694698030').replace(/\D/g, '');
   const waEstimateUrl = `https://wa.me/${cleanWa}?text=${encodeURIComponent(
     `Hello NutraGen Export Desk, I configured an estimate for ${quantityKg} kg of ${product.name} (${packaging}, ${destination} / ${incoterm}) — Approx. Total ${formatPrice(total, 0)}. Please share formal PI.`
   )}`;

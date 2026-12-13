@@ -7,6 +7,29 @@
     font-family: var(--font-sans), system-ui, sans-serif;
     color: #111111;
     background-color: #FFF8EC;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    min-width: 320px;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  img,
+  video,
+  canvas,
+  svg {
+    max-width: 100%;
+  }
+
+  a,
+  button,
+  input,
+  textarea,
+  select {
+    touch-action: manipulation;
   }
 
   h1, h2, h3, h4, h5, h6 {

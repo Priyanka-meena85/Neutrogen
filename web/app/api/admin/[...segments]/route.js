@@ -170,7 +170,7 @@ async function dispatch(request, segments) {
     });
   }
   if (path === 'analytics' && method === 'GET') {
-    const [enquiries, quotes, sampleOrders, customBlends, plantTours, products, blogs] = await Promise.all([
+    const [enquiries, quotes, sampleOrders, customBlends, plantTours, products, blogs, auditLogs, admins] = await Promise.all([
       db.enquiries.find({}),
       db.quotes.find({}),
       db.sampleOrders.find({}),
@@ -178,21 +178,108 @@ async function dispatch(request, segments) {
       db.plantTours.find({}),
       db.products.find({}),
       db.blogs.find({}),
+      db.auditLogs.find({}, { sort: { createdAt: -1 } }),
+      db.adminUsers.find({}),
     ]);
+    const now = Date.now();
+    const days = Array.from({ length: 30 }, (_, index) => new Date(now - (29 - index) * 86400000).toISOString().slice(0, 10));
+    const bucket = (rows) => days.map((day) => rows.filter((row) => String(row.createdAt || '').slice(0, 10) === day).length);
+    const countBy = (rows, getter) => {
+      const counts = new Map();
+      rows.forEach((row) => {
+        const key = String(getter(row) || 'Unknown');
+        counts.set(key, (counts.get(key) || 0) + 1);
+      });
+      return [...counts.entries()].map(([label, value]) => ({ label, value })).sort((a, b) => b.value - a.value);
+    };
+    const openQuotes = quotes.filter((quote) => quote.status !== 'Approved');
+    const wonQuotes = quotes.filter((quote) => quote.status === 'Approved');
+    const pipelineUsd = openQuotes.reduce((total, quote) => total + Number(quote.totalEstimatedInr || quote.totalInr || 0) * 0.0119, 0);
+    const wonUsd = wonQuotes.reduce((total, quote) => total + Number(quote.totalEstimatedInr || quote.totalInr || 0) * 0.0119, 0);
+    const topProducts = (() => {
+      const map = new Map();
+      quotes.forEach((quote) => (quote.items || []).forEach((item) => {
+        const key = item.productName || 'Unknown';
+        const current = map.get(key) || { label: key, kg: 0, valueUsd: 0 };
+        current.kg += Number(item.quantityKg || 0);
+        current.valueUsd += Number(item.lineTotalInr || 0) * 0.0119;
+        map.set(key, current);
+      }));
+      return [...map.values()].sort((a, b) => b.valueUsd - a.valueUsd).slice(0, 6).map((item) => ({ ...item, valueUsd: Math.round(item.valueUsd) }));
+    })();
+    const hotLeads = enquiries
+      .filter((entry) => entry.status === 'New' || entry.status === 'Contacted')
+      .slice(0, 6)
+      .map((entry) => ({
+        id: entry._id,
+        code: entry.enquiryCode,
+        company: entry.companyName,
+        name: entry.name,
+        product: entry.productInterest,
+        quantity: entry.quantity,
+        status: entry.status,
+        score: entry.status === 'New' ? 70 : 60,
+        createdAt: entry.createdAt,
+      }));
+    const me = await db.adminUsers.findById(admin.id);
+    const failed7d = auditLogs.filter((entry) => entry.action === 'ADMIN_LOGIN_FAILED' && now - new Date(entry.createdAt).getTime() < 7 * 86400000);
     return NextResponse.json({
+      generatedAt: new Date().toISOString(),
+      rangeDays: 30,
       kpis: {
-        pipelineValueInr: quotes.reduce((total, quote) => total + Number(quote.totalInr || quote.grandTotalInr || 0), 0),
-        paidOrdersUsd: 0,
+        pipelineUsd: Math.round(pipelineUsd),
+        wonUsd: Math.round(wonUsd),
+        avgDealUsd: quotes.length ? Math.round(wonUsd / quotes.length) : 0,
+        winRatePct: quotes.length ? Math.round((wonQuotes.length / quotes.length) * 100) : 0,
+        enquiryToQuotePct: enquiries.length ? Math.min(100, Math.round((quotes.length / enquiries.length) * 100)) : 0,
+        newEnquiries: enquiries.filter((entry) => entry.status === 'New').length,
+        totalEnquiries: enquiries.length,
+        totalQuotes: quotes.length,
         openLeads: enquiries.filter((entry) => !['Converted', 'Closed'].includes(entry.status)).length,
-        buyerAccounts: (await db.buyerUsers.find({})).length,
+        openQuotes: openQuotes.length,
+        approvedQuotes: wonQuotes.length,
+        totalSamples: sampleOrders.length,
+        totalBlends: customBlends.length,
+        totalTours: plantTours.length,
+        blogViews: blogs.reduce((total, blog) => total + Number(blog.views || 0), 0),
+        publishedBlogs: blogs.filter((blog) => blog.status === 'Published').length,
+        deltas: { enquiries: 0, quotes: 0, samples: 0, pipeline: 0 },
+        last30: { enquiries: enquiries.length, quotes: quotes.length, samples: sampleOrders.length },
       },
-      pipeline: [],
-      leadSources: [],
-      topRegions: [],
-      topEnquiries: enquiries.slice(0, 10),
-      recentLeads: enquiries.slice(0, 10),
-      security: { localDataMode: env.dbMode === 'local', mfaEnabled: Boolean(admin.mfaEnabled) },
-      catalogue: { products: products.length, blogs: blogs.length, sampleOrders: sampleOrders.length, customBlends: customBlends.length, plantTours: plantTours.length },
+      series: {
+        days,
+        enquiries: bucket(enquiries),
+        quotes: bucket(quotes),
+        samples: bucket(sampleOrders),
+        quoteValueUsd: bucket(quotes),
+      },
+      funnel: [
+        { label: 'Enquiries', value: enquiries.length },
+        { label: 'Qualified / Closed', value: enquiries.filter((entry) => ['Qualified', 'Closed'].includes(entry.status)).length },
+        { label: 'Quotes sent', value: quotes.length },
+        { label: 'Approved', value: wonQuotes.length },
+      ],
+      enquiryStatus: countBy(enquiries, (entry) => entry.status),
+      quoteStatus: countBy(quotes, (entry) => entry.status),
+      sampleStatus: countBy(sampleOrders, (entry) => entry.status),
+      topProducts,
+      demandByInterest: countBy(enquiries, (entry) => entry.productInterest).slice(0, 6),
+      countries: countBy(sampleOrders, (entry) => entry.country).slice(0, 6),
+      destinations: countBy(quotes, (entry) => entry.destination),
+      topBlogs: [...blogs].sort((a, b) => Number(b.views || 0) - Number(a.views || 0)).slice(0, 5).map((blog) => ({ label: blog.title, value: Number(blog.views || 0) })),
+      hotLeads,
+      activity: [
+        ...enquiries.slice(0, 8).map((entry) => ({ type: 'enquiry', title: `New enquiry from ${entry.companyName}`, detail: `${entry.productInterest} • ${entry.quantity}`, at: entry.createdAt })),
+        ...quotes.slice(0, 8).map((quote) => ({ type: 'quote', title: `Quote ${quote.quoteCode} (${quote.status})`, detail: `${quote.companyName}`, at: quote.createdAt })),
+      ].sort((a, b) => new Date(b.at) - new Date(a.at)).slice(0, 12),
+      security: {
+        mfaEnabled: Boolean(me?.mfaEnabled),
+        lastLoginAt: me?.lastLoginAt || null,
+        totalAdmins: admins.length,
+        adminsWithoutMfa: admins.filter((entry) => !entry.mfaEnabled).length,
+        failedLogins7d: failed7d.length,
+        recentFailures: failed7d.slice(0, 5).map((entry) => ({ at: entry.createdAt, ip: entry.ip, details: entry.details })),
+      },
     });
   }
   if (path === 'crm/messages' && method === 'GET') {

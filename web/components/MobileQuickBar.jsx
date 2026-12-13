@@ -5,8 +5,8 @@ import { useQuote } from '@/context/QuoteContext';
 
 export default function MobileQuickBar() {
   const { siteConfig } = useQuote();
-  const rawPhone = String(siteConfig.contactPhone || siteConfig.whatsappNumber || '917984507975');
-  const cleanWaPhone = rawPhone.replace(/\D/g, '') || '917984507975';
+  const rawPhone = String(siteConfig.contactPhone || siteConfig.whatsappNumber || '919694698030');
+  const cleanWaPhone = rawPhone.replace(/\D/g, '') || '919694698030';
   const telHref = `tel:+${cleanWaPhone}`;
   const waUrl = `https://wa.me/${cleanWaPhone}?text=${encodeURIComponent('Hi, I want to enquire')}`;
 

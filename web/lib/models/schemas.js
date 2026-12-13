@@ -233,9 +233,9 @@ const seoSettingsSchema = new mongoose.Schema(
     gscVerificationCode: { type: String, default: '' },
     bingVerificationCode: { type: String, default: '' },
     robotsTxt: { type: String, required: true },
-    contactPhone: { type: String, default: '+91 79845 07975' },
+    contactPhone: { type: String, default: '+91 96946 98030' },
     contactEmail: { type: String, default: 'exports@nutragenagrotech.com' },
-    whatsappNumber: { type: String, default: '917984507975' },
+    whatsappNumber: { type: String, default: '919694698030' },
     manufacturingAddress: {
       type: String,
       default: '96, Main Choraha, Raipuria, Pali, Rajasthan, India',

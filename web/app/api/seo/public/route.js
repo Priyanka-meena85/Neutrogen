@@ -10,9 +10,9 @@ export async function GET() {
     googleAnalyticsId: settings?.googleAnalyticsId || '',
     gscVerificationCode: settings?.gscVerificationCode || '',
     bingVerificationCode: settings?.bingVerificationCode || '',
-    contactPhone: settings?.contactPhone || '+91 79845 07975',
+    contactPhone: settings?.contactPhone || '+91 96946 98030',
     contactEmail: settings?.contactEmail || 'exports@nutragenagrotech.com',
-    whatsappNumber: settings?.whatsappNumber || '917984507975',
+    whatsappNumber: settings?.whatsappNumber || '919694698030',
     manufacturingAddress:
       settings?.manufacturingAddress || '96, Main Choraha, Raipuria, Pali, Rajasthan, India',
     corporateAddress:

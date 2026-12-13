@@ -2434,8 +2434,8 @@
       "role": "super_admin",
       "tokenVersion": 1,
       "createdAt": "2026-12-03T13:29:29.135Z",
-      "updatedAt": "2026-12-13T07:29:37.527Z",
-      "lastLoginAt": "2026-12-13T07:29:37.526Z",
+      "updatedAt": "2026-12-13T07:31:06.346Z",
+      "lastLoginAt": "2026-12-13T07:31:06.345Z",
       "mfaSecret": "",
       "mfaEnabled": false
     },
@@ -2472,9 +2472,9 @@
       "googleAnalyticsId": "",
       "gscVerificationCode": "",
       "robotsTxt": "User-agent: *\nAllow: /\nDisallow: /admin\nSitemap: http://localhost:6472/sitemap.xml\n",
-      "contactPhone": "+91 79845 07975",
+      "contactPhone": "+91 96946 98030",
       "contactEmail": "exports@nutragenagrotech.com",
-      "whatsappNumber": "917984507975",
+      "whatsappNumber": "919694698030",
       "manufacturingAddress": "96, Main Choraha, Raipuria, Pali, Rajasthan, India",
       "corporateAddress": "8/B Jay Santoshi Appt., Opp. Jivan Park, N/H 8, Isanpur (Near Narol Circle), Ahmedabad, Gujarat, India",
       "officeAddress": "8/B Jay Santoshi Appt., Opp. Jivan Park, N/H 8, Isanpur (Near Narol Circle), Ahmedabad, Gujarat, India",
@@ -3524,6 +3524,19 @@
       "userAgent": "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-IN) WindowsPowerShell/5.1.26100.10248",
       "createdAt": "2026-12-13T07:29:37.535Z",
       "updatedAt": "2026-12-13T07:29:37.535Z"
+    },
+    {
+      "_id": "9d1573b6-ed05-4f39-9b42-5014430c9655",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "ADMIN_LOGIN",
+      "resource": "AdminUser",
+      "resourceId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "details": "Successful login (super_admin)",
+      "ip": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-IN) WindowsPowerShell/5.1.26100.10248",
+      "createdAt": "2026-12-13T07:31:06.353Z",
+      "updatedAt": "2026-12-13T07:31:06.353Z"
     }
   ],
   "batchRecords": [
