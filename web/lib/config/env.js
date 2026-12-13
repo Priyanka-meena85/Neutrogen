@@ -1,4 +1,6 @@
 // Next.js loads web/.env.local (and .env) automatically — no dotenv.config() call needed here.
+import { IS_SERVERLESS } from './paths.js';
+
 const NODE_ENV = process.env.NODE_ENV || 'development';
 const isProd = NODE_ENV === 'production';
 
@@ -61,6 +63,11 @@ export const env = {
   jwtSecret: process.env.JWT_SECRET || fallbackSecret,
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '8h',
   siteUrl: resolvedSiteUrl,
+  // Same-origin app now — the public site and the API live under one Next.js deployment,
+  // so there is no separate "API" origin the way the old Express backend had.
+  apiPublicUrl: resolvedSiteUrl,
+  isServerless: IS_SERVERLESS,
+  stripeWebhookSecret: process.env.STRIPE_WEBHOOK_SECRET || '',
   adminName: process.env.ADMIN_NAME || 'NutraGen Super Admin',
   adminEmail: (process.env.ADMIN_EMAIL || 'admin@nutragenagrotech.com').toLowerCase(),
   // Plaintext only when explicitly provided via env; otherwise the built-in bcrypt hash is used.

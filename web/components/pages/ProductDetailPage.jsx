@@ -59,7 +59,7 @@ export default function ProductDetailPage() {
 
   const schemas = useMemo(() => {
     if (!product) return null;
-    const siteUrl = (import.meta.env.VITE_SITE_URL || window.location.origin).replace(/\/$/, '');
+    const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || (typeof window !== 'undefined' ? window.location.origin : '')).replace(/\/$/, '');
     return [
       {
         '@context': 'https://schema.org',
