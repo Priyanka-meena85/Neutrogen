@@ -37,7 +37,7 @@ export async function connectDatabase() {
     }
   }
   activeMode = 'local';
-  console.log('[DB] Using local persistent data store (backend/data/neutrazine_db.json)');
+  console.log('[DB] Using local persistent data store (web/data/neutrazine_db.json)');
   return activeMode;
 }
 
