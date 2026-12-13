@@ -1,12 +1,47 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, PackageSearch, RefreshCw, TriangleAlert } from 'lucide-react';
+import { ArrowRight, PackageSearch } from 'lucide-react';
 import { useQuote } from '../../context/QuoteContext';
 import ProductCard from '../ProductCard';
 import ProductModal from '../ProductModal';
+import SmartImage from '../SmartImage';
+
+// Static hero SKUs shown if the live catalogue fetch fails, so the homepage never shows a
+// bare error dialog in its main product showcase. Intentionally minimal (no live price/MOQ,
+// which could go stale) — just enough to keep browsing moving toward the real product pages.
+const FALLBACK_FEATURED = [
+  {
+    slug: 'nutragen-moringa-capsules',
+    name: 'Moringa Capsules',
+    botanicalName: 'Moringa oleifera',
+    image: '/images/moringa-capsules.webp',
+    shortDescription: '60-count vegan HPMC capsules filled with 100% shade-dried organic Moringa leaf powder.',
+  },
+  {
+    slug: 'organic-moringa-leaf-powder',
+    name: 'Organic Moringa Leaf Powder',
+    botanicalName: 'Moringa oleifera',
+    image: '/images/moringa-powder.webp',
+    shortDescription: 'Vibrant emerald-green shade-dried Moringa leaf powder, 100–120 mesh.',
+  },
+  {
+    slug: 'organic-ashwagandha-root-powder',
+    name: 'Organic Ashwagandha Powder',
+    botanicalName: 'Withania somnifera',
+    image: '/images/ashwagandha-powder.webp',
+    shortDescription: 'Pure, leaf-free Nagori root powder standardized for Withanolides.',
+  },
+  {
+    slug: 'organic-safed-musli-powder',
+    name: 'Organic Safed Musli Powder',
+    botanicalName: 'Chlorophytum borivilianum',
+    image: '/images/safed-musli-powder.webp',
+    shortDescription: 'Pure peeled-root Safed Musli powder rich in natural saponins.',
+  },
+];
 
 /** A short, curated shelf — the full filterable catalogue lives on /products. */
-export default function FeaturedProducts({ products = [], loading, error = false, onRetry }) {
+export default function FeaturedProducts({ products = [], loading, error = false }) {
   const { addToBasket } = useQuote();
   const [selected, setSelected] = useState(null);
   const featured = [...products].sort((a, b) => Number(b.featured) - Number(a.featured)).slice(0, 4);
@@ -30,25 +65,24 @@ export default function FeaturedProducts({ products = [], loading, error = false
           ))}
         </div>
       ) : error ? (
-        <div className="mt-8 flex flex-col items-center gap-3 rounded-3xl border border-dashed border-forest/20 bg-cream/60 px-6 py-14 text-center">
-          <TriangleAlert className="h-8 w-8 text-harvest-dark" />
-          <p className="font-heading text-base font-extrabold text-forest">Couldn't load featured products right now</p>
-          <p className="max-w-md text-sm text-charcoal-muted">
-            This is usually temporary. Try again, or browse the full catalogue directly — it loads independently of this section.
-          </p>
-          <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
-            <button
-              type="button"
-              onClick={onRetry}
-              className="inline-flex items-center gap-2 rounded-full bg-forest px-5 py-2.5 text-xs font-bold text-white transition hover:bg-forest-light"
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {FALLBACK_FEATURED.map((p) => (
+            <Link
+              key={p.slug}
+              to={`/products/${p.slug}`}
+              className="group flex flex-col overflow-hidden rounded-3xl border border-forest/10 bg-white shadow-soft transition hover:-translate-y-1.5 hover:shadow-elevated"
             >
-              <RefreshCw className="h-3.5 w-3.5" />
-              Try again
-            </button>
-            <Link to="/products" className="inline-flex items-center gap-2 rounded-full border border-forest/20 bg-white px-5 py-2.5 text-xs font-bold text-forest transition hover:border-leaf">
-              View full catalogue <ArrowRight className="h-3.5 w-3.5" />
+              <SmartImage src={p.image} alt={p.name} className="h-48 w-full object-cover transition duration-500 group-hover:scale-105" />
+              <div className="flex flex-1 flex-col p-5">
+                <span className="font-heading text-lg font-extrabold leading-snug text-forest group-hover:text-leaf">{p.name}</span>
+                <span className="mt-0.5 text-[11px] italic font-medium text-leaf">{p.botanicalName}</span>
+                <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-charcoal-muted">{p.shortDescription}</p>
+                <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-xs font-bold text-forest group-hover:text-harvest-dark">
+                  View specifications <ArrowRight className="h-3.5 w-3.5" />
+                </span>
+              </div>
             </Link>
-          </div>
+          ))}
         </div>
       ) : featured.length === 0 ? (
         <div className="mt-8 flex flex-col items-center gap-3 rounded-3xl border border-dashed border-forest/20 bg-cream/60 px-6 py-14 text-center">

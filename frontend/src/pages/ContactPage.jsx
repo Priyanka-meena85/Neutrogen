@@ -9,6 +9,7 @@ import PlantTourSection from '../components/PlantTourSection';
 import EnquiryForm from '../components/EnquiryForm';
 import FaqAccordion from '../components/FaqAccordion';
 import Footer from '../components/Footer';
+import { Reveal } from '../components/motion';
 
 export default function ContactPage() {
   const { t, siteConfig, setSampleModalOpen } = useQuote();
@@ -49,35 +50,37 @@ export default function ContactPage() {
 
       {/* Highlighted $99 Sample Kit Banner */}
       <section className="mx-auto max-w-7xl px-4 pt-12 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-start justify-between gap-6 rounded-3xl border border-leaf/25 bg-leaf-light/60 p-7 sm:flex-row sm:items-center">
-          <div className="flex items-start gap-4">
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-forest text-harvest">
-              <Plane className="h-6 w-6" />
-            </span>
-            <div>
-              <h2 className="font-heading text-xl font-extrabold text-forest">
-                Need Lab Samples First? Order the 5-SKU R&amp;D Sample Box ($99 DHL)
-              </h2>
-              <p className="mt-1 text-xs text-charcoal-muted">
-                Pick any 5 organic botanicals (250g each + HPLC/ICP-MS COAs). 100% fee credited
-                toward your first commercial order.
-              </p>
+        <Reveal>
+          <div className="flex flex-col items-start justify-between gap-6 rounded-3xl border border-leaf/25 bg-leaf-light/60 p-7 sm:flex-row sm:items-center">
+            <div className="flex items-start gap-4">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-forest text-harvest">
+                <Plane className="h-6 w-6" />
+              </span>
+              <div>
+                <h2 className="font-heading text-xl font-extrabold text-forest">
+                  Need Lab Samples First? Order the 5-SKU R&amp;D Sample Box ($99 DHL)
+                </h2>
+                <p className="mt-1 text-xs text-charcoal-muted">
+                  Pick any 5 organic botanicals (250g each + HPLC/ICP-MS COAs). 100% fee credited
+                  toward your first commercial order.
+                </p>
+              </div>
             </div>
+            <button
+              type="button"
+              onClick={() => setSampleModalOpen(true)}
+              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-harvest px-6 py-3 font-heading text-xs font-extrabold text-forest-dark shadow-soft hover:bg-harvest-dark"
+            >
+              <Package className="h-4 w-4" />
+              Configure Sample Box
+            </button>
           </div>
-          <button
-            type="button"
-            onClick={() => setSampleModalOpen(true)}
-            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-harvest px-6 py-3 font-heading text-xs font-extrabold text-forest-dark shadow-soft hover:bg-harvest-dark"
-          >
-            <Package className="h-4 w-4" />
-            Configure Sample Box
-          </button>
-        </div>
+        </Reveal>
       </section>
 
-      <EnquiryForm products={products} />
-      <PlantTourSection />
-      <FaqAccordion />
+      <Reveal><EnquiryForm products={products} /></Reveal>
+      <Reveal><PlantTourSection /></Reveal>
+      <Reveal><FaqAccordion /></Reveal>
       <Footer latestBlogs={blogs} />
     </main>
   );

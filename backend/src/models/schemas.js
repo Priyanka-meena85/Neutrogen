@@ -50,15 +50,22 @@ const productSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
+const blogCategorySchema = new mongoose.Schema(
+  {
+    name: { type: String, required: true, unique: true, trim: true },
+    slug: { type: String, required: true, unique: true, lowercase: true, trim: true },
+  },
+  { timestamps: true }
+);
+
 const blogSchema = new mongoose.Schema(
   {
     title: { type: String, required: true, trim: true },
     slug: { type: String, required: true, unique: true, lowercase: true, trim: true },
-    category: {
-      type: String,
-      enum: ['Organic Botanicals', 'Export Guide', 'Nutraceutical Business', 'Storage & Quality'],
-      required: true,
-    },
+    // Content kind shown in the admin Content Studio and as a public filter — independent of category (topic).
+    type: { type: String, enum: ['Blog', 'Article'], default: 'Blog' },
+    // Free-text topic, managed dynamically via the BlogCategory collection (Add Category / Category List).
+    category: { type: String, required: true, trim: true },
     coverImage: { type: String, required: true },
     coverImageAlt: { type: String, required: true },
     excerpt: { type: String, required: true },
@@ -156,6 +163,48 @@ const sampleOrderSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
+const orderSchema = new mongoose.Schema(
+  {
+    orderCode: { type: String, required: true, unique: true },
+    buyerName: { type: String, required: true },
+    email: { type: String, required: true, lowercase: true },
+    phone: { type: String, required: true },
+    address: { type: String, required: true },
+    city: { type: String, required: true },
+    state: { type: String, required: true },
+    pincode: { type: String, required: true },
+    country: { type: String, default: 'India' },
+    items: [
+      {
+        productId: String,
+        slug: String,
+        name: String,
+        image: String,
+        packLabel: String,
+        grams: Number,
+        qty: Number,
+        unitPriceInr: Number,
+        lineTotalInr: Number,
+      },
+    ],
+    subtotalInr: { type: Number, required: true },
+    shippingInr: { type: Number, required: true },
+    totalInr: { type: Number, required: true },
+    paymentGateway: { type: String, default: 'payu' },
+    paymentStatus: { type: String, enum: ['Pending', 'Paid', 'Failed'], default: 'Pending' },
+    payuTxnId: { type: String, default: '' },
+    payuPaymentId: { type: String, default: '' },
+    status: {
+      type: String,
+      enum: ['Placed', 'Processing', 'Shipped', 'Delivered', 'Cancelled'],
+      default: 'Placed',
+    },
+    trackingNumber: { type: String, default: '' },
+    notes: { type: String, default: '' },
+  },
+  { timestamps: true }
+);
+
 const adminUserSchema = new mongoose.Schema(
   {
     name: { type: String, required: true },
@@ -185,7 +234,7 @@ const seoSettingsSchema = new mongoose.Schema(
     bingVerificationCode: { type: String, default: '' },
     robotsTxt: { type: String, required: true },
     contactPhone: { type: String, default: '+91 79845 07975' },
-    contactEmail: { type: String, default: 'exports@neutrazineagrotec.com' },
+    contactEmail: { type: String, default: 'exports@nutragenagrotech.com' },
     whatsappNumber: { type: String, default: '917984507975' },
     manufacturingAddress: {
       type: String,
@@ -319,9 +368,11 @@ const plantTourSchema = new mongoose.Schema(
 export const Models = {
   Product: mongoose.models.Product || mongoose.model('Product', productSchema),
   Blog: mongoose.models.Blog || mongoose.model('Blog', blogSchema),
+  BlogCategory: mongoose.models.BlogCategory || mongoose.model('BlogCategory', blogCategorySchema),
   Enquiry: mongoose.models.Enquiry || mongoose.model('Enquiry', enquirySchema),
   Quote: mongoose.models.Quote || mongoose.model('Quote', quoteSchema),
   SampleOrder: mongoose.models.SampleOrder || mongoose.model('SampleOrder', sampleOrderSchema),
+  Order: mongoose.models.Order || mongoose.model('Order', orderSchema),
   CustomBlend: mongoose.models.CustomBlend || mongoose.model('CustomBlend', customBlendSchema),
   PlantTour: mongoose.models.PlantTour || mongoose.model('PlantTour', plantTourSchema),
   BuyerUser: mongoose.models.BuyerUser || mongoose.model('BuyerUser', buyerUserSchema),

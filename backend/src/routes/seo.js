@@ -35,6 +35,7 @@ router.get('/sitemap.xml', async (_req, res, next) => {
       { loc: `${env.siteUrl}/about`, lastmod: now, changefreq: 'monthly', priority: '0.7' },
       { loc: `${env.siteUrl}/privacy`, lastmod: now, changefreq: 'yearly', priority: '0.2' },
       { loc: `${env.siteUrl}/terms`, lastmod: now, changefreq: 'yearly', priority: '0.2' },
+      { loc: `${env.siteUrl}/shipping-returns`, lastmod: now, changefreq: 'yearly', priority: '0.3' },
       ...CATEGORIES.map((c) => ({
         loc: `${env.siteUrl}/category/${c.slug}`,
         lastmod: now,
@@ -119,7 +120,7 @@ router.get('/llms.txt', async (_req, res, next) => {
 - Manufacturing Unit: ${settings?.manufacturingAddress || '96, Main Choraha, Raipuria, Pali, Rajasthan, India'}
 - Corporate Office: ${settings?.corporateAddress || '8/B Jay Santoshi Appt., Opp. Jivan Park, N/H 8, Isanpur (Near Narol Circle), Ahmedabad, Gujarat, India'}
 - WhatsApp / Phone: ${settings?.contactPhone || '+91 79845 07975'}
-- Export Desk Email: ${settings?.contactEmail || 'exports@neutrazineagrotec.com'}
+- Export Desk Email: ${settings?.contactEmail || 'exports@nutragenagrotech.com'}
 
 ## Key Interactive B2B Pages
 - [Export Product Catalogue](${env.siteUrl}/products): Browse all certified organic botanicals, capsules, powders, and dehydrated ingredients with Technical Data Sheets (PDF).

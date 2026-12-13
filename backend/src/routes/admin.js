@@ -28,6 +28,7 @@ import { recordAudit } from '../middleware/audit.js';
 import { adminEventBus } from '../services/eventBus.js';
 import crmRoutes from './adminCrm.js';
 import {
+  blogCategorySchema,
   blogSchema,
   changePasswordSchema,
   contactSettingsSchema,
@@ -219,7 +220,11 @@ router.get('/session', async (req, res) => {
   try {
     const admin = await resolveAdminFromRequest(req);
     if (!admin) return res.json({ authenticated: false, admin: null });
-    return res.json({ authenticated: true, admin });
+    return res.json({
+      authenticated: true,
+      admin,
+      paymentSandboxActive: !env.payuMerchantKey || !env.payuSalt,
+    });
   } catch {
     return res.json({ authenticated: false, admin: null });
   }
@@ -977,6 +982,10 @@ router.post('/blogs', requireRole('seo_editor'), async (req, res, next) => {
     if (existing) {
       return res.status(409).json({ error: 'An article with this slug already exists' });
     }
+    const knownCategory = await db.blogCategories.findOne({ name: data.category });
+    if (!knownCategory) {
+      return res.status(400).json({ error: `Unknown category "${data.category}" — add it first in Categories` });
+    }
 
     const cleanedContent = cleanRichContent(data.content);
     const readingTime = data.readingTime || computeReadingTime(cleanedContent);
@@ -1017,6 +1026,10 @@ router.put('/blogs/:id', requireRole('seo_editor'), async (req, res, next) => {
     }
     const data = parsed.data;
     const slug = slugify(data.slug || data.title);
+    const knownCategory = await db.blogCategories.findOne({ name: data.category });
+    if (!knownCategory) {
+      return res.status(400).json({ error: `Unknown category "${data.category}" — add it first in Categories` });
+    }
     const cleanedContent = cleanRichContent(data.content);
     const readingTime = data.readingTime || computeReadingTime(cleanedContent);
 
@@ -1059,6 +1072,72 @@ router.delete('/blogs/:id', requireRole('seo_editor'), async (req, res, next) =>
       details: `Deleted blog "${deleted.title}"`,
     });
 
+    res.json({ ok: true });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.get('/blogs/export.csv', requireRole('seo_editor'), async (_req, res, next) => {
+  try {
+    const blogs = await db.blogs.find({}, { sort: { createdAt: -1 } });
+    const columns = ['title', 'slug', 'type', 'category', 'status', 'author', 'readingTime', 'metaDescription', 'tags', 'publishDate', 'updatedAt'];
+    const lines = [columns.join(',')];
+    for (const b of blogs) {
+      lines.push(
+        columns
+          .map((c) => escapeCsvCell(c === 'tags' ? (b.tags || []).join('|') : b[c]))
+          .join(',')
+      );
+    }
+    await recordAudit(_req, { action: 'EXPORT_BLOGS', resource: 'Blog', details: `Exported ${blogs.length} posts` });
+    res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+    res.setHeader('Content-Disposition', 'attachment; filename="nutragen-posts.csv"');
+    res.send(`﻿${lines.join('\r\n')}`);
+  } catch (err) {
+    next(err);
+  }
+});
+
+// --- Blog categories (Content Studio: Add Category / Category List) ---
+router.get('/blog-categories', requireRole('seo_editor'), async (_req, res, next) => {
+  try {
+    const categories = await db.blogCategories.find({}, { sort: { name: 1 } });
+    const blogs = await db.blogs.find({});
+    const counts = new Map();
+    blogs.forEach((b) => counts.set(b.category, (counts.get(b.category) || 0) + 1));
+    res.json({ categories: categories.map((c) => ({ ...c, postCount: counts.get(c.name) || 0 })) });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.post('/blog-categories', requireRole('seo_editor'), async (req, res, next) => {
+  try {
+    const parsed = blogCategorySchema.safeParse(req.body);
+    if (!parsed.success) {
+      return res.status(400).json({ error: parsed.error.issues[0]?.message || 'Invalid category name' });
+    }
+    const name = parsed.data.name;
+    const slug = slugify(name);
+    const dup = await db.blogCategories.findOne({ name });
+    if (dup) return res.status(409).json({ error: 'A category with this name already exists' });
+    const created = await db.blogCategories.create({ name, slug });
+    await recordAudit(req, { action: 'CREATE_BLOG_CATEGORY', resource: 'BlogCategory', resourceId: created._id, details: `Created category "${name}"` });
+    res.status(201).json({ category: created });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.delete('/blog-categories/:id', requireRole('seo_editor'), async (req, res, next) => {
+  try {
+    const category = await db.blogCategories.findById(req.params.id);
+    if (!category) return res.status(404).json({ error: 'Category not found' });
+    const inUse = await db.blogs.findOne({ category: category.name });
+    if (inUse) return res.status(409).json({ error: 'Move or delete posts in this category first' });
+    await db.blogCategories.deleteById(req.params.id);
+    await recordAudit(req, { action: 'DELETE_BLOG_CATEGORY', resource: 'BlogCategory', resourceId: req.params.id, details: `Deleted category "${category.name}"` });
     res.json({ ok: true });
   } catch (err) {
     next(err);
@@ -1224,6 +1303,32 @@ router.delete('/users/:id', requireRole('super_admin'), async (req, res, next) =
       resource: 'AdminUser',
       resourceId: req.params.id,
       details: `Removed team member ${deleted.email}`,
+    });
+    res.json({ ok: true });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// --- Retail Orders (read + delete for test-data cleanup; full order management is tracked separately) ---
+router.get('/orders', requireRole('super_admin', 'export_sales'), async (_req, res, next) => {
+  try {
+    const orders = await db.orders.find({}, { sort: { createdAt: -1 } });
+    res.json({ orders });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.delete('/orders/:id', requireRole('super_admin'), async (req, res, next) => {
+  try {
+    const deleted = await db.orders.deleteById(req.params.id);
+    if (!deleted) return res.status(404).json({ error: 'Order not found' });
+    await recordAudit(req, {
+      action: 'DELETE_ORDER',
+      resource: 'Order',
+      resourceId: req.params.id,
+      details: `Removed order ${deleted.orderCode}`,
     });
     res.json({ ok: true });
   } catch (err) {

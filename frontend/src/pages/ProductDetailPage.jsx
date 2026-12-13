@@ -21,6 +21,7 @@ import SeoHead from '../components/SeoHead';
 import SmartImage from '../components/SmartImage';
 import SupplementFactsWidget from '../components/SupplementFactsWidget';
 import Footer from '../components/Footer';
+import RetailBuyBox from '../components/RetailBuyBox';
 
 export default function ProductDetailPage() {
   const { slug } = useParams();
@@ -68,6 +69,15 @@ export default function ProductDetailPage() {
           '@type': 'Brand',
           name: 'NutraGen Agro Tech Private Limited',
         },
+        areaServed: [
+          'India',
+          'United States',
+          'United Kingdom',
+          'European Union',
+          'United Arab Emirates',
+          'Africa',
+          'Asia-Pacific',
+        ],
         ...(product.needsReview ? {} : { offers: {
           '@type': 'Offer',
           priceCurrency: 'INR',
@@ -331,6 +341,8 @@ export default function ProductDetailPage() {
                 ))}
               </div>
             </div>
+
+            <RetailBuyBox product={product} />
           </div>
         </div>
       </section>

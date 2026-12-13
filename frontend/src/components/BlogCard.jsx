@@ -20,6 +20,11 @@ export default function BlogCard({ blog }) {
         <span className="absolute left-4 top-4 rounded-full bg-forest/90 px-3 py-1 text-[11px] font-bold text-white backdrop-blur-sm">
           {blog.category}
         </span>
+        {blog.type === 'Article' && (
+          <span className="absolute right-4 top-4 rounded-full bg-harvest px-3 py-1 text-[11px] font-extrabold text-forest-dark backdrop-blur-sm">
+            Article
+          </span>
+        )}
       </Link>
 
       <div className="flex flex-1 flex-col p-6">

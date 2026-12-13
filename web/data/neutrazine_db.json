@@ -1,0 +1,3509 @@
+{
+  "products": [
+    {
+      "_id": "553f785c-0a23-41cc-8215-c360b156b386",
+      "name": "Moringa Capsules (60 Caps / Bulk OEM)",
+      "botanicalName": "Moringa oleifera",
+      "slug": "nutragen-moringa-capsules",
+      "category": "Superfoods",
+      "form": "Capsules",
+      "hsCode": "1211.90.29",
+      "activeCompounds": "500mg Pure Organic Moringa Leaf • Vegan HPMC Capsules",
+      "certifications": [
+        "100% Organic",
+        "Pure Natural",
+        "Lab Tested",
+        "USDA / EU Organic Ready"
+      ],
+      "applications": [
+        "Capsules & Tablets",
+        "Gummies & Functional Foods"
+      ],
+      "gradeOptions": [
+        {
+          "name": "60-Caps Retail Bottle (500mg HPMC)",
+          "multiplier": 1,
+          "potencyNote": "NutraGen Agro Ready Retail"
+        },
+        {
+          "name": "Bulk Unlabeled Capsules (10,000+ Caps)",
+          "multiplier": 0.85,
+          "potencyNote": "OEM Private Label Grade"
+        }
+      ],
+      "shortDescription": "NutraGen Agro flagship 60-count vegetarian Moringa capsules filled with 100% shade-dried organic Moringa leaf powder—zero binders or fillers.",
+      "description": "Manufactured at our Raipuria (Pali, Rajasthan) facility using pure shade-dried Moringa oleifera leaf powder encapsulated in 500mg vegan HPMC shells. Ideal for retail wellness distributors, pharmacies, and international private-label supplement brands.",
+      "image": "/images/moringa-capsules.webp",
+      "imageAlt": "NutraGen Agro Moringa Capsules 60 count bottle and organic superfoods",
+      "translations": {
+        "de": {
+          "name": "Bio-Moringa Kapseln (60 Stk. / Bulk OEM)",
+          "shortDescription": "Vegane 500mg HPMC Bio-Moringa Kapseln ohne Füllstoffe aus Pali, Rajasthan."
+        },
+        "es": {
+          "name": "Cápsulas de Moringa Orgánica (60 Caps / OEM)",
+          "shortDescription": "Cápsulas veganas HPMC de 500mg con polvo de hoja de Moringa pura 100% orgánica."
+        },
+        "ar": {
+          "name": "كبسولات المورينجا العضوية (60 كبسولة / جملة)",
+          "shortDescription": "كبسولات نباتية نقية 500 ملغ من أوراق المورينجا العضوية المجففة بالظل بدون إضافات."
+        }
+      },
+      "shelfLife": "24 Months",
+      "moqKg": 25,
+      "pricePerKg": 780,
+      "moisturePercent": "< 4.5%",
+      "meshOrSize": "500mg Veg HPMC Capsule (60 Caps/Bottle)",
+      "rehydrationRatio": "1 : 8 (100g = 800g Fresh Leaves)",
+      "freshEquivalentFactor": 8,
+      "waterPer100gMl": 420,
+      "servingsPer100g": 30,
+      "origin": "Raipuria, Pali, Rajasthan & Contract Organic Farms, India",
+      "uses": [
+        "Daily Multivitamin & Energy",
+        "Pharmacy & Wellness Retail",
+        "International Private Label",
+        "Post-Natal & Iron Support"
+      ],
+      "packagingOptions": [
+        "200g",
+        "500g",
+        "1kg",
+        "5kg",
+        "25kg Bulk"
+      ],
+      "inStock": true,
+      "featured": true,
+      "metaTitle": "NutraGen Organic Moringa Capsules Bulk & OEM | NutraGen Agro Tech",
+      "metaDescription": "100% pure organic Moringa oleifera 500mg vegan capsules (60 count & bulk OEM). Lab tested, zero fillers, manufactured in Pali, Rajasthan.",
+      "createdAt": "2026-12-03T13:29:28.723Z",
+      "updatedAt": "2026-12-03T13:29:28.723Z"
+    },
+    {
+      "_id": "b04c351c-4ea4-43b0-9d95-eb769a5f8ade",
+      "name": "Organic Moringa Leaf Powder",
+      "botanicalName": "Moringa oleifera",
+      "slug": "organic-moringa-leaf-powder",
+      "category": "Superfoods",
+      "form": "Powder",
+      "hsCode": "1211.90.29",
+      "activeCompounds": "27% Plant Protein • Rich Chlorophyll & Polyphenols",
+      "certifications": [
+        "100% Organic",
+        "USDA Organic",
+        "EU Organic",
+        "Lab Tested"
+      ],
+      "applications": [
+        "Greens & Smoothies",
+        "Capsules & Tablets",
+        "Gummies & Functional Foods"
+      ],
+      "gradeOptions": [
+        {
+          "name": "Raw Shade-Dried 100-Mesh Powder",
+          "multiplier": 1,
+          "potencyNote": "27% Plant Protein"
+        },
+        {
+          "name": "Moringa 10:1 Water Extract",
+          "multiplier": 2.2,
+          "potencyNote": "10:1 Concentrated Polyphenols"
+        },
+        {
+          "name": "Tea-Bag Cut (TBC 2–4mm)",
+          "multiplier": 1.08,
+          "potencyNote": "Whole Leaf Infusion Cut"
+        }
+      ],
+      "shortDescription": "Vibrant emerald-green shade-dried NutraGen Agro Moringa leaf powder (200g retail pouch to 25kg bulk export liners).",
+      "description": "Harvested from pesticide-free regenerative farms and processed at our Raipuria, Pali unit. Triple-washed, shade-dehydrated below 42°C, and cryo-milled to preserve chlorophyll, amino acids, calcium, and iron. EtO-free and screened for heavy metals.",
+      "image": "/images/moringa-powder.webp",
+      "imageAlt": "Vibrant green Organic Moringa Leaf Powder by NutraGen Agro",
+      "translations": {
+        "de": {
+          "name": "Bio-Moringa Blattpulver (100 Mesh)",
+          "shortDescription": "Smaragdgrünes, schonend schattengetrocknetes Bio-Moringapulver für Superfood-Marken."
+        },
+        "es": {
+          "name": "Polvo de Hoja de Moringa Orgánica",
+          "shortDescription": "Polvo verde esmeralda secado a la sombra a <42°C, malla 100 para exportación."
+        },
+        "ar": {
+          "name": "مسحوق أوراق المورينجا العضوية",
+          "shortDescription": "مسحوق مورينجا أخضر زاهٍ مجفف في الظل بدرجة حرارة منخفضة ومختبر مخبرياً."
+        }
+      },
+      "shelfLife": "24 Months",
+      "moqKg": 50,
+      "pricePerKg": 520,
+      "moisturePercent": "< 4.8%",
+      "meshOrSize": "100–120 Mesh Micro-Fine",
+      "rehydrationRatio": "1 : 8 (100g = 800g Fresh Leaves)",
+      "freshEquivalentFactor": 8,
+      "waterPer100gMl": 420,
+      "servingsPer100g": 33,
+      "origin": "Pali, Rajasthan & Tamil Nadu Organic Clusters, India",
+      "uses": [
+        "Green Superfood Blends",
+        "Capsules & Tablets",
+        "Matcha-Style Functional Lattes",
+        "Protein Bars & Smoothies"
+      ],
+      "packagingOptions": [
+        "200g",
+        "500g",
+        "1kg",
+        "5kg",
+        "25kg Bulk"
+      ],
+      "inStock": true,
+      "featured": true,
+      "metaTitle": "Organic Moringa Leaf Powder Bulk Exporter India | NutraGen Agro",
+      "metaDescription": "USDA & EU Organic certified Moringa oleifera leaf powder in 200g pouches and 25kg bulk packs. Shade-dried, 100-mesh, heavy-metal tested.",
+      "createdAt": "2026-12-03T13:29:28.725Z",
+      "updatedAt": "2026-12-03T13:29:28.725Z"
+    },
+    {
+      "_id": "20ca9239-b7de-402a-88d2-cd1c5e700df2",
+      "name": "Organic Ashwagandha Powder",
+      "botanicalName": "Withania somnifera",
+      "slug": "organic-ashwagandha-root-powder",
+      "category": "Organic Botanicals",
+      "form": "Powder",
+      "hsCode": "1211.90.49",
+      "activeCompounds": "Standardized > 2.5% Withanolides (HPLC Tested)",
+      "certifications": [
+        "100% Organic",
+        "USDA Organic",
+        "EU Organic",
+        "Lab Tested"
+      ],
+      "applications": [
+        "Capsules & Tablets",
+        "Gummies & Functional Foods",
+        "Herbal Teas"
+      ],
+      "gradeOptions": [
+        {
+          "name": "Pure Nagori Root Powder (2.5% Withanolides)",
+          "multiplier": 1,
+          "potencyNote": "Leaf-Free Whole Root"
+        },
+        {
+          "name": "Standardized 5% Withanolides Extract",
+          "multiplier": 2.5,
+          "potencyNote": "HPLC 5% Withanolides"
+        },
+        {
+          "name": "Root Tea-Bag Cut (TBC)",
+          "multiplier": 1.06,
+          "potencyNote": "Decoction & Tea Grade"
+        }
+      ],
+      "shortDescription": "Nagori-grade organic Ashwagandha root powder (leaf-free) in 200g stand-up pouches and 25kg export drums.",
+      "description": "Cultivated in Rajasthan and Madhya Pradesh without synthetic inputs. Strictly 100% pure peeled root (zero leaf adulteration), steam-sterilized (EtO-free), and HPLC-verified for natural Withanolides for US, EU, and GCC nutraceutical brands.",
+      "image": "/images/ashwagandha-powder.webp",
+      "imageAlt": "Pure Organic Ashwagandha Root Powder by NutraGen Agro",
+      "translations": {
+        "de": {
+          "name": "Bio-Ashwagandha Wurzelpulver (>2,5% Withanolide)",
+          "shortDescription": "Reines Nagori-Wurzelpulver ohne Blattbeimischung, dampfsterilisiert (EtO-frei)."
+        },
+        "es": {
+          "name": "Polvo de Raíz de Ashwagandha Orgánica",
+          "shortDescription": "Raíz pura Nagori sin hojas, estandarizada por HPLC (>2.5% Withanólidos)."
+        },
+        "ar": {
+          "name": "مسحوق جذور الأشواغاندا العضوية",
+          "shortDescription": "جذور نقية 100% خالية من الأوراق ومعقمة بالبخار ومعتمدة للتصدير العالمي."
+        }
+      },
+      "shelfLife": "24 Months",
+      "moqKg": 50,
+      "pricePerKg": 680,
+      "moisturePercent": "< 5.0%",
+      "meshOrSize": "80–100 Mesh Ultra-Fine",
+      "rehydrationRatio": "1 : 5 (100g = 500g Fresh Root)",
+      "freshEquivalentFactor": 5,
+      "waterPer100gMl": 350,
+      "servingsPer100g": 35,
+      "origin": "Rajasthan & Neemuch Organic Belt, India",
+      "uses": [
+        "Stress & Sleep Supplements",
+        "Adaptogenic Coffee & Moon Milk",
+        "Sports Recovery Formulas",
+        "Ayurvedic Capsules & Gummies"
+      ],
+      "packagingOptions": [
+        "200g",
+        "500g",
+        "1kg",
+        "5kg",
+        "25kg Bulk"
+      ],
+      "inStock": true,
+      "featured": true,
+      "metaTitle": "Organic Ashwagandha Root Powder Bulk Supplier | NutraGen Agro",
+      "metaDescription": "Export-grade USDA & EU Organic Withania somnifera root powder. Leaf-free Nagori cultivar with HPLC COA for nutraceutical brands.",
+      "createdAt": "2026-12-03T13:29:28.727Z",
+      "updatedAt": "2026-12-03T13:29:28.727Z"
+    },
+    {
+      "_id": "9fc3dad0-2dc4-49e7-9c75-f1fe00bec801",
+      "name": "Organic Safed Musli Powder",
+      "botanicalName": "Chlorophytum borivilianum",
+      "slug": "organic-safed-musli-powder",
+      "category": "Organic Botanicals",
+      "form": "Powder",
+      "hsCode": "1211.90.99",
+      "activeCompounds": "38%–42% Natural Saponins • Rich Polysaccharides",
+      "certifications": [
+        "100% Organic",
+        "Pure Natural",
+        "Lab Tested",
+        "NPOP Ready"
+      ],
+      "applications": [
+        "Capsules & Tablets",
+        "Gummies & Functional Foods",
+        "Herbal Teas"
+      ],
+      "gradeOptions": [
+        {
+          "name": "Pure Peeled Root 100-Mesh Powder",
+          "multiplier": 1,
+          "potencyNote": "38%+ Natural Saponins"
+        },
+        {
+          "name": "Standardized 40% Saponins Extract",
+          "multiplier": 2.8,
+          "potencyNote": "Concentrated Supplement Grade"
+        }
+      ],
+      "shortDescription": "Premium white peeled organic Safed Musli (Chlorophytum borivilianum) root powder prized for vitality, stamina, and sports nutrition.",
+      "description": "Cultivated in Rajasthan and Madhya Pradesh, hand-peeled, gently low-temperature dehydrated, and cool-milled into creamy-white 100-mesh powder. High in natural steroidal saponins for global men’s health, adaptogenic protein blends, and Ayurvedic formulations.",
+      "image": "/images/safed-musli-powder.webp",
+      "imageAlt": "Pure Organic Safed Musli Powder by NutraGen Agro",
+      "translations": {
+        "de": {
+          "name": "Bio-Safed Musli Wurzelpulver (38%+ Saponine)",
+          "shortDescription": "Geschältes weißes Chlorophytum borivilianum Wurzelpulver für Vitalität & Sport."
+        },
+        "es": {
+          "name": "Polvo de Safed Musli Orgánico (38%+ Saponinas)",
+          "shortDescription": "Raíz blanca pelada de Chlorophytum borivilianum rica en saponinas naturales."
+        },
+        "ar": {
+          "name": "مسحوق السفيد موسلي العضوي النقي",
+          "shortDescription": "جذور بيضاء مقشرة غنية بالسابونين الطبيعي لدعم الطاقة والحيوية."
+        }
+      },
+      "shelfLife": "24 Months",
+      "moqKg": 25,
+      "pricePerKg": 1450,
+      "moisturePercent": "< 4.8%",
+      "meshOrSize": "80–100 Mesh Creamy White Powder",
+      "rehydrationRatio": "1 : 5 (100g = 500g Fresh Tuber)",
+      "freshEquivalentFactor": 5,
+      "waterPer100gMl": 340,
+      "servingsPer100g": 33,
+      "origin": "Pali & Udaipur Organic Belt, Rajasthan, India",
+      "uses": [
+        "Vitality & Sports Recovery",
+        "Adaptogenic Milk & Protein Mixes",
+        "Ayurvedic Capsules",
+        "Global Nutraceutical Exports"
+      ],
+      "packagingOptions": [
+        "200g",
+        "500g",
+        "1kg",
+        "5kg",
+        "25kg Bulk"
+      ],
+      "inStock": true,
+      "featured": true,
+      "metaTitle": "Organic Safed Musli Powder Bulk Exporter India | NutraGen Agro",
+      "metaDescription": "100% pure peeled Chlorophytum borivilianum Safed Musli root powder rich in saponins. Available in 200g retail pouches & 25kg bulk.",
+      "createdAt": "2026-12-03T13:29:28.729Z",
+      "updatedAt": "2026-12-03T13:29:28.729Z"
+    },
+    {
+      "_id": "1c622036-7b23-449f-91f0-9b8034bd952a",
+      "name": "Organic Lakadong Turmeric Powder",
+      "botanicalName": "Curcuma longa",
+      "slug": "organic-turmeric-curcumin-powder",
+      "category": "Organic Botanicals",
+      "form": "Powder",
+      "hsCode": "0910.30.30",
+      "activeCompounds": "5.0% – 6.2% Natural Curcuminoids",
+      "certifications": [
+        "USDA Organic",
+        "EU Organic",
+        "Spices Board Certified",
+        "Lead-Free COA"
+      ],
+      "applications": [
+        "Capsules & Tablets",
+        "Gummies & Functional Foods",
+        "Clean-Label Culinary"
+      ],
+      "gradeOptions": [
+        {
+          "name": "Lakadong Whole Root (5%+ Curcumin)",
+          "multiplier": 1,
+          "potencyNote": "5.0–6.2% Natural Curcumin"
+        },
+        {
+          "name": "Curcuminoid 95% Standardized Extract",
+          "multiplier": 3.4,
+          "potencyNote": "95% HPLC Curcuminoids"
+        }
+      ],
+      "shortDescription": "High-curcumin (5%+) organic turmeric root powder with deep golden hue for golden lattes, capsules, and clean-label foods.",
+      "description": "Sourced from single-origin organic farms, gently boiled, low-temperature dehydrated, and cool-ground to protect volatile turmerone oils and high curcumin concentration. Screened for lead chromate and aflatoxins.",
+      "image": "https://images.unsplash.com/photo-1559203206-dc1d3857ec33?auto=format&fit=crop&w=640&fm=webp&q=72",
+      "imageAlt": "High-curcumin Organic Lakadong Turmeric Powder",
+      "shelfLife": "24 Months",
+      "moqKg": 50,
+      "pricePerKg": 440,
+      "moisturePercent": "< 5.0%",
+      "meshOrSize": "80 Mesh Fine Powder",
+      "rehydrationRatio": "1 : 6 (100g = 600g Fresh Rhizome)",
+      "freshEquivalentFactor": 6,
+      "waterPer100gMl": 360,
+      "servingsPer100g": 30,
+      "origin": "Jaintia Hills & Erode Organic Farms, India",
+      "uses": [
+        "Joint-Health Nutraceuticals",
+        "Golden Milk & Wellness Shots",
+        "Organic Spice Blends",
+        "Natural Yellow Food Colorant"
+      ],
+      "packagingOptions": [
+        "200g",
+        "500g",
+        "1kg",
+        "5kg",
+        "25kg Bulk"
+      ],
+      "inStock": true,
+      "featured": false,
+      "metaTitle": "High-Curcumin Organic Turmeric Powder Exporter | NutraGen Agro Tech",
+      "metaDescription": "Bulk 5%+ curcumin organic Lakadong & Erode turmeric powder. Lead-free, EtO-free, USDA & EU Organic certified.",
+      "createdAt": "2026-12-03T13:29:28.731Z",
+      "updatedAt": "2026-12-03T13:29:28.731Z"
+    },
+    {
+      "_id": "ed74a6aa-acf3-4e22-9e13-a9a68f6ba498",
+      "name": "Organic Tulsi (Holy Basil) Powder",
+      "botanicalName": "Ocimum sanctum",
+      "slug": "organic-tulsi-holy-basil-powder",
+      "category": "Organic Botanicals",
+      "form": "Powder",
+      "hsCode": "1211.90.29",
+      "activeCompounds": "Rich Ursolic Acid & Eugenol Essential Oils",
+      "certifications": [
+        "USDA Organic",
+        "EU Organic",
+        "NPOP"
+      ],
+      "applications": [
+        "Herbal Teas",
+        "Capsules & Tablets",
+        "Gummies & Functional Foods"
+      ],
+      "gradeOptions": [
+        {
+          "name": "Rama & Krishna Leaf 80-Mesh Powder",
+          "multiplier": 1,
+          "potencyNote": "Whole Leaf Aromatics"
+        },
+        {
+          "name": "Tea-Bag Cut (TBC 1–3mm)",
+          "multiplier": 1.05,
+          "potencyNote": "Zero Dust Infusion Cut"
+        },
+        {
+          "name": "Tulsi 2.5% Ursolic Acid Extract",
+          "multiplier": 2.3,
+          "potencyNote": "Standardized Extract"
+        }
+      ],
+      "shortDescription": "Aromatic Rama & Krishna organic Tulsi leaf powder crafted for immunity teas, herbal infusions, and respiratory blends.",
+      "description": "Whole organic Holy Basil leaves gently air-dried at low temperatures to preserve delicate clove-like eugenol aroma and antioxidant rosmarinic acid. Available in both fine 80-mesh powder and tea-bag cut (TBC).",
+      "image": "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=640&fm=webp&q=72",
+      "imageAlt": "Organic Tulsi Holy Basil leaf powder for herbal teas and supplements",
+      "shelfLife": "18 Months",
+      "moqKg": 25,
+      "pricePerKg": 490,
+      "moisturePercent": "< 4.8%",
+      "meshOrSize": "80 Mesh / Tea-Bag Cut",
+      "rehydrationRatio": "1 : 7 (100g = 700g Fresh Leaves)",
+      "freshEquivalentFactor": 7,
+      "waterPer100gMl": 400,
+      "servingsPer100g": 40,
+      "origin": "Rajasthan & UP Organic Farms, India",
+      "uses": [
+        "Immunity Herbal Teas",
+        "Adaptogen Drink Mixes",
+        "Ayurvedic Formulations",
+        "Botanical Skincare Masks"
+      ],
+      "packagingOptions": [
+        "200g",
+        "500g",
+        "1kg",
+        "5kg",
+        "25kg Bulk"
+      ],
+      "inStock": true,
+      "featured": false,
+      "metaTitle": "Organic Tulsi Holy Basil Powder Bulk | NutraGen Agro Tech",
+      "metaDescription": "Export-grade organic Ocimum sanctum Tulsi leaf powder and tea-bag cut for global herbal tea and wellness brands.",
+      "createdAt": "2026-12-03T13:29:28.732Z",
+      "updatedAt": "2026-12-03T13:29:28.732Z"
+    },
+    {
+      "_id": "1f209e4c-ae67-4193-83f1-ff1afd3effed",
+      "name": "Organic Amla (Gooseberry) Powder",
+      "botanicalName": "Phyllanthus emblica",
+      "slug": "organic-amla-gooseberry-powder",
+      "category": "Fruits",
+      "form": "Powder",
+      "hsCode": "0813.40.90",
+      "activeCompounds": "High Natural Vitamin C & Tannins",
+      "certifications": [
+        "USDA Organic",
+        "EU Organic",
+        "NPOP"
+      ],
+      "applications": [
+        "Capsules & Tablets",
+        "Greens & Smoothies",
+        "Gummies & Functional Foods"
+      ],
+      "gradeOptions": [
+        {
+          "name": "Cold-Dried Whole Fruit Powder",
+          "multiplier": 1,
+          "potencyNote": "Natural Vitamin C Matrix"
+        },
+        {
+          "name": "Amla 40% Tannins Extract",
+          "multiplier": 2.1,
+          "potencyNote": "Standardized Antioxidant Extract"
+        }
+      ],
+      "shortDescription": "Desi organic Indian Gooseberry powder cold-dehydrated to lock in natural Vitamin C and antioxidants.",
+      "description": "Deseeded and cold-dehydrated Pratapgarh wild-crafted and organic Amla fruits milled into a tangy, bioavailable powder. Widely formulated into immunity effervescents, hair-care nutraceuticals, and functional juice shots.",
+      "image": "https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=640&fm=webp&q=72",
+      "imageAlt": "Organic Amla Indian Gooseberry powder rich in Vitamin C",
+      "shelfLife": "18 Months",
+      "moqKg": 50,
+      "pricePerKg": 360,
+      "moisturePercent": "< 4.6%",
+      "meshOrSize": "80–100 Mesh Fine Powder",
+      "rehydrationRatio": "1 : 6 (100g = 600g Fresh Fruit)",
+      "freshEquivalentFactor": 6,
+      "waterPer100gMl": 340,
+      "servingsPer100g": 25,
+      "origin": "Pratapgarh & Rajasthan Organic Orchards, India",
+      "uses": [
+        "Natural Vitamin C Supplements",
+        "Triphala & Gut-Health Blends",
+        "Clean-Label Hair & Skin Formulas",
+        "Organic Juice Concentrates"
+      ],
+      "packagingOptions": [
+        "200g",
+        "500g",
+        "1kg",
+        "5kg",
+        "25kg Bulk"
+      ],
+      "inStock": true,
+      "featured": false,
+      "metaTitle": "Organic Amla Powder Bulk Exporter India | NutraGen Agro Tech",
+      "metaDescription": "Cold-dehydrated USDA & EU Organic Amla fruit powder high in natural Vitamin C for supplements and herbal cosmetics.",
+      "createdAt": "2026-12-03T13:29:28.734Z",
+      "updatedAt": "2026-12-03T13:29:28.734Z"
+    },
+    {
+      "_id": "6ff48e1b-5884-4300-b67b-9f51c2fe749d",
+      "name": "Organic Wheatgrass Powder",
+      "botanicalName": "Triticum aestivum",
+      "slug": "organic-wheatgrass-powder",
+      "category": "Superfoods",
+      "form": "Powder",
+      "hsCode": "1214.90.00",
+      "activeCompounds": "70%+ Natural Chlorophyll & Active Enzymes",
+      "certifications": [
+        "USDA Organic",
+        "EU Organic",
+        "Gluten-Free Harvested"
+      ],
+      "applications": [
+        "Greens & Smoothies",
+        "Capsules & Tablets",
+        "Gummies & Functional Foods"
+      ],
+      "gradeOptions": [
+        {
+          "name": "Whole Shoot Cold-Dried 120-Mesh",
+          "multiplier": 1,
+          "potencyNote": "70%+ Chlorophyll"
+        },
+        {
+          "name": "Wheatgrass Juice Spray-Dried Powder",
+          "multiplier": 2.6,
+          "potencyNote": "100% Cold Water Soluble"
+        }
+      ],
+      "shortDescription": "Young-harvested 7-day organic Wheatgrass powder cold-dried to preserve vivid green chlorophyll and alkalizing enzymes.",
+      "description": "Grown in mineral-dense organic soils and harvested prior to jointing stage (100% gluten-free shoot). Gently dehydrated below 40°C and micro-milled for effortless dissolution in cold water smoothies and green detox shots.",
+      "image": "https://images.unsplash.com/photo-1557844352-761f2565b576?auto=format&fit=crop&w=640&fm=webp&q=72",
+      "imageAlt": "Vibrant green Organic Wheatgrass superfood powder",
+      "shelfLife": "18 Months",
+      "moqKg": 25,
+      "pricePerKg": 620,
+      "moisturePercent": "< 4.5%",
+      "meshOrSize": "120 Mesh Cold-Soluble",
+      "rehydrationRatio": "1 : 10 (100g = 1000g Fresh Grass)",
+      "freshEquivalentFactor": 10,
+      "waterPer100gMl": 500,
+      "servingsPer100g": 33,
+      "origin": "Pali & Ahmedabad Controlled Organic Clusters, India",
+      "uses": [
+        "Daily Greens Drink Mixes",
+        "Alkalizing Detox Shots",
+        "Vegan Smoothie Boosters",
+        "Nutraceutical Sachets"
+      ],
+      "packagingOptions": [
+        "200g",
+        "500g",
+        "1kg",
+        "5kg",
+        "25kg Bulk"
+      ],
+      "inStock": true,
+      "featured": false,
+      "metaTitle": "Organic Wheatgrass Powder Bulk Manufacturer | NutraGen Agro Tech",
+      "metaDescription": "Cold-dried 120-mesh organic wheatgrass powder harvested before jointing stage. Vibrant chlorophyll for global greens brands.",
+      "createdAt": "2026-12-03T13:29:28.735Z",
+      "updatedAt": "2026-12-03T13:29:28.735Z"
+    },
+    {
+      "_id": "e5479891-5d9d-4602-8561-3ecdef95d94e",
+      "name": "Organic Beetroot Powder",
+      "botanicalName": "Beta vulgaris",
+      "slug": "organic-beetroot-powder",
+      "category": "Superfoods",
+      "form": "Powder",
+      "hsCode": "0712.90.90",
+      "activeCompounds": "Natural Betalains & Dietary Nitrates",
+      "certifications": [
+        "USDA Organic",
+        "EU Organic",
+        "Non-GMO"
+      ],
+      "applications": [
+        "Greens & Smoothies",
+        "Gummies & Functional Foods",
+        "Clean-Label Culinary"
+      ],
+      "gradeOptions": [
+        {
+          "name": "Low-Heat 100-Mesh Beet Powder",
+          "multiplier": 1,
+          "potencyNote": "Natural Dietary Nitrates"
+        },
+        {
+          "name": "Standardized 2% Nitrate Sports Grade",
+          "multiplier": 1.9,
+          "potencyNote": "Pre-Workout Formula Grade"
+        }
+      ],
+      "shortDescription": "Deep crimson organic beetroot powder prized by sports nutrition, pre-workout, and clean-label food brands.",
+      "description": "Low-heat dehydrated organic beetroots milled to preserve vivid betalain pigments and endurance-supporting dietary nitrates. Dissolves smoothly in hydration drinks, plant-based meats, and artisan bakery.",
+      "image": "https://images.unsplash.com/photo-1559203206-dc1d3857ec33?auto=format&fit=crop&w=640&fm=webp&q=72",
+      "imageAlt": "Deep crimson Organic Beetroot superfood powder",
+      "shelfLife": "18 Months",
+      "moqKg": 25,
+      "pricePerKg": 410,
+      "moisturePercent": "< 4.5%",
+      "meshOrSize": "100 Mesh Ultra-Fine",
+      "rehydrationRatio": "1 : 8 (100g = 800g Fresh Beet)",
+      "freshEquivalentFactor": 8,
+      "waterPer100gMl": 400,
+      "servingsPer100g": 20,
+      "origin": "Gujarat & Rajasthan Organic Farms, India",
+      "uses": [
+        "Pre-Workout Nitrate Formulas",
+        "Clean-Label Red Colorant",
+        "Superfood Lattes & Smoothies",
+        "Plant-Based Meat Color"
+      ],
+      "packagingOptions": [
+        "200g",
+        "500g",
+        "1kg",
+        "5kg",
+        "25kg Bulk"
+      ],
+      "inStock": true,
+      "featured": false,
+      "metaTitle": "Organic Beetroot Powder Bulk Supplier | NutraGen Agro Tech",
+      "metaDescription": "Nitrate-rich USDA & EU Organic beetroot powder for sports nutrition, clean-label coloring, and functional beverages.",
+      "createdAt": "2026-12-03T13:29:28.737Z",
+      "updatedAt": "2026-12-03T13:29:28.737Z"
+    },
+    {
+      "_id": "13f750c5-66bf-4d2e-a5a8-e0a24a54f8c9",
+      "name": "Organic Ginger Root Powder",
+      "botanicalName": "Zingiber officinale",
+      "slug": "organic-ginger-root-powder",
+      "category": "Organic Botanicals",
+      "form": "Powder",
+      "hsCode": "0910.12.10",
+      "activeCompounds": "High Gingerol & Shogaol Bio-Actives",
+      "certifications": [
+        "USDA Organic",
+        "EU Organic",
+        "Spices Board"
+      ],
+      "applications": [
+        "Herbal Teas",
+        "Capsules & Tablets",
+        "Clean-Label Culinary"
+      ],
+      "gradeOptions": [
+        {
+          "name": "Wayanad 100-Mesh Root Powder",
+          "multiplier": 1,
+          "potencyNote": "High Natural Gingerols"
+        },
+        {
+          "name": "Ginger 5% Gingerols Extract",
+          "multiplier": 2.7,
+          "potencyNote": "Standardized Extract"
+        }
+      ],
+      "shortDescription": "Zesty, high-gingerol organic ginger root powder with zero fibrous residue for digestive supplements and chai blends.",
+      "description": "Cultivated in Indian organic belts, peeled, low-temp dried, and fine-sieved. Delivers potent warming zest for digestive health capsules, kombucha/tea premixes, and organic spice blends.",
+      "image": "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=640&fm=webp&q=72",
+      "imageAlt": "Pure Organic Ginger Root Powder for teas and digestive supplements",
+      "shelfLife": "18 Months",
+      "moqKg": 50,
+      "pricePerKg": 450,
+      "moisturePercent": "< 5.0%",
+      "meshOrSize": "80–100 Mesh Fine Powder",
+      "rehydrationRatio": "1 : 7 (100g = 700g Fresh Ginger)",
+      "freshEquivalentFactor": 7,
+      "waterPer100gMl": 360,
+      "servingsPer100g": 28,
+      "origin": "Wayanad & Rajasthan Organic Spice Clusters, India",
+      "uses": [
+        "Digestive Health Supplements",
+        "Organic Masala Chai Premixes",
+        "Ginger Shots & Kombucha",
+        "Bakery & Confectionery"
+      ],
+      "packagingOptions": [
+        "200g",
+        "500g",
+        "1kg",
+        "5kg",
+        "25kg Bulk"
+      ],
+      "inStock": true,
+      "featured": false,
+      "metaTitle": "Organic Ginger Powder Bulk Exporter | NutraGen Agro Tech",
+      "metaDescription": "High-gingerol USDA & EU Organic ginger root powder. EtO-free for teas, nutraceuticals, and organic foods.",
+      "createdAt": "2026-12-03T13:29:28.739Z",
+      "updatedAt": "2026-12-03T13:29:28.739Z"
+    },
+    {
+      "_id": "65804021-f7f9-42e8-858c-ec9f0767e59f",
+      "name": "Organic Spinach Leaf Powder",
+      "botanicalName": "Spinacia oleracea",
+      "slug": "organic-spinach-leaf-powder",
+      "category": "Vegetables",
+      "form": "Powder",
+      "hsCode": "0712.90.90",
+      "activeCompounds": "Natural Iron, Folate & Lutein",
+      "certifications": [
+        "USDA Organic",
+        "EU Organic",
+        "Heavy Metal Screened"
+      ],
+      "applications": [
+        "Greens & Smoothies",
+        "Clean-Label Culinary"
+      ],
+      "gradeOptions": [
+        {
+          "name": "100–120 Mesh Leaf Powder",
+          "multiplier": 1,
+          "potencyNote": "Whole Leaf Chlorophyll"
+        }
+      ],
+      "shortDescription": "Chlorophyll-rich emerald organic spinach powder for green pasta, baby food, soups, and greens blends.",
+      "description": "Blanched and low-heat dehydrated tender organic spinach leaves milled into silky 100–120 mesh powder. Retains authentic leafy flavor and bright green color with zero synthetic dyes.",
+      "image": "https://images.unsplash.com/photo-1557844352-761f2565b576?auto=format&fit=crop&w=640&fm=webp&q=72",
+      "imageAlt": "Emerald green Organic Spinach Powder for pasta and nutrition",
+      "shelfLife": "15 Months",
+      "moqKg": 25,
+      "pricePerKg": 430,
+      "moisturePercent": "< 4.5%",
+      "meshOrSize": "100–120 Mesh Micro-Powder",
+      "rehydrationRatio": "1 : 11 (100g = 1100g Fresh Spinach)",
+      "freshEquivalentFactor": 11,
+      "waterPer100gMl": 520,
+      "servingsPer100g": 22,
+      "origin": "Gujarat & Rajasthan Organic Farms, India",
+      "uses": [
+        "Organic Green Pasta & Wraps",
+        "Infant Nutrition Purees",
+        "Superfood Greens Powders",
+        "Instant Soup Premixes"
+      ],
+      "packagingOptions": [
+        "200g",
+        "500g",
+        "1kg",
+        "5kg",
+        "25kg Bulk"
+      ],
+      "inStock": true,
+      "featured": false,
+      "metaTitle": "Organic Spinach Powder Bulk Supplier | NutraGen Agro Tech",
+      "metaDescription": "100% pure organic dehydrated spinach leaf powder with <4.5% moisture for green pasta, baby food & superfood blends.",
+      "createdAt": "2026-12-03T13:29:28.740Z",
+      "updatedAt": "2026-12-03T13:29:28.740Z"
+    },
+    {
+      "_id": "e590a831-89f6-4e3d-8353-fb3baf13faf6",
+      "name": "Organic Onion Flakes",
+      "botanicalName": "Allium cepa",
+      "slug": "organic-dehydrated-onion-flakes",
+      "category": "Vegetables",
+      "form": "Flakes",
+      "hsCode": "0712.20.00",
+      "activeCompounds": "Natural Quercetin & Sulfur Aromatics",
+      "certifications": [
+        "USDA Organic",
+        "EU Organic",
+        "Non-Irradiated"
+      ],
+      "applications": [
+        "Clean-Label Culinary"
+      ],
+      "gradeOptions": [
+        {
+          "name": "Kibbled Flakes (8–16 mm)",
+          "multiplier": 1,
+          "potencyNote": "1:10 Fresh Yield"
+        },
+        {
+          "name": "Chopped / Minced (1–3 mm)",
+          "multiplier": 1.04,
+          "potencyNote": "Fast-Soak Seasoning Cut"
+        }
+      ],
+      "shortDescription": "Crisp organic white & pink dehydrated onion flakes delivering 1:10 fresh equivalent yield with zero prep waste.",
+      "description": "Processed from Gujarat organic-certified onions via low-temperature air dehydration. Eliminates peeling loss and cold storage while delivering standardized flavor for organic meal kits, soups, and seasonings.",
+      "image": "https://images.unsplash.com/photo-1557844352-761f2565b576?auto=format&fit=crop&w=640&fm=webp&q=72",
+      "imageAlt": "Crisp Organic Dehydrated Onion Flakes for food manufacturers",
+      "shelfLife": "18 Months",
+      "moqKg": 50,
+      "pricePerKg": 280,
+      "moisturePercent": "< 4.5%",
+      "meshOrSize": "8–16 mm Kibbled Flakes",
+      "rehydrationRatio": "1 : 10 (100g = 1000g Fresh Onion)",
+      "freshEquivalentFactor": 10,
+      "waterPer100gMl": 480,
+      "servingsPer100g": 15,
+      "origin": "Mahuva, Gujarat Organic Farms, India",
+      "uses": [
+        "Organic Soup & Meal Kits",
+        "Clean-Label Seasoning Blends",
+        "HoReCa Central Kitchens",
+        "Organic Frozen Entrees"
+      ],
+      "packagingOptions": [
+        "200g",
+        "500g",
+        "1kg",
+        "5kg",
+        "25kg Bulk"
+      ],
+      "inStock": true,
+      "featured": false,
+      "metaTitle": "Organic Dehydrated Onion Flakes Exporter | NutraGen Agro Tech",
+      "metaDescription": "USDA & EU Organic dehydrated onion flakes with 1:10 yield and <4.5% moisture for global food brands.",
+      "createdAt": "2026-12-03T13:29:28.743Z",
+      "updatedAt": "2026-12-03T13:29:28.743Z"
+    },
+    {
+      "_id": "b980a1da-fd5c-4b5d-90f5-c1e4938b54f4",
+      "certifications": [
+        "100% Organic",
+        "Lab Tested",
+        "USDA / EU Organic Ready"
+      ],
+      "translations": {},
+      "freshEquivalentFactor": 6,
+      "waterPer100gMl": 350,
+      "servingsPer100g": 30,
+      "origin": "NPOP Certified Organic Farms, India",
+      "packagingOptions": [
+        "200g",
+        "500g",
+        "1kg",
+        "5kg",
+        "25kg Bulk"
+      ],
+      "inStock": true,
+      "featured": true,
+      "rehydrationRatio": "n/a (ingredient grade)",
+      "shelfLife": "24 Months",
+      "name": "Ashwagandha Root Extract (5% Withanolides)",
+      "botanicalName": "Withania somnifera",
+      "slug": "ashwagandha-root-extract-5-withanolides",
+      "category": "Herbal Extracts",
+      "form": "Extract",
+      "hsCode": "1302.19",
+      "activeCompounds": "Standardized to ≥ 5% Withanolides (HPLC)",
+      "applications": [
+        "Capsules & Tablets",
+        "Gummies & Functional Foods"
+      ],
+      "shortDescription": "Water-ethanol extract of Ashwagandha root standardized to 5% Withanolides for stress-support supplements.",
+      "description": "Prepared from cleaned Ashwagandha root, extracted with food-grade water and ethanol, concentrated and spray-dried to a free-flowing powder. Supplied with an HPLC assay for Withanolides on every lot.",
+      "image": "/images/ashwagandha-powder.webp",
+      "imageAlt": "Organic Ashwagandha root extract powder",
+      "moqKg": 25,
+      "pricePerKg": 4200,
+      "moisturePercent": "< 5%",
+      "meshOrSize": "80 Mesh",
+      "uses": [
+        "Stress & sleep support capsules",
+        "Sports nutrition",
+        "Ayurvedic formulations"
+      ],
+      "gradeOptions": [
+        {
+          "name": "Standard Export Grade",
+          "multiplier": 1,
+          "potencyNote": "Batch COA included"
+        },
+        {
+          "name": "Premium Organic Grade",
+          "multiplier": 1.18,
+          "potencyNote": "Tighter specification"
+        }
+      ],
+      "metaTitle": "Ashwagandha Root Extract (5% Withanolides) Bulk Exporter | NutraGen Agro Tech",
+      "metaDescription": "Water-ethanol extract of Ashwagandha root standardized to 5% Withanolides for stress-support supplements.",
+      "createdAt": "2026-12-03T16:51:14.590Z",
+      "updatedAt": "2026-12-03T17:41:20.052Z",
+      "needsReview": true
+    },
+    {
+      "_id": "76a4faa0-44da-497f-889b-e798f169f9f6",
+      "certifications": [
+        "100% Organic",
+        "Lab Tested",
+        "USDA / EU Organic Ready"
+      ],
+      "translations": {},
+      "freshEquivalentFactor": 6,
+      "waterPer100gMl": 350,
+      "servingsPer100g": 30,
+      "origin": "NPOP Certified Organic Farms, India",
+      "packagingOptions": [
+        "200g",
+        "500g",
+        "1kg",
+        "5kg",
+        "25kg Bulk"
+      ],
+      "inStock": true,
+      "featured": false,
+      "rehydrationRatio": "n/a (ingredient grade)",
+      "shelfLife": "24 Months",
+      "name": "Turmeric Curcumin Extract (95% Curcuminoids)",
+      "botanicalName": "Curcuma longa",
+      "slug": "turmeric-curcumin-extract-95",
+      "category": "Herbal Extracts",
+      "form": "Extract",
+      "hsCode": "3203.00",
+      "activeCompounds": "≥ 95% Total Curcuminoids (HPLC)",
+      "applications": [
+        "Capsules & Tablets",
+        "Gummies & Functional Foods"
+      ],
+      "shortDescription": "High-purity Curcumin extract standardized to 95% curcuminoids for joint and antioxidant formulations.",
+      "description": "Crystallized Curcumin extract from Curcuma longa rhizomes, standardized to 95% total curcuminoids by HPLC. Used in capsules, tablets and fortified foods; supplied with solvent-residue data.",
+      "image": "/images/nutragen-flyer.webp",
+      "imageAlt": "Organic Turmeric Curcumin extract",
+      "moqKg": 10,
+      "pricePerKg": 9800,
+      "moisturePercent": "< 3%",
+      "meshOrSize": "100 Mesh",
+      "uses": [
+        "Joint & inflammation-support capsules",
+        "Functional foods",
+        "Antioxidant blends"
+      ],
+      "gradeOptions": [
+        {
+          "name": "Standard Export Grade",
+          "multiplier": 1,
+          "potencyNote": "Batch COA included"
+        },
+        {
+          "name": "Premium Organic Grade",
+          "multiplier": 1.18,
+          "potencyNote": "Tighter specification"
+        }
+      ],
+      "metaTitle": "Turmeric Curcumin Extract (95% Curcuminoids) Bulk Exporter | NutraGen Agro Tech",
+      "metaDescription": "High-purity Curcumin extract standardized to 95% curcuminoids for joint and antioxidant formulations.",
+      "createdAt": "2026-12-03T16:51:14.594Z",
+      "updatedAt": "2026-12-03T17:41:20.054Z",
+      "needsReview": true
+    },
+    {
+      "_id": "c9150cf0-f3eb-4a81-af22-35338589dc2e",
+      "certifications": [
+        "100% Organic",
+        "Lab Tested",
+        "USDA / EU Organic Ready"
+      ],
+      "translations": {},
+      "freshEquivalentFactor": 6,
+      "waterPer100gMl": 350,
+      "servingsPer100g": 30,
+      "origin": "NPOP Certified Organic Farms, India",
+      "packagingOptions": [
+        "200g",
+        "500g",
+        "1kg",
+        "5kg",
+        "25kg Bulk"
+      ],
+      "inStock": true,
+      "featured": false,
+      "rehydrationRatio": "n/a (ingredient grade)",
+      "shelfLife": "24 Months",
+      "name": "Brahmi (Bacopa) Extract 20% Bacosides",
+      "botanicalName": "Bacopa monnieri",
+      "slug": "brahmi-bacopa-extract-20-bacosides",
+      "category": "Herbal Extracts",
+      "form": "Extract",
+      "hsCode": "1302.19",
+      "activeCompounds": "Standardized to ≥ 20% Bacosides (HPLC)",
+      "applications": [
+        "Capsules & Tablets"
+      ],
+      "shortDescription": "Standardized Bacopa monnieri extract (20% Bacosides) for cognitive-support supplement brands.",
+      "description": "Brahmi whole-herb extract standardized to 20% Bacosides, produced with food-grade solvents and spray-dried. Ideal for nootropic capsules and Ayurvedic brain-health formulations.",
+      "image": "/images/moringa-powder.webp",
+      "imageAlt": "Organic Brahmi Bacopa extract powder",
+      "moqKg": 10,
+      "pricePerKg": 5600,
+      "moisturePercent": "< 5%",
+      "meshOrSize": "80 Mesh",
+      "uses": [
+        "Cognitive-support capsules",
+        "Ayurvedic formulations"
+      ],
+      "gradeOptions": [
+        {
+          "name": "Standard Export Grade",
+          "multiplier": 1,
+          "potencyNote": "Batch COA included"
+        },
+        {
+          "name": "Premium Organic Grade",
+          "multiplier": 1.18,
+          "potencyNote": "Tighter specification"
+        }
+      ],
+      "metaTitle": "Brahmi (Bacopa) Extract 20% Bacosides Bulk Exporter | NutraGen Agro Tech",
+      "metaDescription": "Standardized Bacopa monnieri extract (20% Bacosides) for cognitive-support supplement brands.",
+      "createdAt": "2026-12-03T16:51:14.598Z",
+      "updatedAt": "2026-12-03T17:41:20.055Z",
+      "needsReview": true
+    },
+    {
+      "_id": "7e7aa80f-fadf-42bc-b046-f230aae8a6a7",
+      "certifications": [
+        "100% Organic",
+        "Lab Tested",
+        "USDA / EU Organic Ready"
+      ],
+      "translations": {},
+      "freshEquivalentFactor": 6,
+      "waterPer100gMl": 350,
+      "servingsPer100g": 30,
+      "origin": "NPOP Certified Organic Farms, India",
+      "packagingOptions": [
+        "200g",
+        "500g",
+        "1kg",
+        "5kg",
+        "25kg Bulk"
+      ],
+      "inStock": true,
+      "featured": true,
+      "rehydrationRatio": "n/a (ingredient grade)",
+      "shelfLife": "24 Months",
+      "name": "Organic Black Pepper Powder",
+      "botanicalName": "Piper nigrum",
+      "slug": "organic-black-pepper-powder",
+      "category": "Spices & Seasonings",
+      "form": "Powder",
+      "hsCode": "0904.22",
+      "activeCompounds": "≥ 4% Piperine",
+      "applications": [
+        "Clean-Label Culinary",
+        "Capsules & Tablets"
+      ],
+      "shortDescription": "Steam-sterilized organic black pepper, ground to order with high piperine content.",
+      "description": "Cleaned, steam-sterilized Malabar-origin black pepper ground to the mesh you specify. Used in seasoning blends, meat rubs and as a bioavailability enhancer partner in supplement blends.",
+      "image": "/images/safed-musli-powder.webp",
+      "imageAlt": "Organic black pepper powder",
+      "moqKg": 50,
+      "pricePerKg": 780,
+      "moisturePercent": "< 10%",
+      "meshOrSize": "40–60 Mesh",
+      "uses": [
+        "Seasoning & spice blends",
+        "Meat & snack rubs",
+        "Supplement synergy blends"
+      ],
+      "gradeOptions": [
+        {
+          "name": "Standard Export Grade",
+          "multiplier": 1,
+          "potencyNote": "Batch COA included"
+        },
+        {
+          "name": "Premium Organic Grade",
+          "multiplier": 1.18,
+          "potencyNote": "Tighter specification"
+        }
+      ],
+      "metaTitle": "Organic Black Pepper Powder Bulk Exporter | NutraGen Agro Tech",
+      "metaDescription": "Steam-sterilized organic black pepper, ground to order with high piperine content.",
+      "createdAt": "2026-12-03T16:51:14.604Z",
+      "updatedAt": "2026-12-03T17:41:20.057Z",
+      "needsReview": true
+    },
+    {
+      "_id": "e8ed96b7-d34b-4654-89f8-348ed3a91079",
+      "certifications": [
+        "100% Organic",
+        "Lab Tested",
+        "USDA / EU Organic Ready"
+      ],
+      "translations": {},
+      "freshEquivalentFactor": 6,
+      "waterPer100gMl": 350,
+      "servingsPer100g": 30,
+      "origin": "NPOP Certified Organic Farms, India",
+      "packagingOptions": [
+        "200g",
+        "500g",
+        "1kg",
+        "5kg",
+        "25kg Bulk"
+      ],
+      "inStock": true,
+      "featured": false,
+      "rehydrationRatio": "n/a (ingredient grade)",
+      "shelfLife": "24 Months",
+      "name": "Organic Ginger Powder",
+      "botanicalName": "Zingiber officinale",
+      "slug": "organic-ginger-powder",
+      "category": "Spices & Seasonings",
+      "form": "Powder",
+      "hsCode": "0910.10",
+      "activeCompounds": "Natural Gingerols",
+      "applications": [
+        "Clean-Label Culinary",
+        "Herbal Teas"
+      ],
+      "shortDescription": "Sun-and-shade dried organic ginger, steam-sterilized and ground to a fine powder.",
+      "description": "Dried organic ginger rhizome processed under hygienic conditions, steam-sterilized and ground. Suited to tea blends, ready-to-mix beverages, seasonings and bakery.",
+      "image": "/images/moringa-powder.webp",
+      "imageAlt": "Organic ginger powder",
+      "moqKg": 50,
+      "pricePerKg": 520,
+      "moisturePercent": "< 9%",
+      "meshOrSize": "60–80 Mesh",
+      "uses": [
+        "Tea & beverage blends",
+        "Bakery & seasonings",
+        "Wellness shots"
+      ],
+      "gradeOptions": [
+        {
+          "name": "Standard Export Grade",
+          "multiplier": 1,
+          "potencyNote": "Batch COA included"
+        },
+        {
+          "name": "Premium Organic Grade",
+          "multiplier": 1.18,
+          "potencyNote": "Tighter specification"
+        }
+      ],
+      "metaTitle": "Organic Ginger Powder Bulk Exporter | NutraGen Agro Tech",
+      "metaDescription": "Sun-and-shade dried organic ginger, steam-sterilized and ground to a fine powder.",
+      "createdAt": "2026-12-03T16:51:14.606Z",
+      "updatedAt": "2026-12-03T17:41:20.059Z",
+      "needsReview": true
+    },
+    {
+      "_id": "5c8ef920-ccac-4686-b6aa-9f0960a459ef",
+      "certifications": [
+        "100% Organic",
+        "Lab Tested",
+        "USDA / EU Organic Ready"
+      ],
+      "translations": {},
+      "freshEquivalentFactor": 6,
+      "waterPer100gMl": 350,
+      "servingsPer100g": 30,
+      "origin": "NPOP Certified Organic Farms, India",
+      "packagingOptions": [
+        "200g",
+        "500g",
+        "1kg",
+        "5kg",
+        "25kg Bulk"
+      ],
+      "inStock": true,
+      "featured": false,
+      "rehydrationRatio": "n/a (ingredient grade)",
+      "shelfLife": "24 Months",
+      "name": "Organic Green Cardamom Powder",
+      "botanicalName": "Elettaria cardamomum",
+      "slug": "organic-green-cardamom-powder",
+      "category": "Spices & Seasonings",
+      "form": "Powder",
+      "hsCode": "0908.31",
+      "activeCompounds": "Natural volatile oils",
+      "applications": [
+        "Clean-Label Culinary",
+        "Herbal Teas"
+      ],
+      "shortDescription": "Aromatic organic green cardamom ground from whole pods for confectionery, chai and bakery.",
+      "description": "Premium green cardamom pods decorticated and ground, retaining natural volatile oils. Popular for chai masala, confectionery, bakery and gourmet seasoning blends.",
+      "image": "/images/ashwagandha-powder.webp",
+      "imageAlt": "Organic green cardamom powder",
+      "moqKg": 25,
+      "pricePerKg": 3400,
+      "moisturePercent": "< 10%",
+      "meshOrSize": "60 Mesh",
+      "uses": [
+        "Chai & masala blends",
+        "Confectionery & bakery"
+      ],
+      "gradeOptions": [
+        {
+          "name": "Standard Export Grade",
+          "multiplier": 1,
+          "potencyNote": "Batch COA included"
+        },
+        {
+          "name": "Premium Organic Grade",
+          "multiplier": 1.18,
+          "potencyNote": "Tighter specification"
+        }
+      ],
+      "metaTitle": "Organic Green Cardamom Powder Bulk Exporter | NutraGen Agro Tech",
+      "metaDescription": "Aromatic organic green cardamom ground from whole pods for confectionery, chai and bakery.",
+      "createdAt": "2026-12-03T16:51:14.610Z",
+      "updatedAt": "2026-12-03T17:41:20.061Z",
+      "needsReview": true
+    },
+    {
+      "_id": "96ae86be-b519-4ca7-a2c8-bf9f982a2c5d",
+      "certifications": [
+        "100% Organic",
+        "Lab Tested",
+        "USDA / EU Organic Ready"
+      ],
+      "translations": {},
+      "freshEquivalentFactor": 6,
+      "waterPer100gMl": 350,
+      "servingsPer100g": 30,
+      "origin": "NPOP Certified Organic Farms, India",
+      "packagingOptions": [
+        "200g",
+        "500g",
+        "1kg",
+        "5kg",
+        "25kg Bulk"
+      ],
+      "inStock": true,
+      "featured": true,
+      "rehydrationRatio": "n/a (ingredient grade)",
+      "shelfLife": "24 Months",
+      "name": "Tulsi (Holy Basil) Tea Cut",
+      "botanicalName": "Ocimum tenuiflorum",
+      "slug": "tulsi-holy-basil-tea-cut",
+      "category": "Herbal Teas & Infusions",
+      "form": "Whole / Cut",
+      "hsCode": "1211.90",
+      "activeCompounds": "Natural Eugenol & Rosmarinic acid",
+      "applications": [
+        "Herbal Teas"
+      ],
+      "shortDescription": "Shade-dried Tulsi leaf in tea-cut size, ready for tea bags and loose-leaf infusions.",
+      "description": "Organic Tulsi leaves shade-dried to retain aroma, cut to tea-bag size and steam-sterilized. Available as single-herb or as part of custom wellness tea blends.",
+      "image": "/images/moringa-powder.webp",
+      "imageAlt": "Organic Tulsi holy basil tea cut",
+      "moqKg": 25,
+      "pricePerKg": 620,
+      "moisturePercent": "< 8%",
+      "meshOrSize": "Tea cut 2–4 mm",
+      "uses": [
+        "Wellness tea bags",
+        "Loose-leaf infusions",
+        "Custom herbal blends"
+      ],
+      "gradeOptions": [
+        {
+          "name": "Standard Export Grade",
+          "multiplier": 1,
+          "potencyNote": "Batch COA included"
+        },
+        {
+          "name": "Premium Organic Grade",
+          "multiplier": 1.18,
+          "potencyNote": "Tighter specification"
+        }
+      ],
+      "metaTitle": "Tulsi (Holy Basil) Tea Cut Bulk Exporter | NutraGen Agro Tech",
+      "metaDescription": "Shade-dried Tulsi leaf in tea-cut size, ready for tea bags and loose-leaf infusions.",
+      "createdAt": "2026-12-03T16:51:14.612Z",
+      "updatedAt": "2026-12-03T17:41:20.062Z",
+      "needsReview": true
+    },
+    {
+      "_id": "1e4d8afa-2b25-4d06-b19a-a17a70b4a594",
+      "certifications": [
+        "100% Organic",
+        "Lab Tested",
+        "USDA / EU Organic Ready"
+      ],
+      "translations": {},
+      "freshEquivalentFactor": 6,
+      "waterPer100gMl": 350,
+      "servingsPer100g": 30,
+      "origin": "NPOP Certified Organic Farms, India",
+      "packagingOptions": [
+        "200g",
+        "500g",
+        "1kg",
+        "5kg",
+        "25kg Bulk"
+      ],
+      "inStock": true,
+      "featured": false,
+      "rehydrationRatio": "n/a (ingredient grade)",
+      "shelfLife": "24 Months",
+      "name": "Moringa Leaf Tea Cut",
+      "botanicalName": "Moringa oleifera",
+      "slug": "moringa-leaf-tea-cut",
+      "category": "Herbal Teas & Infusions",
+      "form": "Whole / Cut",
+      "hsCode": "1211.90",
+      "activeCompounds": "Natural chlorophyll & polyphenols",
+      "applications": [
+        "Herbal Teas"
+      ],
+      "shortDescription": "Moringa leaf cut for green-tea style infusions with a mild, earthy flavour.",
+      "description": "Shade-dried organic Moringa leaf cut for tea bags and sachets. Naturally caffeine-free; blends well with lemongrass, mint and ginger.",
+      "image": "/images/moringa-powder.webp",
+      "imageAlt": "Moringa leaf tea cut",
+      "moqKg": 25,
+      "pricePerKg": 560,
+      "moisturePercent": "< 7%",
+      "meshOrSize": "Tea cut 2–4 mm",
+      "uses": [
+        "Caffeine-free tea bags",
+        "Wellness sachets"
+      ],
+      "gradeOptions": [
+        {
+          "name": "Standard Export Grade",
+          "multiplier": 1,
+          "potencyNote": "Batch COA included"
+        },
+        {
+          "name": "Premium Organic Grade",
+          "multiplier": 1.18,
+          "potencyNote": "Tighter specification"
+        }
+      ],
+      "metaTitle": "Moringa Leaf Tea Cut Bulk Exporter | NutraGen Agro Tech",
+      "metaDescription": "Moringa leaf cut for green-tea style infusions with a mild, earthy flavour.",
+      "createdAt": "2026-12-03T16:51:14.615Z",
+      "updatedAt": "2026-12-03T17:41:20.065Z",
+      "needsReview": true
+    },
+    {
+      "_id": "da601353-a583-4ec6-a8a6-556871475791",
+      "certifications": [
+        "100% Organic",
+        "Lab Tested",
+        "USDA / EU Organic Ready"
+      ],
+      "translations": {},
+      "freshEquivalentFactor": 6,
+      "waterPer100gMl": 350,
+      "servingsPer100g": 30,
+      "origin": "NPOP Certified Organic Farms, India",
+      "packagingOptions": [
+        "200g",
+        "500g",
+        "1kg",
+        "5kg",
+        "25kg Bulk"
+      ],
+      "inStock": true,
+      "featured": false,
+      "rehydrationRatio": "n/a (ingredient grade)",
+      "shelfLife": "24 Months",
+      "name": "Hibiscus (Roselle) Flower Tea Cut",
+      "botanicalName": "Hibiscus sabdariffa",
+      "slug": "hibiscus-roselle-flower-tea-cut",
+      "category": "Herbal Teas & Infusions",
+      "form": "Whole / Cut",
+      "hsCode": "1211.90",
+      "activeCompounds": "Natural Anthocyanins",
+      "applications": [
+        "Herbal Teas"
+      ],
+      "shortDescription": "Ruby-red Hibiscus calyx cut, tart and vibrant for cold-brew and hot infusions.",
+      "description": "Dried organic Hibiscus calyces cut and cleaned for infusion use. Provides natural red colour and tartness for tea blends, kombucha bases and ready-to-drink beverages.",
+      "image": "/images/safed-musli-powder.webp",
+      "imageAlt": "Hibiscus roselle flower tea cut",
+      "moqKg": 25,
+      "pricePerKg": 690,
+      "moisturePercent": "< 10%",
+      "meshOrSize": "Tea cut 3–6 mm",
+      "uses": [
+        "Cold-brew & RTD beverages",
+        "Colourful tea blends"
+      ],
+      "gradeOptions": [
+        {
+          "name": "Standard Export Grade",
+          "multiplier": 1,
+          "potencyNote": "Batch COA included"
+        },
+        {
+          "name": "Premium Organic Grade",
+          "multiplier": 1.18,
+          "potencyNote": "Tighter specification"
+        }
+      ],
+      "metaTitle": "Hibiscus (Roselle) Flower Tea Cut Bulk Exporter | NutraGen Agro Tech",
+      "metaDescription": "Ruby-red Hibiscus calyx cut, tart and vibrant for cold-brew and hot infusions.",
+      "createdAt": "2026-12-03T16:51:14.618Z",
+      "updatedAt": "2026-12-03T17:41:20.066Z",
+      "needsReview": true
+    },
+    {
+      "_id": "0a56e304-a78a-442b-b37b-561ce685ed60",
+      "certifications": [
+        "100% Organic",
+        "Lab Tested",
+        "USDA / EU Organic Ready"
+      ],
+      "translations": {},
+      "freshEquivalentFactor": 6,
+      "waterPer100gMl": 350,
+      "servingsPer100g": 30,
+      "origin": "NPOP Certified Organic Farms, India",
+      "packagingOptions": [
+        "200g",
+        "500g",
+        "1kg",
+        "5kg",
+        "25kg Bulk"
+      ],
+      "inStock": true,
+      "featured": false,
+      "rehydrationRatio": "n/a (ingredient grade)",
+      "shelfLife": "18 Months",
+      "name": "Organic Flaxseed (Whole / Milled)",
+      "botanicalName": "Linum usitatissimum",
+      "slug": "organic-flaxseed-whole-milled",
+      "category": "Seeds & Grains",
+      "form": "Whole / Cut",
+      "hsCode": "1204.00",
+      "activeCompounds": "Rich in ALA Omega-3 & lignans",
+      "applications": [
+        "Clean-Label Culinary",
+        "Herbal Teas"
+      ],
+      "shortDescription": "Machine-cleaned organic flaxseed, supplied whole or cold-milled for bakery and nutrition.",
+      "description": "Brown organic flaxseed cleaned to low foreign matter. Available whole or cold-milled for bakery, granola, nutrition bars and cold-press oil customers.",
+      "image": "/images/safed-musli-powder.webp",
+      "imageAlt": "Organic flaxseed whole and milled",
+      "moqKg": 100,
+      "pricePerKg": 190,
+      "moisturePercent": "< 8%",
+      "meshOrSize": "Whole / 40 Mesh milled",
+      "uses": [
+        "Bakery & granola",
+        "Nutrition bars",
+        "Cold-press oil"
+      ],
+      "gradeOptions": [
+        {
+          "name": "Standard Export Grade",
+          "multiplier": 1,
+          "potencyNote": "Batch COA included"
+        },
+        {
+          "name": "Premium Organic Grade",
+          "multiplier": 1.18,
+          "potencyNote": "Tighter specification"
+        }
+      ],
+      "metaTitle": "Organic Flaxseed (Whole / Milled) Bulk Exporter | NutraGen Agro Tech",
+      "metaDescription": "Machine-cleaned organic flaxseed, supplied whole or cold-milled for bakery and nutrition.",
+      "createdAt": "2026-12-03T16:51:14.623Z",
+      "updatedAt": "2026-12-03T17:41:20.068Z",
+      "needsReview": true
+    },
+    {
+      "_id": "a9b05695-79de-4897-94b8-55ffdf9e0798",
+      "certifications": [
+        "100% Organic",
+        "Lab Tested",
+        "USDA / EU Organic Ready"
+      ],
+      "translations": {},
+      "freshEquivalentFactor": 6,
+      "waterPer100gMl": 350,
+      "servingsPer100g": 30,
+      "origin": "NPOP Certified Organic Farms, India",
+      "packagingOptions": [
+        "200g",
+        "500g",
+        "1kg",
+        "5kg",
+        "25kg Bulk"
+      ],
+      "inStock": true,
+      "featured": false,
+      "rehydrationRatio": "n/a (ingredient grade)",
+      "shelfLife": "12 Months",
+      "name": "Organic Sesame Seeds (Hulled & Unhulled)",
+      "botanicalName": "Sesamum indicum",
+      "slug": "organic-sesame-seeds",
+      "category": "Seeds & Grains",
+      "form": "Whole / Cut",
+      "hsCode": "1207.40",
+      "activeCompounds": "Natural lignans & healthy fats",
+      "applications": [
+        "Clean-Label Culinary"
+      ],
+      "shortDescription": "Cleaned and sorted organic sesame seeds, hulled or natural, for bakery, snacks and tahini.",
+      "description": "White and natural sesame seeds sorted to buyer-specified purity. Used in bakery toppings, snack bars, tahini and seasoning blends; supplied with a pesticide-residue report.",
+      "image": "/images/ashwagandha-powder.webp",
+      "imageAlt": "Organic sesame seeds",
+      "moqKg": 100,
+      "pricePerKg": 260,
+      "moisturePercent": "< 6%",
+      "meshOrSize": "Whole seed 99.9% purity",
+      "uses": [
+        "Bakery toppings",
+        "Tahini & snack bars"
+      ],
+      "gradeOptions": [
+        {
+          "name": "Standard Export Grade",
+          "multiplier": 1,
+          "potencyNote": "Batch COA included"
+        },
+        {
+          "name": "Premium Organic Grade",
+          "multiplier": 1.18,
+          "potencyNote": "Tighter specification"
+        }
+      ],
+      "metaTitle": "Organic Sesame Seeds (Hulled & Unhulled) Bulk Exporter | NutraGen Agro Tech",
+      "metaDescription": "Cleaned and sorted organic sesame seeds, hulled or natural, for bakery, snacks and tahini.",
+      "createdAt": "2026-12-03T16:51:14.626Z",
+      "updatedAt": "2026-12-03T17:41:20.069Z",
+      "needsReview": true
+    },
+    {
+      "_id": "a754acd8-174a-4b58-8179-8499fbd3f716",
+      "certifications": [
+        "100% Organic",
+        "Lab Tested",
+        "USDA / EU Organic Ready"
+      ],
+      "translations": {},
+      "freshEquivalentFactor": 6,
+      "waterPer100gMl": 350,
+      "servingsPer100g": 30,
+      "origin": "NPOP Certified Organic Farms, India",
+      "packagingOptions": [
+        "200g",
+        "500g",
+        "1kg",
+        "5kg",
+        "25kg Bulk"
+      ],
+      "inStock": true,
+      "featured": false,
+      "rehydrationRatio": "n/a (ingredient grade)",
+      "shelfLife": "18 Months",
+      "name": "Organic Basil (Sabja) Seeds",
+      "botanicalName": "Ocimum basilicum",
+      "slug": "organic-basil-sabja-seeds",
+      "category": "Seeds & Grains",
+      "form": "Whole / Cut",
+      "hsCode": "1209.99",
+      "activeCompounds": "Natural mucilage fibre",
+      "applications": [
+        "Herbal Teas"
+      ],
+      "shortDescription": "Cleaned basil (sabja) seeds that swell into a gel — popular in drinks and desserts.",
+      "description": "Organic sabja seeds cleaned and sorted for beverage, falooda and dessert use. Absorb water quickly to form a clear gel coating; supplied in bulk or retail pouches.",
+      "image": "/images/moringa-powder.webp",
+      "imageAlt": "Organic basil sabja seeds",
+      "moqKg": 50,
+      "pricePerKg": 420,
+      "moisturePercent": "< 8%",
+      "meshOrSize": "Whole seed",
+      "uses": [
+        "Beverages & desserts",
+        "Wellness drinks"
+      ],
+      "gradeOptions": [
+        {
+          "name": "Standard Export Grade",
+          "multiplier": 1,
+          "potencyNote": "Batch COA included"
+        },
+        {
+          "name": "Premium Organic Grade",
+          "multiplier": 1.18,
+          "potencyNote": "Tighter specification"
+        }
+      ],
+      "metaTitle": "Organic Basil (Sabja) Seeds Bulk Exporter | NutraGen Agro Tech",
+      "metaDescription": "Cleaned basil (sabja) seeds that swell into a gel — popular in drinks and desserts.",
+      "createdAt": "2026-12-03T16:51:14.629Z",
+      "updatedAt": "2026-12-03T17:41:20.071Z",
+      "needsReview": true
+    },
+    {
+      "_id": "8754c067-e071-4a39-a86f-532aedc5f4f6",
+      "form": "Powder",
+      "category": "Vegetables",
+      "certifications": [
+        "100% Pure Ingredients",
+        "No Added Preservatives",
+        "Lab Tested"
+      ],
+      "applications": [
+        "Clean-Label Culinary",
+        "Greens & Smoothies"
+      ],
+      "gradeOptions": [
+        {
+          "name": "Standard Export Grade",
+          "multiplier": 1,
+          "potencyNote": "Batch COA included"
+        },
+        {
+          "name": "Premium Organic Grade",
+          "multiplier": 1.18,
+          "potencyNote": "Tighter colour & mesh specification"
+        }
+      ],
+      "shelfLife": "12 Months",
+      "moqKg": 25,
+      "moisturePercent": "< 5%",
+      "meshOrSize": "80–100 Mesh",
+      "rehydrationRatio": "1 : 12 (100g = 1200g fresh)",
+      "freshEquivalentFactor": 12,
+      "waterPer100gMl": 400,
+      "servingsPer100g": 25,
+      "origin": "Contracted Farms, India",
+      "packagingOptions": [
+        "150g",
+        "500g",
+        "1kg",
+        "5kg",
+        "25kg Bulk"
+      ],
+      "translations": {},
+      "inStock": true,
+      "featured": true,
+      "needsReview": true,
+      "metaTitle": "Tomato Powder Bulk Supplier | NutraGen Agro Tech",
+      "metaDescription": "Deep red tomato powder for natural colour and tangy flavour in sauces, soups and seasonings.",
+      "image": "/images/products/tomato-powder.svg",
+      "name": "Tomato Powder",
+      "botanicalName": "Solanum lycopersicum",
+      "slug": "tomato-powder",
+      "hsCode": "0712.90",
+      "activeCompounds": "Natural Lycopene & colour",
+      "shortDescription": "Deep red tomato powder for natural colour and tangy flavour in sauces, soups and seasonings.",
+      "description": "Ripe tomatoes dehydrated at low temperature and milled to a fine, free-flowing powder. Adds natural colour and flavour to soups, sauces, snack seasonings, ketchup bases and ready-mixes. No added preservatives.",
+      "imageAlt": "NutraGen Tomato Powder",
+      "pricePerKg": 520,
+      "uses": [
+        "Soups & sauces",
+        "Snack seasonings",
+        "Instant mixes",
+        "Natural colouring"
+      ],
+      "createdAt": "2026-12-06T06:43:29.467Z",
+      "updatedAt": "2026-12-06T06:43:29.467Z"
+    },
+    {
+      "_id": "346edef8-e2b8-43f0-bee8-92587ed63701",
+      "form": "Powder",
+      "category": "Vegetables",
+      "certifications": [
+        "100% Pure Ingredients",
+        "No Added Preservatives",
+        "Lab Tested"
+      ],
+      "applications": [
+        "Clean-Label Culinary"
+      ],
+      "gradeOptions": [
+        {
+          "name": "Standard Export Grade",
+          "multiplier": 1,
+          "potencyNote": "Batch COA included"
+        },
+        {
+          "name": "Premium Organic Grade",
+          "multiplier": 1.18,
+          "potencyNote": "Tighter colour & mesh specification"
+        }
+      ],
+      "shelfLife": "12 Months",
+      "moqKg": 25,
+      "moisturePercent": "< 5%",
+      "meshOrSize": "80–100 Mesh",
+      "rehydrationRatio": "1 : 8 (100g = 800g fresh)",
+      "freshEquivalentFactor": 8,
+      "waterPer100gMl": 400,
+      "servingsPer100g": 25,
+      "origin": "Contracted Farms, India",
+      "packagingOptions": [
+        "150g",
+        "500g",
+        "1kg",
+        "5kg",
+        "25kg Bulk"
+      ],
+      "translations": {},
+      "inStock": true,
+      "featured": false,
+      "needsReview": true,
+      "metaTitle": "Green Chilli Powder Bulk Supplier | NutraGen Agro Tech",
+      "metaDescription": "Fresh green chilli flavour and natural heat in a convenient, shelf-stable powder.",
+      "image": "/images/products/green-chilli-powder.svg",
+      "name": "Green Chilli Powder",
+      "botanicalName": "Capsicum annuum",
+      "slug": "green-chilli-powder",
+      "hsCode": "0904.22",
+      "activeCompounds": "Natural capsaicin & green chilli flavour",
+      "shortDescription": "Fresh green chilli flavour and natural heat in a convenient, shelf-stable powder.",
+      "description": "Green chillies dehydrated and ground to a vibrant green powder that brings natural heat, aroma and flavour to everyday cooking, spice blends, marinades and snack seasonings.",
+      "imageAlt": "NutraGen Green Chilli Powder",
+      "pricePerKg": 640,
+      "uses": [
+        "Spice blends & marinades",
+        "Snack seasonings",
+        "Everyday cooking",
+        "Ready-to-cook mixes"
+      ],
+      "createdAt": "2026-12-06T06:43:29.504Z",
+      "updatedAt": "2026-12-06T06:43:29.504Z"
+    },
+    {
+      "_id": "d260abd1-cddc-4855-a4f7-539027377e90",
+      "form": "Powder",
+      "category": "Vegetables",
+      "certifications": [
+        "100% Pure Ingredients",
+        "No Added Preservatives",
+        "Lab Tested"
+      ],
+      "applications": [
+        "Clean-Label Culinary",
+        "Greens & Smoothies"
+      ],
+      "gradeOptions": [
+        {
+          "name": "Standard Export Grade",
+          "multiplier": 1,
+          "potencyNote": "Batch COA included"
+        },
+        {
+          "name": "Premium Organic Grade",
+          "multiplier": 1.18,
+          "potencyNote": "Tighter colour & mesh specification"
+        }
+      ],
+      "shelfLife": "12 Months",
+      "moqKg": 25,
+      "moisturePercent": "< 5%",
+      "meshOrSize": "80–100 Mesh",
+      "rehydrationRatio": "1 : 11 (100g = 1100g fresh)",
+      "freshEquivalentFactor": 11,
+      "waterPer100gMl": 400,
+      "servingsPer100g": 25,
+      "origin": "Contracted Farms, India",
+      "packagingOptions": [
+        "150g",
+        "500g",
+        "1kg",
+        "5kg",
+        "25kg Bulk"
+      ],
+      "translations": {},
+      "inStock": true,
+      "featured": false,
+      "needsReview": true,
+      "metaTitle": "Okra Powder Bulk Supplier | NutraGen Agro Tech",
+      "metaDescription": "Fine okra (bhindi) powder rich in dietary fibre for nutrition blends and functional foods.",
+      "image": "/images/products/okra-powder.svg",
+      "name": "Okra Powder",
+      "botanicalName": "Abelmoschus esculentus",
+      "slug": "okra-powder",
+      "hsCode": "0712.90",
+      "activeCompounds": "Dietary fibre & natural mucilage",
+      "shortDescription": "Fine okra (bhindi) powder rich in dietary fibre for nutrition blends and functional foods.",
+      "description": "Tender okra pods dehydrated and milled into a green powder. A source of dietary fibre for functional food blends, soups, smoothies and nutrition mixes.",
+      "imageAlt": "NutraGen Okra Powder",
+      "pricePerKg": 560,
+      "uses": [
+        "Nutrition & wellness blends",
+        "Soups & smoothies",
+        "Functional foods"
+      ],
+      "createdAt": "2026-12-06T06:43:29.508Z",
+      "updatedAt": "2026-12-06T06:43:29.508Z"
+    },
+    {
+      "_id": "f1e61ac7-3e61-4705-8f6d-dca44115dd22",
+      "form": "Powder",
+      "category": "Vegetables",
+      "certifications": [
+        "100% Pure Ingredients",
+        "No Added Preservatives",
+        "Lab Tested"
+      ],
+      "applications": [
+        "Clean-Label Culinary",
+        "Greens & Smoothies"
+      ],
+      "gradeOptions": [
+        {
+          "name": "Standard Export Grade",
+          "multiplier": 1,
+          "potencyNote": "Batch COA included"
+        },
+        {
+          "name": "Premium Organic Grade",
+          "multiplier": 1.18,
+          "potencyNote": "Tighter colour & mesh specification"
+        }
+      ],
+      "shelfLife": "12 Months",
+      "moqKg": 25,
+      "moisturePercent": "< 5%",
+      "meshOrSize": "80–100 Mesh",
+      "rehydrationRatio": "1 : 10 (100g = 1000g fresh)",
+      "freshEquivalentFactor": 10,
+      "waterPer100gMl": 400,
+      "servingsPer100g": 25,
+      "origin": "Contracted Farms, India",
+      "packagingOptions": [
+        "150g",
+        "500g",
+        "1kg",
+        "5kg",
+        "25kg Bulk"
+      ],
+      "translations": {},
+      "inStock": true,
+      "featured": false,
+      "needsReview": true,
+      "metaTitle": "Carrot Powder Bulk Supplier | NutraGen Agro Tech",
+      "metaDescription": "Orange carrot powder with natural colour and sweetness for bakery, baby food and beverages.",
+      "image": "/images/products/carrot-powder.svg",
+      "name": "Carrot Powder",
+      "botanicalName": "Daucus carota",
+      "slug": "carrot-powder",
+      "hsCode": "0712.90",
+      "activeCompounds": "Natural Beta-Carotene",
+      "shortDescription": "Orange carrot powder with natural colour and sweetness for bakery, baby food and beverages.",
+      "description": "Carrots dehydrated at low temperature and milled to a bright orange powder. Used for natural colour and nutrition in bakery, infant foods, soups, beverages and seasonings.",
+      "imageAlt": "NutraGen Carrot Powder",
+      "pricePerKg": 380,
+      "uses": [
+        "Bakery & snacks",
+        "Infant food purees",
+        "Beverages",
+        "Natural colouring"
+      ],
+      "createdAt": "2026-12-06T06:43:29.511Z",
+      "updatedAt": "2026-12-06T06:43:29.511Z"
+    },
+    {
+      "_id": "60baca4a-7d74-4c73-a06e-dfa668f83d2f",
+      "form": "Powder",
+      "category": "Vegetables",
+      "certifications": [
+        "100% Pure Ingredients",
+        "No Added Preservatives",
+        "Lab Tested"
+      ],
+      "applications": [
+        "Clean-Label Culinary"
+      ],
+      "gradeOptions": [
+        {
+          "name": "Standard Export Grade",
+          "multiplier": 1,
+          "potencyNote": "Batch COA included"
+        },
+        {
+          "name": "Premium Organic Grade",
+          "multiplier": 1.18,
+          "potencyNote": "Tighter colour & mesh specification"
+        }
+      ],
+      "shelfLife": "12 Months",
+      "moqKg": 25,
+      "moisturePercent": "< 5%",
+      "meshOrSize": "80–100 Mesh",
+      "rehydrationRatio": "1 : 12 (100g = 1200g fresh)",
+      "freshEquivalentFactor": 12,
+      "waterPer100gMl": 400,
+      "servingsPer100g": 25,
+      "origin": "Contracted Farms, India",
+      "packagingOptions": [
+        "150g",
+        "500g",
+        "1kg",
+        "5kg",
+        "25kg Bulk"
+      ],
+      "translations": {},
+      "inStock": true,
+      "featured": false,
+      "needsReview": true,
+      "metaTitle": "Capsicum Powder Bulk Supplier | NutraGen Agro Tech",
+      "metaDescription": "Mild green capsicum (bell pepper) powder for seasonings, soups and ready-mixes.",
+      "image": "/images/products/capsicum-powder.svg",
+      "name": "Capsicum Powder",
+      "botanicalName": "Capsicum annuum var. grossum",
+      "slug": "capsicum-powder",
+      "hsCode": "0712.90",
+      "activeCompounds": "Natural colour & mild capsicum flavour",
+      "shortDescription": "Mild green capsicum (bell pepper) powder for seasonings, soups and ready-mixes.",
+      "description": "Green capsicum dehydrated and ground to a fine powder with mild, sweet pepper flavour. Suited to seasoning blends, soups, sauces and ready-to-cook mixes.",
+      "imageAlt": "NutraGen Capsicum Powder",
+      "pricePerKg": 590,
+      "uses": [
+        "Seasoning blends",
+        "Soups & sauces",
+        "Ready-to-cook mixes"
+      ],
+      "createdAt": "2026-12-06T06:43:29.514Z",
+      "updatedAt": "2026-12-06T06:43:29.514Z"
+    },
+    {
+      "_id": "4fb2cf7f-27ac-4604-97cc-02688170e53b",
+      "form": "Powder",
+      "category": "Vegetables",
+      "certifications": [
+        "100% Pure Ingredients",
+        "No Added Preservatives",
+        "Lab Tested"
+      ],
+      "applications": [
+        "Clean-Label Culinary",
+        "Greens & Smoothies"
+      ],
+      "gradeOptions": [
+        {
+          "name": "Standard Export Grade",
+          "multiplier": 1,
+          "potencyNote": "Batch COA included"
+        },
+        {
+          "name": "Premium Organic Grade",
+          "multiplier": 1.18,
+          "potencyNote": "Tighter colour & mesh specification"
+        }
+      ],
+      "shelfLife": "12 Months",
+      "moqKg": 25,
+      "moisturePercent": "< 5%",
+      "meshOrSize": "80–100 Mesh",
+      "rehydrationRatio": "1 : 15 (100g = 1500g fresh)",
+      "freshEquivalentFactor": 15,
+      "waterPer100gMl": 400,
+      "servingsPer100g": 25,
+      "origin": "Contracted Farms, India",
+      "packagingOptions": [
+        "150g",
+        "500g",
+        "1kg",
+        "5kg",
+        "25kg Bulk"
+      ],
+      "translations": {},
+      "inStock": true,
+      "featured": false,
+      "needsReview": true,
+      "metaTitle": "Bottle Gourd Powder Bulk Supplier | NutraGen Agro Tech",
+      "metaDescription": "Mild bottle gourd (lauki) powder for wellness blends, soups and everyday meals.",
+      "image": "/images/products/bottle-gourd-powder.svg",
+      "name": "Bottle Gourd Powder",
+      "botanicalName": "Lagenaria siceraria",
+      "slug": "bottle-gourd-powder",
+      "hsCode": "0712.90",
+      "activeCompounds": "Plant-based nutrients & dietary fibre",
+      "shortDescription": "Mild bottle gourd (lauki) powder for wellness blends, soups and everyday meals.",
+      "description": "Bottle gourd dehydrated and milled to a pale green powder with a neutral taste. Easily added to soups, dough, smoothies and wellness blends to add plant-based nutrition.",
+      "imageAlt": "NutraGen Bottle Gourd Powder",
+      "pricePerKg": 420,
+      "uses": [
+        "Wellness blends",
+        "Soups & dough enrichment",
+        "Smoothies"
+      ],
+      "createdAt": "2026-12-06T06:43:29.518Z",
+      "updatedAt": "2026-12-06T06:43:29.518Z"
+    },
+    {
+      "_id": "8016a4ae-84ae-42f1-8b29-532f1d33299a",
+      "form": "Powder",
+      "category": "Vegetables",
+      "certifications": [
+        "100% Pure Ingredients",
+        "No Added Preservatives",
+        "Lab Tested"
+      ],
+      "applications": [
+        "Capsules & Tablets",
+        "Greens & Smoothies"
+      ],
+      "gradeOptions": [
+        {
+          "name": "Standard Export Grade",
+          "multiplier": 1,
+          "potencyNote": "Batch COA included"
+        },
+        {
+          "name": "Premium Organic Grade",
+          "multiplier": 1.18,
+          "potencyNote": "Tighter colour & mesh specification"
+        }
+      ],
+      "shelfLife": "12 Months",
+      "moqKg": 25,
+      "moisturePercent": "< 5%",
+      "meshOrSize": "80–100 Mesh",
+      "rehydrationRatio": "1 : 12 (100g = 1200g fresh)",
+      "freshEquivalentFactor": 12,
+      "waterPer100gMl": 400,
+      "servingsPer100g": 25,
+      "origin": "Contracted Farms, India",
+      "packagingOptions": [
+        "150g",
+        "500g",
+        "1kg",
+        "5kg",
+        "25kg Bulk"
+      ],
+      "translations": {},
+      "inStock": true,
+      "featured": false,
+      "needsReview": true,
+      "metaTitle": "Bitter Gourd Powder Bulk Supplier | NutraGen Agro Tech",
+      "metaDescription": "Karela (bitter gourd) powder for nutraceutical blends, juices and traditional wellness products.",
+      "image": "/images/products/bitter-gourd-powder.svg",
+      "name": "Bitter Gourd Powder",
+      "botanicalName": "Momordica charantia",
+      "slug": "bitter-gourd-powder",
+      "hsCode": "0712.90",
+      "activeCompounds": "Natural plant antioxidants",
+      "shortDescription": "Karela (bitter gourd) powder for nutraceutical blends, juices and traditional wellness products.",
+      "description": "Bitter gourd dehydrated and milled to a fine green powder. Used in nutraceutical formulations, wellness drinks, capsule and tablet fills and traditional food products.",
+      "imageAlt": "NutraGen Bitter Gourd Powder",
+      "pricePerKg": 680,
+      "uses": [
+        "Wellness drinks",
+        "Capsule & tablet fills",
+        "Traditional food products"
+      ],
+      "createdAt": "2026-12-06T06:43:29.522Z",
+      "updatedAt": "2026-12-06T06:43:29.522Z"
+    },
+    {
+      "_id": "e18ef88e-7746-4c34-a753-f87f831c1a18",
+      "form": "Powder",
+      "category": "Vegetables",
+      "certifications": [
+        "100% Pure Ingredients",
+        "No Added Preservatives",
+        "Lab Tested"
+      ],
+      "applications": [
+        "Clean-Label Culinary",
+        "Greens & Smoothies"
+      ],
+      "gradeOptions": [
+        {
+          "name": "Standard Export Grade",
+          "multiplier": 1,
+          "potencyNote": "Batch COA included"
+        },
+        {
+          "name": "Premium Organic Grade",
+          "multiplier": 1.18,
+          "potencyNote": "Tighter colour & mesh specification"
+        }
+      ],
+      "shelfLife": "12 Months",
+      "moqKg": 25,
+      "moisturePercent": "< 5%",
+      "meshOrSize": "80–100 Mesh",
+      "rehydrationRatio": "1 : 4 (100g = 400g fresh)",
+      "freshEquivalentFactor": 4,
+      "waterPer100gMl": 400,
+      "servingsPer100g": 25,
+      "origin": "Contracted Farms, India",
+      "packagingOptions": [
+        "150g",
+        "500g",
+        "1kg",
+        "5kg",
+        "25kg Bulk"
+      ],
+      "translations": {},
+      "inStock": true,
+      "featured": false,
+      "needsReview": true,
+      "metaTitle": "Raw Banana Powder Bulk Supplier | NutraGen Agro Tech",
+      "metaDescription": "Raw green banana powder rich in resistant starch for baby food, bakery and health foods.",
+      "image": "/images/products/raw-banana-powder.svg",
+      "name": "Raw Banana Powder",
+      "botanicalName": "Musa paradisiaca",
+      "slug": "raw-banana-powder",
+      "hsCode": "1106.30",
+      "activeCompounds": "Resistant starch & natural potassium",
+      "shortDescription": "Raw green banana powder rich in resistant starch for baby food, bakery and health foods.",
+      "description": "Peeled raw bananas dehydrated and milled to a creamy-beige powder. A natural source of resistant starch and dietary fibre for infant foods, gluten-free bakery, porridges and health foods.",
+      "imageAlt": "NutraGen Raw Banana Powder",
+      "pricePerKg": 360,
+      "uses": [
+        "Infant foods & porridges",
+        "Gluten-free bakery",
+        "Health foods",
+        "Smoothies"
+      ],
+      "createdAt": "2026-12-06T06:43:29.526Z",
+      "updatedAt": "2026-12-06T06:43:29.526Z"
+    },
+    {
+      "_id": "9f556687-4f5b-4103-b82c-e33cf468e995",
+      "form": "Powder",
+      "category": "Vegetables",
+      "certifications": [
+        "100% Pure Ingredients",
+        "No Added Preservatives",
+        "Lab Tested"
+      ],
+      "applications": [
+        "Clean-Label Culinary",
+        "Greens & Smoothies"
+      ],
+      "gradeOptions": [
+        {
+          "name": "Standard Export Grade",
+          "multiplier": 1,
+          "potencyNote": "Batch COA included"
+        },
+        {
+          "name": "Premium Organic Grade",
+          "multiplier": 1.18,
+          "potencyNote": "Tighter colour & mesh specification"
+        }
+      ],
+      "shelfLife": "12 Months",
+      "moqKg": 25,
+      "moisturePercent": "< 5%",
+      "meshOrSize": "80–100 Mesh",
+      "rehydrationRatio": "1 : 18 (100g = 1800g fresh)",
+      "freshEquivalentFactor": 18,
+      "waterPer100gMl": 400,
+      "servingsPer100g": 25,
+      "origin": "Contracted Farms, India",
+      "packagingOptions": [
+        "150g",
+        "500g",
+        "1kg",
+        "5kg",
+        "25kg Bulk"
+      ],
+      "translations": {},
+      "inStock": true,
+      "featured": false,
+      "needsReview": true,
+      "metaTitle": "Cucumber Powder Bulk Supplier | NutraGen Agro Tech",
+      "metaDescription": "Light, refreshing cucumber powder for hydration blends, skincare masks and everyday cooking.",
+      "image": "/images/products/cucumber-powder.svg",
+      "name": "Cucumber Powder",
+      "botanicalName": "Cucumis sativus",
+      "slug": "cucumber-powder",
+      "hsCode": "0712.90",
+      "activeCompounds": "Natural hydration electrolytes & antioxidants",
+      "shortDescription": "Light, refreshing cucumber powder for hydration blends, skincare masks and everyday cooking.",
+      "description": "Cucumbers dehydrated at low temperature and milled to a fine pale-green powder. A mild, refreshing base for hydration drinks, cosmetic face-pack blends, soups and seasoning mixes.",
+      "imageAlt": "NutraGen Cucumber Powder",
+      "pricePerKg": 400,
+      "uses": [
+        "Hydration & wellness drinks",
+        "Cosmetic face-pack blends",
+        "Soups & seasonings"
+      ],
+      "createdAt": "2026-12-13T05:08:38.536Z",
+      "updatedAt": "2026-12-13T05:08:38.536Z"
+    }
+  ],
+  "blogs": [
+    {
+      "_id": "73364bf0-72bb-41d4-a9dc-725814282b89",
+      "title": "Organic Moringa Powder Export Guide: USDA, EU Organic & Heavy Metal Compliance",
+      "slug": "organic-moringa-powder-export-guide",
+      "category": "Export Guide",
+      "coverImage": "https://images.unsplash.com/photo-1557844352-761f2565b576?auto=format&fit=crop&w=1200&q=80",
+      "coverImageAlt": "Organic Moringa oleifera leaf powder tested for global export compliance",
+      "excerpt": "Everything international supplement and superfood buyers check before importing Indian Organic Moringa: NPOP/TRACES TC, ICP-MS heavy metals, chlorophyll retention, and HS codes.",
+      "author": "Dr. Meenakshi Deshmukh, Botanical QA Lead",
+      "readingTime": "6 min read",
+      "status": "Published",
+      "publishDate": "2026-11-22T09:00:00.000Z",
+      "views": 1584,
+      "tags": [
+        "Organic Moringa",
+        "USDA Organic",
+        "EU TRACES",
+        "Heavy Metal COA"
+      ],
+      "focusKeyword": "organic moringa powder export",
+      "metaTitle": "Organic Moringa Powder Export Guide: USDA, EU & COA Standards",
+      "metaDescription": "Complete B2B guide to sourcing and exporting Organic Moringa leaf powder from India: USDA/EU Organic Transaction Certificates, ICP-MS testing & shade drying.",
+      "content": "## Why Global Demand for Organic Moringa Continues to Surge\n\nKnown globally as the \"Miracle Tree,\" *Moringa oleifera* has moved well beyond niche health stores into mainstream functional beverages, plant-protein shakes, green superfood sachets, and daily multivitamins across North America, Europe, and the Middle East.\n\nYet for international importers, buying Moringa at scale carries clear quality risks: dull olive-brown leaves scorched during sun drying, high microbial counts, or heavy metal accumulation from contaminated soil. At **NutraGen Agro Tech Private Limited**, we engineer every export batch to pass stringent **USDA Organic, EU Organic, and USP heavy-metal thresholds** right at origin.\n\n## 1. Shade Drying vs. Direct Sun Drying (Chlorophyll Retention)\n\nUV sunlight rapidly degrades chlorophyll and heat-sensitive Vitamin A/E, turning vibrant emerald leaves into lifeless brown dust.\n\n- **Temperature Ceiling:** NutraGen dries fresh triple-washed leaves in enclosed dehumidified chambers below **42°C**.\n- **Color Benchmark:** Vivid emerald green powder with clean grassy aroma and zero burnt notes.\n- **Mesh Granulation:** Air-swept cryo-milling yields silky **100 to 120 mesh** powder that suspends smoothly in cold smoothies and RTD beverages without gritty sediment.\n\n## 2. Mandatory Organic & Export Documentation\n\nTo clear customs seamlessly into the US, European Union, or UK, every shipment requires verifiable chain-of-custody paperwork:\n\n| Compliance Document | Purpose for Importers |\n| :--- | :--- |\n| **NPOP / USDA NOP Certificate** | Verifies certified organic cultivation without synthetic pesticides |\n| **EU TRACES Transaction Certificate (TC)** | Mandatory lot-level organic clearance at European ports |\n| **ICP-MS Heavy Metal COA** | Confirms Lead, Cadmium, Arsenic, and Mercury within USP/EFSA limits |\n| **EtO-Free & Non-Irradiated Declaration** | Guarantees steam sterilization only (no Ethylene Oxide gas) |\n| **Phytosanitary & HS 1211.90.29 Docs** | Smooth Indian port & destination quarantine clearance |\n\n## 3. Packaging to Protect Potency in Ocean Transit\n\nMoringa’s natural polyphenols and chlorophyll oxidize rapidly when exposed to oxygen and humidity. All NutraGen 25kg bulk export cartons feature **80-micron food-grade opaque liners**, optional nitrogen flushing, and 5-ply moisture-barrier cartons stacked on ISPM-15 heat-treated pallets.",
+      "canonicalUrl": "http://localhost:6472/blog/organic-moringa-powder-export-guide",
+      "ogImage": "https://images.unsplash.com/photo-1557844352-761f2565b576?auto=format&fit=crop&w=1200&q=80",
+      "createdAt": "2026-12-03T13:29:28.745Z",
+      "updatedAt": "2026-12-13T05:48:46.602Z"
+    },
+    {
+      "_id": "043522bc-2ba6-4e41-ae17-9d54651e8666",
+      "title": "Ashwagandha Root Powder B2B Sourcing: Standardizing Withanolides for Global Brands",
+      "slug": "ashwagandha-root-powder-b2b-sourcing-withanolides",
+      "category": "Organic Botanicals",
+      "coverImage": "https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=1200&q=80",
+      "coverImageAlt": "Pure Organic Ashwagandha Root Powder standardized for Withanolides",
+      "excerpt": "Learn how to audit Ashwagandha suppliers for leaf-free root purity, HPLC Withanolide potency, Nagori cultivar grading, and EtO-free steam sterilization.",
+      "author": "Raghavendra Kulkarni, Phytochemical Specialist",
+      "readingTime": "6 min read",
+      "status": "Published",
+      "publishDate": "2026-11-15T10:30:00.000Z",
+      "views": 1490,
+      "tags": [
+        "Ashwagandha",
+        "Withanolides",
+        "Adaptogens",
+        "Nutraceuticals"
+      ],
+      "focusKeyword": "organic ashwagandha root powder bulk",
+      "metaTitle": "Organic Ashwagandha Root Powder B2B Sourcing & Withanolides Guide",
+      "metaDescription": "How global nutraceutical brands source leaf-free Nagori Organic Ashwagandha root powder from India with HPLC Withanolide COAs and EtO-free sterilization.",
+      "content": "## Ashwagandha: The Cornerstone of Global Adaptogens\n\n*Withania somnifera*—Ashwagandha—is one of the fastest-growing botanical ingredients in stress-relief gummies, sleep capsules, cognitive nootropics, and functional coffees worldwide. However, as demand skyrocketed, supply-chain shortcuts also increased across spot markets.\n\nProcurement directors for US and European supplement brands must watch for three critical quality traps when sourcing Ashwagandha root powder in bulk.\n\n## 1. Strictly 100% Root (Zero Leaf Adulteration)\n\nSome low-cost brokers spike Ashwagandha root powder with cheaper Ashwagandha leaves to artificially inflate crude \"Withanolide\" readings. Certain European and USP monographs specifically restrict **Withaferin A** levels associated with aerial leaf parts and mandate **root-only material**.\n\nAt **NutraGen Agro Tech**, our Neemuch and Mandsaur contract harvests undergo **botanical microscopy and HPLC profiling** to certify 100% pure *Withania somnifera* root—never leaves or stems.\n\n## 2. Nagori Cultivar & HPLC Standardization\n\nIndian Nagori Ashwagandha roots are prized globally for their plump starchy texture, mild earthy flavor (critical for gummies and beverages), and consistent active phytochemistry:\n\n- **Withanolides:** Tested via **HPLC** (> 2.5% natural root profile or custom extract grades).\n- **Moisture Control:** Dried below **5.0% moisture** to eliminate mold and mycotoxin risk.\n- **Particle Uniformity:** Precision **80–100 mesh** for smooth capsule filling and tablet compression.\n\n## 3. Steam Sterilization (Zero Ethylene Oxide)\n\nThe European Union enforces strict zero-tolerance limits on Ethylene Oxide (EtO) residues in botanicals. NutraGen utilizes validated **superheated steam sterilization**, reducing Total Plate Count (TPC), yeast, and mold to USP/Ph.Eur. limits while keeping the product 100% organic and chemical-free.",
+      "canonicalUrl": "http://localhost:6472/blog/ashwagandha-root-powder-b2b-sourcing-withanolides",
+      "ogImage": "https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=1200&q=80",
+      "createdAt": "2026-12-03T13:29:28.747Z",
+      "updatedAt": "2026-12-03T13:29:28.747Z"
+    },
+    {
+      "_id": "89245df1-4bed-47c6-9014-513e37e8c705",
+      "title": "How to Store Organic Botanicals & Superfood Powders for 18+ Months Without Potency Loss",
+      "slug": "how-to-store-organic-botanicals-superfood-powders",
+      "category": "Storage & Quality",
+      "coverImage": "https://images.unsplash.com/photo-1559203206-dc1d3857ec33?auto=format&fit=crop&w=1200&q=80",
+      "coverImageAlt": "Hermetically sealed organic botanical powders for 24-month potency retention",
+      "excerpt": "Bioactive compounds like curcumin, withanolides, and chlorophyll degrade rapidly under heat, light, and humidity. Follow these warehouse SOPs to lock in potency.",
+      "author": "Dr. Meenakshi Deshmukh, Botanical QA Lead",
+      "readingTime": "5 min read",
+      "status": "Published",
+      "publishDate": "2026-11-08T08:45:00.000Z",
+      "views": 1120,
+      "tags": [
+        "Storage SOP",
+        "Shelf Life",
+        "Moisture Control",
+        "Nitrogen Packing"
+      ],
+      "focusKeyword": "store organic botanical powders",
+      "metaTitle": "How to Store Organic Botanicals & Superfood Powders for 18+ Months",
+      "metaDescription": "Industrial warehouse storage SOP for organic Moringa, Ashwagandha, Turmeric, and fruit powders to preserve active potency, color, and free-flow.",
+      "content": "## Protecting Bio-Active Potency from Port to Blending Line\n\nOrganic botanicals and superfood powders carry living phytonutrients—chlorophyll in Moringa and Wheatgrass, curcuminoids in Turmeric, betalains in Beetroot, and volatile gingerols in Ginger. Unlike synthetic vitamins, natural botanicals respond sensitively to warehouse microclimates.\n\nEvery NutraGen bulk shipment leaves our plant below **5% residual moisture** inside barrier-sealed liners. Maintaining label-claim potency for 18 to 24 months in your facility depends on four disciplined practices.\n\n## 1. Relative Humidity Below 55%\n\nHygroscopic fruit and root powders (such as Organic Amla, Mango Amchur, and Beetroot) pull moisture from humid air within minutes if liners are left open. Keep dry botanical storage rooms below **55% RH** and immediately heat-seal or double-tie inner LDPE bags after sampling.\n\n## 2. Cool Ambient Temperatures (15°C – 22°C)\n\nHeat accelerates oxidation of essential oils and triggers Maillard browning in root powders. Store palletized botanicals away from skylights, hot factory walls, and steam manifolds.\n\n### Warehouse Storage Benchmarks\n\n| Botanical Category | Ideal Temp | Max Humidity | Expected Shelf Life |\n| :--- | :--- | :--- | :--- |\n| Leafy Greens (Moringa, Wheatgrass, Spinach) | 15°C – 20°C | < 50% RH | 18–24 Months |\n| Root Botanicals (Ashwagandha, Turmeric, Ginger) | 15°C – 24°C | < 55% RH | 24 Months |\n| Fruit Powders (Amla, Mango Amchur) | 12°C – 20°C | < 50% RH | 15–18 Months |\n\n## 3. Opaque UV-Barrier Containers\n\nNever store emerald green Moringa or crimson Beetroot powder in transparent bins under bright factory LEDs. UV light bleaches natural pigments within weeks. Use opaque HDPE drums or foil-laminated cartons with **Nitrogen Flushing** for long-term reserve lots.",
+      "canonicalUrl": "http://localhost:6472/blog/how-to-store-organic-botanicals-superfood-powders",
+      "ogImage": "https://images.unsplash.com/photo-1559203206-dc1d3857ec33?auto=format&fit=crop&w=1200&q=80",
+      "createdAt": "2026-12-03T13:29:28.749Z",
+      "updatedAt": "2026-12-03T13:29:28.749Z"
+    },
+    {
+      "_id": "c383019c-a396-4820-9b1b-90a6594f287a",
+      "title": "Why Global Supplement & Functional Food Brands Source Organic Herbs from India in 2026",
+      "slug": "why-global-brands-source-organic-herbs-india-2026",
+      "category": "Nutraceutical Business",
+      "coverImage": "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1200&q=80",
+      "coverImageAlt": "Regenerative organic farms in India growing Moringa and Ashwagandha",
+      "excerpt": "From 3,000-year Ayurvedic provenance to modern NPOP/USDA traceability and competitive FOB economics, discover why global formulators partner directly with Indian processors.",
+      "author": "Ananya Nair, International Trade Desk",
+      "readingTime": "6 min read",
+      "status": "Published",
+      "publishDate": "2026-10-30T11:00:00.000Z",
+      "views": 1410,
+      "tags": [
+        "Nutraceutical Trends 2026",
+        "Ayurveda",
+        "Clean Label",
+        "Direct Sourcing"
+      ],
+      "focusKeyword": "source organic herbs from India",
+      "metaTitle": "Why Global Supplement Brands Source Organic Herbs from India in 2026",
+      "metaDescription": "Explore why US, EU, and GCC nutraceutical companies source Organic Ashwagandha, Moringa, Tulsi, and Turmeric directly from Indian certified processors.",
+      "content": "## India: The Global Epicenter of Certified Organic Botanicals\n\nConsumers in New York, Berlin, London, and Dubai increasingly demand **clean-label, plant-derived functionality**—adaptogens for calm focus, natural greens for gut health, and whole-food antioxidants instead of synthetic isolates.\n\nIndia uniquely combines native biodiversity for **Ashwagandha, Moringa, Tulsi, Amla, and Turmeric** with a mature export-certified organic farming network.\n\n## 1. Native Terroir Equals Higher Bio-Active Density\n\nBotanicals produce secondary metabolites (such as Withanolides and Curcuminoids) in response to native soil minerals and climate cycles. Single-origin **Mandsaur Ashwagandha**, **Meghalaya Lakadong Turmeric**, and **Tamil Nadu Moringa** naturally achieve bio-active concentrations that greenhouse crops elsewhere struggle to match.\n\n## 2. Farm-to-Batch Traceability (No Middleman Blending)\n\nHistorically, fragmented mandi auctions mixed crops from dozens of unverified farms, causing inconsistent pesticide MRL results. Modern B2B manufacturers like **NutraGen Agro Tech Private Limited** operate direct contract grower clusters with full lot traceability—meaning batch code `NZ-2026-1124` maps straight back to the exact harvest block, drying cycle, and lab report.\n\n## 3. Ready-to-Formulate Consistency\n\nWhether your production line fills vegan HPMC capsules, extrudes protein bars, or blends instant superfood sachets, partnering directly with an integrated Indian dehydration & milling plant lowers landed cost by 20%–35% compared to multi-tier trading houses.",
+      "canonicalUrl": "http://localhost:6472/blog/why-global-brands-source-organic-herbs-india-2026",
+      "ogImage": "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1200&q=80",
+      "createdAt": "2026-12-03T13:29:28.751Z",
+      "updatedAt": "2026-12-03T13:29:28.751Z"
+    },
+    {
+      "_id": "f1c95ae7-a6b4-4caa-8c89-de2fe071d5a3",
+      "title": "Organic Turmeric & Ginger Powder: Curcumin Levels, EtO-Free Sterilization & HS Codes",
+      "slug": "organic-turmeric-ginger-curcumin-export-guide",
+      "category": "Export Guide",
+      "coverImage": "https://images.unsplash.com/photo-1559203206-dc1d3857ec33?auto=format&fit=crop&w=1200&q=80",
+      "coverImageAlt": "Golden organic turmeric and ginger powders ready for export inspection",
+      "excerpt": "Understand the difference between standard 2% culinary turmeric and 5%+ Lakadong organic turmeric, plus EU/US testing rules for gingerol, lead, and steam sterilization.",
+      "author": "Vikramaditya Joshi, Spice & Botanical Formulation Lead",
+      "readingTime": "5 min read",
+      "status": "Published",
+      "publishDate": "2026-10-21T14:00:00.000Z",
+      "views": 960,
+      "tags": [
+        "Organic Turmeric",
+        "Curcumin",
+        "Ginger Powder",
+        "HS Codes"
+      ],
+      "focusKeyword": "organic turmeric curcumin powder export",
+      "metaTitle": "Organic Turmeric & Ginger Powder: Curcumin, Testing & HS Codes",
+      "metaDescription": "Technical B2B guide to importing high-curcumin Organic Lakadong Turmeric and Wayanad Ginger powder: HPLC specs, heavy metals, and HS codes.",
+      "content": "## Moving Beyond Commodity Culinary Spices\n\nStandard supermarket turmeric averages just **1.8% to 2.5% curcumin**—fine for color in curry, but insufficient for clinical-grade golden lattes, immunity shots, and joint-support supplements.\n\n**NutraGen Organic Lakadong Turmeric** naturally delivers **5.0% to 6.2% curcuminoids** without solvent extraction, offering clean-label organic potency in whole-root powder form.\n\n## Key Quality Specifications Global Buyers Should Require\n\n1. **Curcumin & Gingerol Assay:** Verify via UV-Vis or HPLC on every batch COA.\n2. **Lead Chromate & Heavy Metal Screening:** Strictly **< 0.5 ppm Lead** verified via ICP-MS.\n3. **Aflatoxins (B1, B2, G1, G2) & Ochratoxin A:** Crucial for EU RASFF border clearance.\n4. **Correct HS Codes:**\n   - **0910.30.30** – Turmeric powder\n   - **0910.12.10** – Crushed or ground ginger\n\n## Why Cool-Milling Matters for Ginger & Turmeric\n\nTraditional hammer mills run hot, driving off volatile **turmerones** and **zingiberene** that give golden milk and ginger shots their signature therapeutic warmth. NutraGen uses temperature-monitored air-swept milling to lock in natural essential oils while delivering free-flowing 80–100 mesh granulation.",
+      "canonicalUrl": "http://localhost:6472/blog/organic-turmeric-ginger-curcumin-export-guide",
+      "ogImage": "https://images.unsplash.com/photo-1559203206-dc1d3857ec33?auto=format&fit=crop&w=1200&q=80",
+      "createdAt": "2026-12-03T13:29:28.753Z",
+      "updatedAt": "2026-12-03T13:29:28.753Z"
+    },
+    {
+      "_id": "87b7ab5b-6951-41c2-83f2-4d58514b9137",
+      "title": "Dehydrated Organic Vegetables vs Fresh: Clean-Label Economics for Global Food Brands",
+      "slug": "dehydrated-organic-vegetables-vs-fresh-clean-label",
+      "category": "Nutraceutical Business",
+      "coverImage": "https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=1200&q=80",
+      "coverImageAlt": "Certified organic dehydrated spinach, beetroot, onion, and garlic powders",
+      "excerpt": "How clean-label meal brands, infant food makers, and plant-based processors use organic beetroot, spinach, onion, and garlic powders to cut freight and eliminate waste.",
+      "author": "NutraGen Botanical Research Team",
+      "readingTime": "5 min read",
+      "status": "Published",
+      "publishDate": "2026-10-12T09:15:00.000Z",
+      "views": 1095,
+      "tags": [
+        "Organic Vegetables",
+        "Clean Label",
+        "Baby Food",
+        "Plant-Based"
+      ],
+      "focusKeyword": "dehydrated organic vegetables B2B",
+      "metaTitle": "Dehydrated Organic Vegetables vs Fresh: Clean-Label Economics",
+      "metaDescription": "Discover how clean-label food and infant nutrition brands replace fresh produce with organic beetroot, spinach, onion, and garlic powders.",
+      "content": "## Whole-Food Nutrition Without Cold-Chain Spoilage\n\nClean-label packaged food brands face a tough balancing act: consumers want recognizable organic vegetable ingredients on the back-of-pack label—**Spinach Powder, Beetroot Powder, Organic Onion, Organic Garlic**—while retailers demand 12 to 18 months of ambient shelf stability.\n\nFresh organic produce spoils rapidly without chemical preservatives, and shipping 85% water weight across oceans inflates both freight bills and carbon footprints.\n\n## Top Clean-Label Applications in 2026\n\n- **Organic Spinach & Beetroot Powders:** Replace artificial FD&C Green/Red dyes in pasta, kids' puffs, tortillas, and plant-based burger patties while adding natural iron and nitrates.\n- **Organic Onion Flakes & Garlic Powder:** Deliver standardized **1:10** and **1:5.5** fresh equivalent flavor in organic soup cups, meal kits, and frozen entrees with zero peeling waste.\n- **Organic Mango (Amchur) & Amla:** Add bright fruit acidity and natural Vitamin C without synthetic citric acid or ascorbic fillers.\n\nUse our **Interactive Yield & Bulk Quote Calculator** above to compare landed organic powder costs against fresh equivalents and lock in annual contract pricing.",
+      "canonicalUrl": "http://localhost:6472/blog/dehydrated-organic-vegetables-vs-fresh-clean-label",
+      "ogImage": "https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=1200&q=80",
+      "createdAt": "2026-12-03T13:29:28.754Z",
+      "updatedAt": "2026-12-03T13:29:28.754Z"
+    }
+  ],
+  "blogCategories": [
+    {
+      "_id": "247ce0b4-0478-4328-98d6-da1eefcaebf8",
+      "name": "Organic Botanicals",
+      "slug": "organic-botanicals",
+      "createdAt": "2026-12-13T05:38:41.051Z",
+      "updatedAt": "2026-12-13T05:38:41.051Z"
+    },
+    {
+      "_id": "43b3bd87-4a48-4678-ab44-a0b0f36f4771",
+      "name": "Export Guide",
+      "slug": "export-guide",
+      "createdAt": "2026-12-13T05:38:41.054Z",
+      "updatedAt": "2026-12-13T05:38:41.054Z"
+    },
+    {
+      "_id": "0db9c1de-5d8d-4009-9bb7-0c88618c9867",
+      "name": "Nutraceutical Business",
+      "slug": "nutraceutical-business",
+      "createdAt": "2026-12-13T05:38:41.055Z",
+      "updatedAt": "2026-12-13T05:38:41.055Z"
+    },
+    {
+      "_id": "ac54de56-ba07-4fe5-b1b7-c4352f9f3332",
+      "name": "Storage & Quality",
+      "slug": "storage-amp-quality",
+      "createdAt": "2026-12-13T05:38:41.059Z",
+      "updatedAt": "2026-12-13T05:38:41.059Z"
+    }
+  ],
+  "enquiries": [],
+  "quotes": [],
+  "sampleOrders": [],
+  "orders": [],
+  "customBlends": [],
+  "plantTours": [],
+  "buyerUsers": [],
+  "adminUsers": [
+    {
+      "_id": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "name": "NutraGen Admin",
+      "email": "admin@nutragenagrotech.com",
+      "passwordHash": "$2a$12$hDnu9HBYHZ/oCaQ3.phmR.CpEnt83OqdlEcH5KqCV1mlEVW9R7Yfe",
+      "role": "super_admin",
+      "tokenVersion": 1,
+      "createdAt": "2026-12-03T13:29:29.135Z",
+      "updatedAt": "2026-12-13T06:13:56.493Z",
+      "lastLoginAt": "2026-12-13T06:13:56.493Z",
+      "mfaSecret": "",
+      "mfaEnabled": false
+    },
+    {
+      "_id": "91c9f580-f058-44e4-b331-22cce9a5b0e8",
+      "name": "SEO Editor",
+      "email": "seo-5ed14c@nutragenagrotech.com",
+      "passwordHash": "$2a$12$UBhlsbuttdtd2yoGdDvvtesCutebqMBTCst.RkERaUns2S/iJllUO",
+      "role": "seo_editor",
+      "tokenVersion": 0,
+      "createdAt": "2026-12-03T16:33:20.109Z",
+      "updatedAt": "2026-12-03T16:33:20.652Z",
+      "lastLoginAt": "2026-12-03T16:33:20.652Z"
+    },
+    {
+      "_id": "bf58cda4-5a64-4241-9667-50db5ccc2802",
+      "name": "SEO Editor",
+      "email": "seo-069b7b@nutragenagrotech.com",
+      "passwordHash": "$2a$12$MXq91Ef5P0.S5XkdVKPLyek8Z6vjDZuTD.nlcUq7WOQEWh57xoG/O",
+      "role": "seo_editor",
+      "tokenVersion": 0,
+      "createdAt": "2026-12-03T16:39:31.660Z",
+      "updatedAt": "2026-12-03T16:39:32.192Z",
+      "lastLoginAt": "2026-12-03T16:39:32.192Z"
+    }
+  ],
+  "seoSettings": [
+    {
+      "_id": "af76c285-7a29-438d-acf2-ca36c25d1f9d",
+      "key": "global",
+      "siteTitle": "NutraGen Agro Tech Private Limited | Organic Moringa, Ashwagandha & Safed Musli",
+      "siteDescription": "Preserving Nature. Delivering Quality. From Farm to Wellness. Certified Indian manufacturer & exporter of Organic Moringa Capsules, Moringa Leaf Powder, Ashwagandha Powder & Safed Musli Powder — serving B2B importers across the USA, UK, Europe, UAE and Africa, plus direct retail orders across India.",
+      "defaultOgImage": "/images/nutragen-flyer.webp",
+      "googleAnalyticsId": "",
+      "gscVerificationCode": "",
+      "robotsTxt": "User-agent: *\nAllow: /\nDisallow: /admin\nSitemap: http://localhost:6472/sitemap.xml\n",
+      "contactPhone": "+91 79845 07975",
+      "contactEmail": "exports@nutragenagrotech.com",
+      "whatsappNumber": "917984507975",
+      "manufacturingAddress": "96, Main Choraha, Raipuria, Pali, Rajasthan, India",
+      "corporateAddress": "8/B Jay Santoshi Appt., Opp. Jivan Park, N/H 8, Isanpur (Near Narol Circle), Ahmedabad, Gujarat, India",
+      "officeAddress": "8/B Jay Santoshi Appt., Opp. Jivan Park, N/H 8, Isanpur (Near Narol Circle), Ahmedabad, Gujarat, India",
+      "gstPlaceholder": "27AABCN0000A1Z5 (Placeholder)",
+      "cinPlaceholder": "U15100MH2026PTC000000 (Placeholder)",
+      "createdAt": "2026-12-03T13:29:29.137Z",
+      "updatedAt": "2026-12-03T13:29:29.137Z"
+    }
+  ],
+  "auditLogs": [
+    {
+      "_id": "f4041cf4-3750-48d7-8988-aeb4bac7a144",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "ADMIN_LOGIN",
+      "resource": "AdminUser",
+      "resourceId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "details": "Successful login (super_admin)",
+      "ip": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Claude/18.19841.1 Chrome/156.0.8078.100 Safari/537.36 MSIX",
+      "createdAt": "2026-12-03T16:15:29.029Z",
+      "updatedAt": "2026-12-03T16:15:29.029Z"
+    },
+    {
+      "_id": "4d2a48d1-1b6b-4680-b94a-2ce21affbecd",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "ADMIN_LOGIN",
+      "resource": "AdminUser",
+      "resourceId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "details": "Successful login (super_admin)",
+      "ip": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "createdAt": "2026-12-03T16:23:35.111Z",
+      "updatedAt": "2026-12-03T16:23:35.111Z"
+    },
+    {
+      "_id": "32b8e0f6-4ae5-4a99-826d-a9cac7b2b5dc",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "ADMIN_LOGIN",
+      "resource": "AdminUser",
+      "resourceId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "details": "Successful login (super_admin)",
+      "ip": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Claude/18.19841.1 Chrome/156.0.8078.100 Safari/537.36 MSIX",
+      "createdAt": "2026-12-03T16:32:17.005Z",
+      "updatedAt": "2026-12-03T16:32:17.005Z"
+    },
+    {
+      "_id": "5e2e30f3-b5e7-461d-8d53-526e34519bac",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "ADMIN_LOGIN",
+      "resource": "AdminUser",
+      "resourceId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "details": "Successful login (super_admin)",
+      "ip": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Claude/18.19841.1 Chrome/156.0.8078.100 Safari/537.36 MSIX",
+      "createdAt": "2026-12-03T16:32:40.872Z",
+      "updatedAt": "2026-12-03T16:32:40.872Z"
+    },
+    {
+      "_id": "125f76de-f89d-4d4d-bd40-e3d41d6391dd",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "ADMIN_LOGIN",
+      "resource": "AdminUser",
+      "resourceId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "details": "Successful login (super_admin)",
+      "ip": "127.0.0.1",
+      "userAgent": "node",
+      "createdAt": "2026-12-03T16:33:19.618Z",
+      "updatedAt": "2026-12-03T16:33:19.618Z"
+    },
+    {
+      "_id": "feeadb4c-473d-4d1a-8c99-d05f4d950e63",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "CREATE_TEAM_USER",
+      "resource": "AdminUser",
+      "resourceId": "91c9f580-f058-44e4-b331-22cce9a5b0e8",
+      "details": "Added seo-5ed14c@nutragenagrotech.com with role seo_editor",
+      "ip": "127.0.0.1",
+      "userAgent": "node",
+      "createdAt": "2026-12-03T16:33:20.112Z",
+      "updatedAt": "2026-12-03T16:33:20.112Z"
+    },
+    {
+      "_id": "e83140af-8de5-4282-a287-4f65bf9d8cd6",
+      "adminId": "91c9f580-f058-44e4-b331-22cce9a5b0e8",
+      "adminEmail": "seo-5ed14c@nutragenagrotech.com",
+      "action": "ADMIN_LOGIN",
+      "resource": "AdminUser",
+      "resourceId": "91c9f580-f058-44e4-b331-22cce9a5b0e8",
+      "details": "Successful login (seo_editor)",
+      "ip": "127.0.0.1",
+      "userAgent": "node",
+      "createdAt": "2026-12-03T16:33:20.655Z",
+      "updatedAt": "2026-12-03T16:33:20.655Z"
+    },
+    {
+      "_id": "81312462-51ab-4ad8-bc85-a9eb1f5bbc09",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "UPDATE_BUYER_CONTRACT_RATE",
+      "resource": "BuyerUser",
+      "resourceId": "4ccc7f79-4bcc-4b82-836e-e19f5e412feb",
+      "details": "Set BlendTest Corp (buyer-73bc78@importer.example) contract discount to 10%",
+      "ip": "127.0.0.1",
+      "userAgent": "node",
+      "createdAt": "2026-12-03T16:33:21.261Z",
+      "updatedAt": "2026-12-03T16:33:21.261Z"
+    },
+    {
+      "_id": "83906627-4bf3-4556-9565-86699728f782",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "ENABLE_ADMIN_MFA",
+      "resource": "AdminUser",
+      "resourceId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "details": "Enabled RFC 6238 TOTP Multi-Factor Authentication",
+      "ip": "127.0.0.1",
+      "userAgent": "node",
+      "createdAt": "2026-12-03T16:33:22.353Z",
+      "updatedAt": "2026-12-03T16:33:22.353Z"
+    },
+    {
+      "_id": "d4ce0780-6270-4c33-963b-cc84a3bb848b",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "ADMIN_LOGIN_MFA",
+      "resource": "AdminUser",
+      "resourceId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "details": "MFA TOTP login verified (super_admin)",
+      "ip": "127.0.0.1",
+      "userAgent": "node",
+      "createdAt": "2026-12-03T16:33:22.910Z",
+      "updatedAt": "2026-12-03T16:33:22.910Z"
+    },
+    {
+      "_id": "4ee0e359-6b45-4b2b-a043-0d94175a0daa",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "DISABLE_ADMIN_MFA",
+      "resource": "AdminUser",
+      "resourceId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "details": "Disabled MFA after password confirmation",
+      "ip": "127.0.0.1",
+      "userAgent": "node",
+      "createdAt": "2026-12-03T16:33:23.463Z",
+      "updatedAt": "2026-12-03T16:33:23.463Z"
+    },
+    {
+      "_id": "58958182-943c-49d8-a69f-fd08d386393d",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "ADMIN_LOGIN",
+      "resource": "AdminUser",
+      "resourceId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "details": "Successful login (super_admin)",
+      "ip": "127.0.0.1",
+      "userAgent": "node",
+      "createdAt": "2026-12-03T16:39:31.062Z",
+      "updatedAt": "2026-12-03T16:39:31.062Z"
+    },
+    {
+      "_id": "e5a3f19e-1d38-46d5-880f-9290b62cbbbe",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "CREATE_TEAM_USER",
+      "resource": "AdminUser",
+      "resourceId": "bf58cda4-5a64-4241-9667-50db5ccc2802",
+      "details": "Added seo-069b7b@nutragenagrotech.com with role seo_editor",
+      "ip": "127.0.0.1",
+      "userAgent": "node",
+      "createdAt": "2026-12-03T16:39:31.663Z",
+      "updatedAt": "2026-12-03T16:39:31.663Z"
+    },
+    {
+      "_id": "3548eda5-97fd-4efd-9eea-1ab5c45bff9d",
+      "adminId": "bf58cda4-5a64-4241-9667-50db5ccc2802",
+      "adminEmail": "seo-069b7b@nutragenagrotech.com",
+      "action": "ADMIN_LOGIN",
+      "resource": "AdminUser",
+      "resourceId": "bf58cda4-5a64-4241-9667-50db5ccc2802",
+      "details": "Successful login (seo_editor)",
+      "ip": "127.0.0.1",
+      "userAgent": "node",
+      "createdAt": "2026-12-03T16:39:32.196Z",
+      "updatedAt": "2026-12-03T16:39:32.196Z"
+    },
+    {
+      "_id": "7b7ee9aa-ccd8-42b7-86bc-b515982bed7b",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "UPDATE_BUYER_CONTRACT_RATE",
+      "resource": "BuyerUser",
+      "resourceId": "8c978ba1-7f76-4e91-a157-8f95acd8b399",
+      "details": "Set BlendTest Corp (buyer-737ca7@importer.example) contract discount to 10%",
+      "ip": "127.0.0.1",
+      "userAgent": "node",
+      "createdAt": "2026-12-03T16:39:32.824Z",
+      "updatedAt": "2026-12-03T16:39:32.824Z"
+    },
+    {
+      "_id": "fa9f1667-b799-49d3-820c-9c8b5cced538",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "ENABLE_ADMIN_MFA",
+      "resource": "AdminUser",
+      "resourceId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "details": "Enabled RFC 6238 TOTP Multi-Factor Authentication",
+      "ip": "127.0.0.1",
+      "userAgent": "node",
+      "createdAt": "2026-12-03T16:39:33.973Z",
+      "updatedAt": "2026-12-03T16:39:33.973Z"
+    },
+    {
+      "_id": "919fcd05-c358-48de-b38d-2e4d609ab69d",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "ADMIN_LOGIN_MFA",
+      "resource": "AdminUser",
+      "resourceId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "details": "MFA TOTP login verified (super_admin)",
+      "ip": "127.0.0.1",
+      "userAgent": "node",
+      "createdAt": "2026-12-03T16:39:34.560Z",
+      "updatedAt": "2026-12-03T16:39:34.560Z"
+    },
+    {
+      "_id": "35098811-1fe9-4b09-88d0-aaf1e0185169",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "DISABLE_ADMIN_MFA",
+      "resource": "AdminUser",
+      "resourceId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "details": "Disabled MFA after password confirmation",
+      "ip": "127.0.0.1",
+      "userAgent": "node",
+      "createdAt": "2026-12-03T16:39:35.095Z",
+      "updatedAt": "2026-12-03T16:39:35.095Z"
+    },
+    {
+      "_id": "61f69a4f-4479-4246-ada8-2baf53d290cf",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "ADMIN_LOGIN",
+      "resource": "AdminUser",
+      "resourceId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "details": "Successful login (super_admin)",
+      "ip": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36",
+      "createdAt": "2026-12-12T10:20:12.027Z",
+      "updatedAt": "2026-12-12T10:20:12.027Z"
+    },
+    {
+      "_id": "88b24633-918d-4d8a-b0a2-ebd9b302579d",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "ADMIN_LOGIN",
+      "resource": "AdminUser",
+      "resourceId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "details": "Successful login (super_admin)",
+      "ip": "::1",
+      "userAgent": "curl/8.18.0",
+      "createdAt": "2026-12-13T05:39:25.409Z",
+      "updatedAt": "2026-12-13T05:39:25.409Z"
+    },
+    {
+      "_id": "cda15e25-f55c-419d-b830-a18d366e40fc",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "CREATE_BLOG_CATEGORY",
+      "resource": "BlogCategory",
+      "resourceId": "24ebb131-ade7-43f5-8aee-33cfc13b2c21",
+      "details": "Created category \"Case Studies\"",
+      "ip": "::1",
+      "userAgent": "curl/8.18.0",
+      "createdAt": "2026-12-13T05:39:31.920Z",
+      "updatedAt": "2026-12-13T05:39:31.920Z"
+    },
+    {
+      "_id": "30e81552-0595-4b29-9156-79f8968c8dd9",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "CREATE_BLOG",
+      "resource": "Blog",
+      "resourceId": "e06b8edf-69ff-405f-9175-ef3d83e7ce81",
+      "details": "Created blog \"Test Article Publishing Flow\" (Draft)",
+      "ip": "::1",
+      "userAgent": "curl/8.18.0",
+      "createdAt": "2026-12-13T05:39:32.010Z",
+      "updatedAt": "2026-12-13T05:39:32.010Z"
+    },
+    {
+      "_id": "6872c42f-aac7-4a52-bd37-ebcdfbd2de7c",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "DELETE_BLOG",
+      "resource": "Blog",
+      "resourceId": "e06b8edf-69ff-405f-9175-ef3d83e7ce81",
+      "details": "Deleted blog \"Test Article Publishing Flow\"",
+      "ip": "::1",
+      "userAgent": "curl/8.18.0",
+      "createdAt": "2026-12-13T05:39:37.475Z",
+      "updatedAt": "2026-12-13T05:39:37.475Z"
+    },
+    {
+      "_id": "c014ad81-9428-4029-b5fc-900271a7e040",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "DELETE_BLOG_CATEGORY",
+      "resource": "BlogCategory",
+      "resourceId": "24ebb131-ade7-43f5-8aee-33cfc13b2c21",
+      "details": "Deleted category \"Case Studies\"",
+      "ip": "::1",
+      "userAgent": "curl/8.18.0",
+      "createdAt": "2026-12-13T05:39:37.684Z",
+      "updatedAt": "2026-12-13T05:39:37.684Z"
+    },
+    {
+      "_id": "f9f0cebf-6abf-4758-9aba-58ae402c62e7",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "ADMIN_LOGIN",
+      "resource": "AdminUser",
+      "resourceId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "details": "Successful login (super_admin)",
+      "ip": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36",
+      "createdAt": "2026-12-13T05:45:56.091Z",
+      "updatedAt": "2026-12-13T05:45:56.091Z"
+    },
+    {
+      "_id": "7c176446-4af5-4437-ad69-ac039169f2d0",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "CREATE_BLOG_CATEGORY",
+      "resource": "BlogCategory",
+      "resourceId": "05a55991-a0de-4065-88ed-a3ef8e379661",
+      "details": "Created category \"Playwright Test Category\"",
+      "ip": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36",
+      "createdAt": "2026-12-13T05:45:57.141Z",
+      "updatedAt": "2026-12-13T05:45:57.141Z"
+    },
+    {
+      "_id": "38b3a474-1f72-4691-970e-c5830ae30aca",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "ADMIN_LOGIN",
+      "resource": "AdminUser",
+      "resourceId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "details": "Successful login (super_admin)",
+      "ip": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36",
+      "createdAt": "2026-12-13T05:46:09.748Z",
+      "updatedAt": "2026-12-13T05:46:09.748Z"
+    },
+    {
+      "_id": "cc27ddc3-647f-4e86-9b78-b6f38e247d39",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "ADMIN_LOGIN",
+      "resource": "AdminUser",
+      "resourceId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "details": "Successful login (super_admin)",
+      "ip": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36",
+      "createdAt": "2026-12-13T05:46:22.236Z",
+      "updatedAt": "2026-12-13T05:46:22.236Z"
+    },
+    {
+      "_id": "10651ecf-6eb8-4f19-9279-2b9571fb8368",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "CREATE_BLOG",
+      "resource": "Blog",
+      "resourceId": "7b10a7a3-f111-4b2d-be4d-819bdf26a291",
+      "details": "Created blog \"Playwright Automated Test Article\" (Draft)",
+      "ip": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36",
+      "createdAt": "2026-12-13T05:46:25.473Z",
+      "updatedAt": "2026-12-13T05:46:25.473Z"
+    },
+    {
+      "_id": "103c92d3-cc5f-4d62-a8ab-cb4816f47c34",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "DELETE_BLOG",
+      "resource": "Blog",
+      "resourceId": "7b10a7a3-f111-4b2d-be4d-819bdf26a291",
+      "details": "Deleted blog \"Playwright Automated Test Article\"",
+      "ip": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36",
+      "createdAt": "2026-12-13T05:46:27.024Z",
+      "updatedAt": "2026-12-13T05:46:27.024Z"
+    },
+    {
+      "_id": "1f6abad7-fa27-46ec-a35f-13a903a17c4c",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "ADMIN_LOGIN",
+      "resource": "AdminUser",
+      "resourceId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "details": "Successful login (super_admin)",
+      "ip": "::1",
+      "userAgent": "curl/8.18.0",
+      "createdAt": "2026-12-13T05:47:10.024Z",
+      "updatedAt": "2026-12-13T05:47:10.024Z"
+    },
+    {
+      "_id": "b96ab91b-9cf7-49b4-b003-a711ccfa0337",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "DELETE_BLOG_CATEGORY",
+      "resource": "BlogCategory",
+      "resourceId": "05a55991-a0de-4065-88ed-a3ef8e379661",
+      "details": "Deleted category \"Playwright Test Category\"",
+      "ip": "::1",
+      "userAgent": "curl/8.18.0",
+      "createdAt": "2026-12-13T05:47:20.855Z",
+      "updatedAt": "2026-12-13T05:47:20.855Z"
+    },
+    {
+      "_id": "b0c88e4e-baca-4fe2-a4c4-7d84d5521883",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "ADMIN_LOGIN",
+      "resource": "AdminUser",
+      "resourceId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "details": "Successful login (super_admin)",
+      "ip": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36",
+      "createdAt": "2026-12-13T05:47:33.334Z",
+      "updatedAt": "2026-12-13T05:47:33.334Z"
+    },
+    {
+      "_id": "f1d8a900-eb14-4def-9905-abfc3f8bb44d",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "CREATE_BLOG_CATEGORY",
+      "resource": "BlogCategory",
+      "resourceId": "c2f3deba-3cb6-41d1-a572-19a8d65386bf",
+      "details": "Created category \"Debug Test Category\"",
+      "ip": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36",
+      "createdAt": "2026-12-13T05:47:34.448Z",
+      "updatedAt": "2026-12-13T05:47:34.448Z"
+    },
+    {
+      "_id": "71bf4046-d1d5-461d-8061-bc4661ec8e6c",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "CREATE_BLOG",
+      "resource": "Blog",
+      "resourceId": "fb6b46ee-d16d-4376-8eef-2ee16ab0b5d5",
+      "details": "Created blog \"Debug Automated Test Article\" (Draft)",
+      "ip": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36",
+      "createdAt": "2026-12-13T05:47:36.633Z",
+      "updatedAt": "2026-12-13T05:47:36.633Z"
+    },
+    {
+      "_id": "dd43cbb0-09d8-44ea-9b23-e0c34903e8e1",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "DELETE_BLOG",
+      "resource": "Blog",
+      "resourceId": "fb6b46ee-d16d-4376-8eef-2ee16ab0b5d5",
+      "details": "Deleted blog \"Debug Automated Test Article\"",
+      "ip": "::1",
+      "userAgent": "curl/8.18.0",
+      "createdAt": "2026-12-13T05:47:46.161Z",
+      "updatedAt": "2026-12-13T05:47:46.161Z"
+    },
+    {
+      "_id": "e9106208-4259-4026-809a-02ca858c4d3f",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "DELETE_BLOG_CATEGORY",
+      "resource": "BlogCategory",
+      "resourceId": "c2f3deba-3cb6-41d1-a572-19a8d65386bf",
+      "details": "Deleted category \"Debug Test Category\"",
+      "ip": "::1",
+      "userAgent": "curl/8.18.0",
+      "createdAt": "2026-12-13T05:47:46.392Z",
+      "updatedAt": "2026-12-13T05:47:46.392Z"
+    },
+    {
+      "_id": "90d72939-2483-4695-846d-5476a2d12af6",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "ADMIN_LOGIN",
+      "resource": "AdminUser",
+      "resourceId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "details": "Successful login (super_admin)",
+      "ip": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36",
+      "createdAt": "2026-12-13T05:47:54.244Z",
+      "updatedAt": "2026-12-13T05:47:54.244Z"
+    },
+    {
+      "_id": "3f3cd452-de87-498f-bdfc-5983a0c491f5",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "ADMIN_LOGIN",
+      "resource": "AdminUser",
+      "resourceId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "details": "Successful login (super_admin)",
+      "ip": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36",
+      "createdAt": "2026-12-13T05:48:19.702Z",
+      "updatedAt": "2026-12-13T05:48:19.702Z"
+    },
+    {
+      "_id": "93044587-a144-452a-b1e6-e8cecf70276c",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "ADMIN_LOGIN",
+      "resource": "AdminUser",
+      "resourceId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "details": "Successful login (super_admin)",
+      "ip": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "createdAt": "2026-12-13T05:52:26.697Z",
+      "updatedAt": "2026-12-13T05:52:26.697Z"
+    },
+    {
+      "_id": "02304d93-a379-4da7-9861-fd4e69b68147",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "ADMIN_LOGIN",
+      "resource": "AdminUser",
+      "resourceId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "details": "Successful login (super_admin)",
+      "ip": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "createdAt": "2026-12-13T05:52:54.981Z",
+      "updatedAt": "2026-12-13T05:52:54.981Z"
+    },
+    {
+      "_id": "b4cbd7f0-89f0-49fc-8ae6-67252fda7bc9",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "ADMIN_LOGIN",
+      "resource": "AdminUser",
+      "resourceId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "details": "Successful login (super_admin)",
+      "ip": "::1",
+      "userAgent": "curl/8.18.0",
+      "createdAt": "2026-12-13T05:53:21.792Z",
+      "updatedAt": "2026-12-13T05:53:21.792Z"
+    },
+    {
+      "_id": "b5c4a5d4-48b4-475b-9d9f-631257966a65",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "DELETE_PRODUCT",
+      "resource": "Product",
+      "resourceId": "7198d3cb-7372-4996-a9b3-e6ffc5827060",
+      "details": "Deleted product Spinach Powder",
+      "ip": "::1",
+      "userAgent": "curl/8.18.0",
+      "createdAt": "2026-12-13T05:53:22.053Z",
+      "updatedAt": "2026-12-13T05:53:22.053Z"
+    },
+    {
+      "_id": "1f54f11a-dc27-4b1c-b63d-431ce4483c13",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "ADMIN_LOGIN",
+      "resource": "AdminUser",
+      "resourceId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "details": "Successful login (super_admin)",
+      "ip": "::1",
+      "userAgent": "curl/8.18.0",
+      "createdAt": "2026-12-13T05:59:16.006Z",
+      "updatedAt": "2026-12-13T05:59:16.006Z"
+    },
+    {
+      "_id": "831ab0df-c7f0-495d-9a0e-739c3a87bdda",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "CHANGE_ADMIN_PASSWORD",
+      "resource": "AdminUser",
+      "resourceId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "details": "Admin password rotated and prior sessions invalidated",
+      "ip": "::1",
+      "userAgent": "curl/8.18.0",
+      "createdAt": "2026-12-13T05:59:42.685Z",
+      "updatedAt": "2026-12-13T05:59:42.685Z"
+    },
+    {
+      "_id": "1018e0cd-65a9-4784-9933-f43ef821b817",
+      "adminId": "system",
+      "adminEmail": "system",
+      "action": "ADMIN_LOGIN_FAILED",
+      "resource": "AdminUser",
+      "resourceId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "details": "Wrong password for admin@nutragenagrotech.com",
+      "ip": "::1",
+      "userAgent": "curl/8.18.0",
+      "createdAt": "2026-12-13T05:59:46.985Z",
+      "updatedAt": "2026-12-13T05:59:46.985Z"
+    },
+    {
+      "_id": "cd3e3d2e-4176-46b6-b8e0-000be0bce182",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "ADMIN_LOGIN",
+      "resource": "AdminUser",
+      "resourceId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "details": "Successful login (super_admin)",
+      "ip": "::1",
+      "userAgent": "curl/8.18.0",
+      "createdAt": "2026-12-13T05:59:47.555Z",
+      "updatedAt": "2026-12-13T05:59:47.555Z"
+    },
+    {
+      "_id": "14f3f971-25c9-4c24-b04c-0a65eafb7181",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "DELETE_ORDER",
+      "resource": "Order",
+      "resourceId": "779c2f5a-30e0-4233-a43c-72dc78d57b09",
+      "details": "Removed order NZO-4036",
+      "ip": "::1",
+      "userAgent": "curl/8.18.0",
+      "createdAt": "2026-12-13T06:08:07.262Z",
+      "updatedAt": "2026-12-13T06:08:07.262Z"
+    },
+    {
+      "_id": "aa54b88c-af1d-49c2-8ef2-6ced8d4b6710",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "DELETE_CRM_CUSTOMER",
+      "resource": "Customer",
+      "resourceId": "qa@example.test",
+      "details": "Removed 1 record(s) across all CRM sources for qa@example.test",
+      "ip": "::1",
+      "userAgent": "curl/8.18.0",
+      "createdAt": "2026-12-13T06:09:42.737Z",
+      "updatedAt": "2026-12-13T06:09:42.737Z"
+    },
+    {
+      "_id": "ef7654fd-362e-4069-b5ba-ec12fc17887e",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "DELETE_CRM_CUSTOMER",
+      "resource": "Customer",
+      "resourceId": "qa@example.com",
+      "details": "Removed 1 record(s) across all CRM sources for qa@example.com",
+      "ip": "::1",
+      "userAgent": "curl/8.18.0",
+      "createdAt": "2026-12-13T06:09:42.934Z",
+      "updatedAt": "2026-12-13T06:09:42.934Z"
+    },
+    {
+      "_id": "531ceec5-e9a8-47f5-80b1-aa45577bcd3d",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "DELETE_CRM_CUSTOMER",
+      "resource": "Customer",
+      "resourceId": "bola1-62788b@importer.example",
+      "details": "Removed 2 record(s) across all CRM sources for bola1-62788b@importer.example",
+      "ip": "::1",
+      "userAgent": "curl/8.18.0",
+      "createdAt": "2026-12-13T06:09:43.108Z",
+      "updatedAt": "2026-12-13T06:09:43.108Z"
+    },
+    {
+      "_id": "28ad1157-706b-4f11-b48d-d8f306060508",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "DELETE_CRM_CUSTOMER",
+      "resource": "Customer",
+      "resourceId": "bola2-bf8dc8@competitor.example",
+      "details": "Removed 1 record(s) across all CRM sources for bola2-bf8dc8@competitor.example",
+      "ip": "::1",
+      "userAgent": "curl/8.18.0",
+      "createdAt": "2026-12-13T06:09:43.288Z",
+      "updatedAt": "2026-12-13T06:09:43.288Z"
+    },
+    {
+      "_id": "10e61730-aa6a-4a04-9a05-e49e399622e3",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "DELETE_CRM_CUSTOMER",
+      "resource": "Customer",
+      "resourceId": "klaus@eurobio.example",
+      "details": "Removed 4 record(s) across all CRM sources for klaus@eurobio.example",
+      "ip": "::1",
+      "userAgent": "curl/8.18.0",
+      "createdAt": "2026-12-13T06:09:43.473Z",
+      "updatedAt": "2026-12-13T06:09:43.473Z"
+    },
+    {
+      "_id": "49c23764-5bce-4b1d-9a4b-73b903f9eb61",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "DELETE_CRM_CUSTOMER",
+      "resource": "Customer",
+      "resourceId": "buyer-737ca7@importer.example",
+      "details": "Removed 3 record(s) across all CRM sources for buyer-737ca7@importer.example",
+      "ip": "::1",
+      "userAgent": "curl/8.18.0",
+      "createdAt": "2026-12-13T06:09:43.666Z",
+      "updatedAt": "2026-12-13T06:09:43.666Z"
+    },
+    {
+      "_id": "2855fe30-1496-4149-8dcd-52af548b2273",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "DELETE_CRM_CUSTOMER",
+      "resource": "Customer",
+      "resourceId": "anita@globalsupp.example",
+      "details": "Removed 2 record(s) across all CRM sources for anita@globalsupp.example",
+      "ip": "::1",
+      "userAgent": "curl/8.18.0",
+      "createdAt": "2026-12-13T06:09:43.850Z",
+      "updatedAt": "2026-12-13T06:09:43.850Z"
+    },
+    {
+      "_id": "ec56015f-aa2c-4507-a414-b03ee46ee0fb",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "DELETE_CRM_CUSTOMER",
+      "resource": "Customer",
+      "resourceId": "marcus@terrapulse.example",
+      "details": "Removed 2 record(s) across all CRM sources for marcus@terrapulse.example",
+      "ip": "::1",
+      "userAgent": "curl/8.18.0",
+      "createdAt": "2026-12-13T06:09:44.025Z",
+      "updatedAt": "2026-12-13T06:09:44.025Z"
+    },
+    {
+      "_id": "68b6ddc0-32ff-4c8e-9c5d-e1200161ccaf",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "DELETE_CRM_CUSTOMER",
+      "resource": "Customer",
+      "resourceId": "rohan@bionutra.example",
+      "details": "Removed 2 record(s) across all CRM sources for rohan@bionutra.example",
+      "ip": "::1",
+      "userAgent": "curl/8.18.0",
+      "createdAt": "2026-12-13T06:09:44.228Z",
+      "updatedAt": "2026-12-13T06:09:44.228Z"
+    },
+    {
+      "_id": "9f78b1cd-cdf5-4122-8590-2f7840624d23",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "DELETE_CRM_CUSTOMER",
+      "resource": "Customer",
+      "resourceId": "bola1-aea4db@importer.example",
+      "details": "Removed 2 record(s) across all CRM sources for bola1-aea4db@importer.example",
+      "ip": "::1",
+      "userAgent": "curl/8.18.0",
+      "createdAt": "2026-12-13T06:09:44.400Z",
+      "updatedAt": "2026-12-13T06:09:44.400Z"
+    },
+    {
+      "_id": "663925c4-4a9b-4af0-9e98-bfbdce054c74",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "DELETE_CRM_CUSTOMER",
+      "resource": "Customer",
+      "resourceId": "bola2-afefe7@competitor.example",
+      "details": "Removed 1 record(s) across all CRM sources for bola2-afefe7@competitor.example",
+      "ip": "::1",
+      "userAgent": "curl/8.18.0",
+      "createdAt": "2026-12-13T06:09:44.556Z",
+      "updatedAt": "2026-12-13T06:09:44.556Z"
+    },
+    {
+      "_id": "7974f9a2-e567-4455-9f90-8bc0e454a822",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "DELETE_CRM_CUSTOMER",
+      "resource": "Customer",
+      "resourceId": "buyer-73bc78@importer.example",
+      "details": "Removed 3 record(s) across all CRM sources for buyer-73bc78@importer.example",
+      "ip": "::1",
+      "userAgent": "curl/8.18.0",
+      "createdAt": "2026-12-13T06:09:44.737Z",
+      "updatedAt": "2026-12-13T06:09:44.737Z"
+    },
+    {
+      "_id": "92839440-e251-4bfe-8d76-42df49896bf0",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "DELETE_CRM_CUSTOMER",
+      "resource": "Customer",
+      "resourceId": "buyer5@example.com",
+      "details": "Removed 1 record(s) across all CRM sources for buyer5@example.com",
+      "ip": "::1",
+      "userAgent": "curl/8.18.0",
+      "createdAt": "2026-12-13T06:09:44.886Z",
+      "updatedAt": "2026-12-13T06:09:44.886Z"
+    },
+    {
+      "_id": "4cde78d1-2e84-419d-8b41-decda81d1173",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "DELETE_CRM_CUSTOMER",
+      "resource": "Customer",
+      "resourceId": "buyer4@example.com",
+      "details": "Removed 2 record(s) across all CRM sources for buyer4@example.com",
+      "ip": "::1",
+      "userAgent": "curl/8.18.0",
+      "createdAt": "2026-12-13T06:09:45.036Z",
+      "updatedAt": "2026-12-13T06:09:45.036Z"
+    },
+    {
+      "_id": "012f4e31-fa96-4798-9dc3-f3e6c64a5826",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "DELETE_CRM_CUSTOMER",
+      "resource": "Customer",
+      "resourceId": "buyer3@example.com",
+      "details": "Removed 3 record(s) across all CRM sources for buyer3@example.com",
+      "ip": "::1",
+      "userAgent": "curl/8.18.0",
+      "createdAt": "2026-12-13T06:09:45.223Z",
+      "updatedAt": "2026-12-13T06:09:45.223Z"
+    },
+    {
+      "_id": "a08d93e3-e460-47ba-9888-99c40345dede",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "DELETE_CRM_CUSTOMER",
+      "resource": "Customer",
+      "resourceId": "buyer2@example.com",
+      "details": "Removed 3 record(s) across all CRM sources for buyer2@example.com",
+      "ip": "::1",
+      "userAgent": "curl/8.18.0",
+      "createdAt": "2026-12-13T06:09:45.431Z",
+      "updatedAt": "2026-12-13T06:09:45.431Z"
+    },
+    {
+      "_id": "caf16589-ce3e-4bd4-9fd4-5d2a82f49f62",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "DELETE_CRM_CUSTOMER",
+      "resource": "Customer",
+      "resourceId": "buyer1@example.com",
+      "details": "Removed 3 record(s) across all CRM sources for buyer1@example.com",
+      "ip": "::1",
+      "userAgent": "curl/8.18.0",
+      "createdAt": "2026-12-13T06:09:45.630Z",
+      "updatedAt": "2026-12-13T06:09:45.630Z"
+    },
+    {
+      "_id": "1ed31cc6-290b-471b-8c78-2e7bfb8dc477",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "DELETE_CRM_CUSTOMER",
+      "resource": "Customer",
+      "resourceId": "buyer0@example.com",
+      "details": "Removed 3 record(s) across all CRM sources for buyer0@example.com",
+      "ip": "::1",
+      "userAgent": "curl/8.18.0",
+      "createdAt": "2026-12-13T06:09:45.841Z",
+      "updatedAt": "2026-12-13T06:09:45.841Z"
+    },
+    {
+      "_id": "8025a080-fc23-45b4-ae49-7fea03dd44b7",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "DELETE_CRM_CUSTOMER",
+      "resource": "Customer",
+      "resourceId": "qa42310@example.com",
+      "details": "Removed 4 record(s) across all CRM sources for qa42310@example.com",
+      "ip": "::1",
+      "userAgent": "curl/8.18.0",
+      "createdAt": "2026-12-13T06:09:46.046Z",
+      "updatedAt": "2026-12-13T06:09:46.046Z"
+    },
+    {
+      "_id": "599c64cf-e4c6-4af3-80d6-2ef30d098293",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "DELETE_CRM_CUSTOMER",
+      "resource": "Customer",
+      "resourceId": "priyankameena4656@gmail.com",
+      "details": "Removed 1 record(s) across all CRM sources for priyankameena4656@gmail.com",
+      "ip": "::1",
+      "userAgent": "curl/8.18.0",
+      "createdAt": "2026-12-13T06:09:46.214Z",
+      "updatedAt": "2026-12-13T06:09:46.214Z"
+    },
+    {
+      "_id": "b693c748-80e6-4678-9c07-9161e6d4f614",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "DELETE_CRM_CUSTOMER",
+      "resource": "Customer",
+      "resourceId": "b@example.com",
+      "details": "Removed 1 record(s) across all CRM sources for b@example.com",
+      "ip": "::1",
+      "userAgent": "curl/8.18.0",
+      "createdAt": "2026-12-13T06:09:46.399Z",
+      "updatedAt": "2026-12-13T06:09:46.399Z"
+    },
+    {
+      "_id": "90b96fcd-5de6-40f6-b978-ff26caf74393",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "DELETE_CRM_CUSTOMER",
+      "resource": "Customer",
+      "resourceId": "t@example.com",
+      "details": "Removed 1 record(s) across all CRM sources for t@example.com",
+      "ip": "::1",
+      "userAgent": "curl/8.18.0",
+      "createdAt": "2026-12-13T06:09:46.535Z",
+      "updatedAt": "2026-12-13T06:09:46.535Z"
+    },
+    {
+      "_id": "e1333f74-4ec0-4a9f-b38d-c2f47e596019",
+      "adminId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "adminEmail": "admin@nutragenagrotech.com",
+      "action": "ADMIN_LOGIN",
+      "resource": "AdminUser",
+      "resourceId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "details": "Successful login (super_admin)",
+      "ip": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36",
+      "createdAt": "2026-12-13T06:13:56.498Z",
+      "updatedAt": "2026-12-13T06:13:56.498Z"
+    },
+    {
+      "_id": "20ab1568-35de-4bc7-8612-5b04751866e3",
+      "adminId": "system",
+      "adminEmail": "system",
+      "action": "ADMIN_LOGIN_FAILED",
+      "resource": "AdminUser",
+      "resourceId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "details": "Wrong password for admin@nutragenagrotech.com",
+      "ip": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "createdAt": "2026-12-13T06:26:08.017Z",
+      "updatedAt": "2026-12-13T06:26:08.017Z"
+    },
+    {
+      "_id": "8e359ec6-858d-4708-83ff-c6c69abb5625",
+      "adminId": "system",
+      "adminEmail": "system",
+      "action": "ADMIN_LOGIN_FAILED",
+      "resource": "AdminUser",
+      "resourceId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "details": "Wrong password for admin@nutragenagrotech.com",
+      "ip": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "createdAt": "2026-12-13T06:27:16.466Z",
+      "updatedAt": "2026-12-13T06:27:16.466Z"
+    },
+    {
+      "_id": "9dd8e3a6-62c8-45fa-8d28-69a8f6925654",
+      "adminId": "system",
+      "adminEmail": "system",
+      "action": "ADMIN_LOGIN_FAILED",
+      "resource": "AdminUser",
+      "resourceId": "f833e81d-281f-4d07-8ea2-a5d1d372d164",
+      "details": "Wrong password for admin@nutragenagrotech.com",
+      "ip": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "createdAt": "2026-12-13T06:27:17.854Z",
+      "updatedAt": "2026-12-13T06:27:17.854Z"
+    },
+    {
+      "_id": "772e652e-f9d6-440d-810c-3191c3db1e6f",
+      "adminId": "system",
+      "adminEmail": "system",
+      "action": "ADMIN_LOGIN_FAILED",
+      "resource": "AdminUser",
+      "resourceId": "",
+      "details": "Unknown account attempt: admin@neutrazineagrotec.com",
+      "ip": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "createdAt": "2026-12-13T06:27:31.050Z",
+      "updatedAt": "2026-12-13T06:27:31.050Z"
+    }
+  ],
+  "batchRecords": [
+    {
+      "_id": "eb9de31b-d2a2-4e47-a5ce-0a2369e78d48",
+      "batchCode": "NZ-2026-1124",
+      "productName": "Organic Moringa Leaf Powder (100 Mesh)",
+      "packingDate": "2026-11-24",
+      "expiryDate": "2028-11-23",
+      "moisturePercent": "4.3%",
+      "microbialCount": "TPC < 10,000 CFU/g | Heavy Metals & EtO: ND (USP/EU)",
+      "farmOrigin": "Dindigul NPOP Organic Cluster #14, Tamil Nadu, India",
+      "labReportId": "LAB-NZ-2026-8841",
+      "qcStatus": "PASSED",
+      "createdAt": "2026-12-03T13:29:28.756Z",
+      "updatedAt": "2026-12-03T13:29:28.756Z"
+    },
+    {
+      "_id": "0c4b3ccb-be11-4b7f-b225-64cc29b73b87",
+      "batchCode": "NZ-2026-1189",
+      "productName": "Organic Ashwagandha Root Powder (>2.5% Withanolides)",
+      "packingDate": "2026-11-18",
+      "expiryDate": "2028-11-17",
+      "moisturePercent": "4.6%",
+      "microbialCount": "Leaf-Free Verified | HPLC Withanolides: 2.84% | EtO-Free",
+      "farmOrigin": "Neemuch Organic Contract Farm #09, MP, India",
+      "labReportId": "LAB-NZ-2026-8892",
+      "qcStatus": "PASSED",
+      "createdAt": "2026-12-03T13:29:28.758Z",
+      "updatedAt": "2026-12-03T13:29:28.758Z"
+    },
+    {
+      "_id": "f6522c5e-cb69-4565-aa89-9a18bf1489c3",
+      "batchCode": "NZ-2026-1205",
+      "productName": "Organic Lakadong Turmeric Powder (5.6% Curcumin)",
+      "packingDate": "2026-11-29",
+      "expiryDate": "2028-11-28",
+      "moisturePercent": "4.2%",
+      "microbialCount": "Lead < 0.2 ppm | Aflatoxins: Absent | USDA/EU Organic",
+      "farmOrigin": "Jaintia Hills Organic Co-op, Meghalaya, India",
+      "labReportId": "LAB-NZ-2026-8910",
+      "qcStatus": "PASSED",
+      "createdAt": "2026-12-03T13:29:28.759Z",
+      "updatedAt": "2026-12-03T13:29:28.759Z"
+    },
+    {
+      "_id": "6dcadf5a-a201-466a-a420-8b7d7640e997",
+      "batchCode": "NZ-2026-1042",
+      "productName": "Organic Safed Musli Powder (38%+ Natural Saponins)",
+      "packingDate": "2026-11-28",
+      "expiryDate": "2028-11-27",
+      "moisturePercent": "4.4%",
+      "microbialCount": "Pure Peeled Root | Saponins: 39.2% | EtO-Free",
+      "farmOrigin": "Raipuria Organic Cluster #04, Pali, Rajasthan, India",
+      "labReportId": "LAB-NZ-2026-8703",
+      "qcStatus": "PASSED",
+      "createdAt": "2026-12-03T13:29:28.760Z",
+      "updatedAt": "2026-12-03T13:29:28.760Z"
+    }
+  ],
+  "crmItems": [],
+  "messages": []
+}

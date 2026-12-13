@@ -304,6 +304,47 @@ router.get('/customers/:email', async (req, res, next) => {
   }
 });
 
+// Deletes a customer and every record tied to their email across all CRM source collections
+// (enquiries, quotes, sample kits, custom blends, plant tours, buyer-portal account, notes/tasks, messages).
+// Restricted to super_admin given the blast radius of removing a full customer history at once.
+router.delete('/customers/:email', requireRole('super_admin'), async (req, res, next) => {
+  try {
+    const email = norm(decodeURIComponent(req.params.email));
+    if (!email) return res.status(400).json({ error: 'Invalid email' });
+
+    const targets = [
+      ['buyerUsers', 'email'],
+      ['enquiries', 'email'],
+      ['quotes', 'email'],
+      ['sampleOrders', 'email'],
+      ['customBlends', 'email'],
+      ['plantTours', 'email'],
+      ['messages', 'buyerEmail'],
+      ['crmItems', 'customerEmail'],
+    ];
+    let deletedCount = 0;
+    for (const [collection, field] of targets) {
+      const rows = await db[collection].find({});
+      const matches = rows.filter((r) => norm(r[field]) === email);
+      for (const row of matches) {
+        await db[collection].deleteById(row._id);
+        deletedCount += 1;
+      }
+    }
+    if (deletedCount === 0) return res.status(404).json({ error: 'Customer not found' });
+
+    await recordAudit(req, {
+      action: 'DELETE_CRM_CUSTOMER',
+      resource: 'Customer',
+      resourceId: email,
+      details: `Removed ${deletedCount} record(s) across all CRM sources for ${email}`,
+    });
+    res.json({ ok: true, deleted: deletedCount });
+  } catch (err) {
+    next(err);
+  }
+});
+
 router.post('/items', async (req, res, next) => {
   try {
     const type = String(req.body?.type || '');

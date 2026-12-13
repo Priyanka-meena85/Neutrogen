@@ -20,12 +20,16 @@ function toSlug(text) {
     .replace(/-+/g, '-');
 }
 
-export default function BlogSeoEditor({ initialBlog, token, onSaved, onCancel }) {
+const DEFAULT_CATEGORIES = ['Organic Botanicals', 'Export Guide', 'Nutraceutical Business', 'Storage & Quality'];
+
+export default function BlogSeoEditor({ initialBlog, token, categories, onSaved, onCancel }) {
   const isEditing = Boolean(initialBlog?._id);
+  const categoryOptions = categories?.length ? categories : DEFAULT_CATEGORIES;
   const [form, setForm] = useState({
     title: initialBlog?.title || '',
     slug: initialBlog?.slug || '',
-    category: initialBlog?.category || 'Organic Botanicals',
+    type: initialBlog?.type || 'Blog',
+    category: initialBlog?.category || categoryOptions[0],
     coverImage:
       initialBlog?.coverImage ||
       'https://images.unsplash.com/photo-1557844352-761f2565b576?auto=format&fit=crop&w=1200&q=80',
@@ -120,6 +124,7 @@ export default function BlogSeoEditor({ initialBlog, token, onSaved, onCancel })
       const payload = {
         title: form.title,
         slug: form.slug || toSlug(form.title),
+        type: form.type,
         category: form.category,
         coverImage: form.coverImage,
         coverImageAlt: form.coverImageAlt || form.title,
@@ -226,11 +231,26 @@ export default function BlogSeoEditor({ initialBlog, token, onSaved, onCancel })
                 onChange={(e) => setForm({ ...form, category: e.target.value })}
                 className="mt-1 w-full rounded-2xl border border-forest/15 bg-cream/40 px-4 py-2.5 text-xs font-bold text-forest outline-none"
               >
-                <option value="Organic Botanicals">Organic Botanicals</option>
-                <option value="Export Guide">Export Guide</option>
-                <option value="Nutraceutical Business">Nutraceutical Business</option>
-                <option value="Storage & Quality">Storage &amp; Quality</option>
+                {categoryOptions.map((c) => (
+                  <option key={c} value={c}>{c}</option>
+                ))}
               </select>
+            </div>
+          </div>
+
+          <div>
+            <label className="text-xs font-bold text-forest">Content type *</label>
+            <div className="mt-1 flex gap-2">
+              {['Blog', 'Article'].map((t) => (
+                <button
+                  key={t}
+                  type="button"
+                  onClick={() => setForm({ ...form, type: t })}
+                  className={`rounded-2xl px-4 py-2 text-xs font-extrabold ${form.type === t ? 'bg-forest text-white' : 'border border-forest/15 bg-cream/40 text-forest'}`}
+                >
+                  {t}
+                </button>
+              ))}
             </div>
           </div>
 

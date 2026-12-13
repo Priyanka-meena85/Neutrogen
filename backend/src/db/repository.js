@@ -134,9 +134,11 @@ function wrapModel(mongooseModel, localName) {
 export const db = {
   products: wrapModel(Models.Product, 'products'),
   blogs: wrapModel(Models.Blog, 'blogs'),
+  blogCategories: wrapModel(Models.BlogCategory, 'blogCategories'),
   enquiries: wrapModel(Models.Enquiry, 'enquiries'),
   quotes: wrapModel(Models.Quote, 'quotes'),
   sampleOrders: wrapModel(Models.SampleOrder, 'sampleOrders'),
+  orders: wrapModel(Models.Order, 'orders'),
   customBlends: wrapModel(Models.CustomBlend, 'customBlends'),
   plantTours: wrapModel(Models.PlantTour, 'plantTours'),
   buyerUsers: wrapModel(Models.BuyerUser, 'buyerUsers'),

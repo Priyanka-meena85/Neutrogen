@@ -9,6 +9,7 @@ import PageHero from '../components/PageHero';
 import ProductCard from '../components/ProductCard';
 import ProductModal from '../components/ProductModal';
 import Footer from '../components/Footer';
+import { Reveal } from '../components/motion';
 
 export default function CategoryPage() {
   const { slug } = useParams();
@@ -157,8 +158,10 @@ export default function CategoryPage() {
           </div>
         ) : list.length ? (
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {list.map((p) => (
-              <ProductCard key={p._id || p.slug} product={p} onOpenModal={setSelected} onAddToQuote={addToBasket} />
+            {list.map((p, i) => (
+              <Reveal key={p._id || p.slug} delay={(i % 4) * 0.06}>
+                <ProductCard product={p} onOpenModal={setSelected} onAddToQuote={addToBasket} />
+              </Reveal>
             ))}
           </div>
         ) : (
@@ -168,6 +171,7 @@ export default function CategoryPage() {
         )}
       </section>
 
+      <Reveal>
       <section className="mx-auto max-w-4xl px-4 pb-14 sm:px-6">
         <h2 className="text-center font-heading text-2xl font-extrabold text-forest">{cat.name}: buyer questions</h2>
         <div className="mt-6 space-y-3">
@@ -185,24 +189,27 @@ export default function CategoryPage() {
           ))}
         </div>
       </section>
+      </Reveal>
 
       <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
         <h2 className="font-heading text-xl font-extrabold text-forest">Explore other categories</h2>
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {CATEGORIES.filter((c) => c.slug !== cat.slug)
             .slice(0, 4)
-            .map((c) => {
+            .map((c, i) => {
               const I = categoryIcon(c);
               return (
-                <Link key={c.slug} to={`/category/${c.slug}`} className="group flex items-center gap-3 rounded-2xl border border-forest/10 bg-white p-4 shadow-sm transition hover:-translate-y-1 hover:shadow-soft">
-                  <span className="bg-emerald-rich flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-[#F1D98A]">
-                    <I className="h-5 w-5" />
-                  </span>
-                  <span>
-                    <span className="block text-sm font-extrabold text-forest">{c.name}</span>
-                    <span className="block text-[11px] text-charcoal-muted">{c.tagline}</span>
-                  </span>
-                </Link>
+                <Reveal key={c.slug} delay={i * 0.06}>
+                  <Link to={`/category/${c.slug}`} className="group flex items-center gap-3 rounded-2xl border border-forest/10 bg-white p-4 shadow-sm transition hover:-translate-y-1 hover:shadow-soft">
+                    <span className="bg-emerald-rich flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-[#F1D98A]">
+                      <I className="h-5 w-5" />
+                    </span>
+                    <span>
+                      <span className="block text-sm font-extrabold text-forest">{c.name}</span>
+                      <span className="block text-[11px] text-charcoal-muted">{c.tagline}</span>
+                    </span>
+                  </Link>
+                </Reveal>
               );
             })}
         </div>

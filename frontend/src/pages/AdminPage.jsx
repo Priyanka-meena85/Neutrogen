@@ -64,6 +64,7 @@ export default function AdminPage() {
   // Session authentication relies on HttpOnly cookie (never persisted in localStorage)
   const [token, setToken] = useState('');
   const [admin, setAdmin] = useState(null);
+  const [paymentSandboxActive, setPaymentSandboxActive] = useState(false);
   const [checkingAuth, setCheckingAuth] = useState(true);
 
   const [loginForm, setLoginForm] = useState({ email: '', password: '' });
@@ -90,6 +91,7 @@ export default function AdminPage() {
   const [liveAlert, setLiveAlert] = useState('');
   const [products, setProducts] = useState([]);
   const [blogs, setBlogs] = useState([]);
+  const [blogCategories, setBlogCategories] = useState([]);
   const [inboxUnread, setInboxUnread] = useState(0);
   const [seo, setSeo] = useState(null);
   const [teamUsers, setTeamUsers] = useState([]);
@@ -152,7 +154,7 @@ export default function AdminPage() {
     const canSeo = userRole === 'super_admin' || userRole === 'seo_editor';
     const isSuper = userRole === 'super_admin';
 
-    const [statsRes, enqRes, quoteRes, sampleRes, blendRes, tourRes, prodRes, blogRes, seoRes, usersRes, buyersRes] =
+    const [statsRes, enqRes, quoteRes, sampleRes, blendRes, tourRes, prodRes, blogRes, blogCatRes, seoRes, usersRes, buyersRes] =
       await Promise.all([
         apiRequest('/api/admin/stats', { token: authToken }),
         canSales ? apiRequest('/api/admin/enquiries', { token: authToken }) : Promise.resolve({ enquiries: [] }),
@@ -162,6 +164,7 @@ export default function AdminPage() {
         canSales ? apiRequest('/api/admin/plant-tours', { token: authToken }) : Promise.resolve({ plantTours: [] }),
         canSales ? apiRequest('/api/admin/products', { token: authToken }) : Promise.resolve({ products: [] }),
         canSeo ? apiRequest('/api/admin/blogs', { token: authToken }) : Promise.resolve({ blogs: [] }),
+        canSeo ? apiRequest('/api/admin/blog-categories', { token: authToken }) : Promise.resolve({ categories: [] }),
         canSeo ? apiRequest('/api/admin/seo', { token: authToken }) : Promise.resolve({ seo: null }),
         isSuper ? apiRequest('/api/admin/users', { token: authToken }) : Promise.resolve({ users: [] }),
         isSuper ? apiRequest('/api/admin/buyers', { token: authToken }) : Promise.resolve({ buyers: [] }),
@@ -176,6 +179,7 @@ export default function AdminPage() {
     setPlantTours(tourRes.plantTours || []);
     setProducts(prodRes.products || []);
     setBlogs(blogRes.blogs || []);
+    setBlogCategories((blogCatRes.categories || []).map((c) => c.name));
     setTeamUsers(usersRes.users || []);
     setBuyersList(buyersRes.buyers || []);
     setSeo(seoRes.seo);
@@ -200,6 +204,7 @@ export default function AdminPage() {
           return null;
         }
         setAdmin(res.admin);
+        setPaymentSandboxActive(Boolean(res.paymentSandboxActive));
         return loadAllAdminData(token, res.admin.role);
       })
       .catch(() => {
@@ -644,7 +649,7 @@ export default function AdminPage() {
                   type="email"
                   value={loginForm.email}
                   onChange={(e) => setLoginForm({ ...loginForm, email: e.target.value })}
-                  placeholder="admin@neutrazineagrotec.com"
+                  placeholder="admin@nutragenagrotech.com"
                   className="mt-1.5 w-full rounded-2xl border border-forest/15 bg-cream/40 px-4 py-3 text-sm outline-none focus:border-leaf"
                 />
               </div>
@@ -719,6 +724,19 @@ export default function AdminPage() {
             </button>
           ))}
         </nav>
+        <div className="space-y-2 border-t border-white/10 px-4 pt-4">
+          <div className="text-[10px] font-extrabold uppercase tracking-widest text-cream/40">Workspaces</div>
+          {(role === 'super_admin' || role === 'seo_editor') && (
+            <a href="/admin/content" target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-xl bg-white/5 px-3 py-2 text-[11px] font-bold text-cream/80 hover:bg-white/10">
+              <BookText className="h-3.5 w-3.5 text-harvest" /> Content Studio ↗
+            </a>
+          )}
+          {(role === 'super_admin' || role === 'export_sales') && (
+            <a href="/admin/crm" target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-xl bg-white/5 px-3 py-2 text-[11px] font-bold text-cream/80 hover:bg-white/10">
+              <LineChart className="h-3.5 w-3.5 text-harvest" /> CRM Dashboard ↗
+            </a>
+          )}
+        </div>
         <div className="border-t border-white/10 p-4">
           <div className="flex items-center gap-2 text-[11px] font-bold text-cream/80">
             <ShieldCheck className="h-4 w-4 text-harvest" />
@@ -749,6 +767,11 @@ export default function AdminPage() {
         </header>
 
         <main className="px-4 pb-12 pt-2 sm:px-6">
+      {paymentSandboxActive && (
+        <div className="mt-4 rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs font-extrabold text-amber-800 shadow-sm">
+          ⚠ Payments are in sandbox mode — no real PayU merchant key/salt is configured, so every checkout auto-completes without charging a card. Add PAYU_MERCHANT_KEY and PAYU_SALT before taking real orders.
+        </div>
+      )}
       {liveAlert && (
         <div className="mt-4 rounded-2xl border border-leaf/30 bg-leaf-light px-4 py-3 text-xs font-extrabold text-forest shadow-sm">
           ● Live Feed Alert: {liveAlert}
@@ -1380,6 +1403,7 @@ export default function AdminPage() {
             <BlogSeoEditor
               initialBlog={editingBlog}
               token={token}
+              categories={blogCategories}
               onSaved={async () => {
                 setCreatingBlog(false);
                 setEditingBlog(null);

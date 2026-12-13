@@ -225,7 +225,7 @@ export function HomeJourney() {
             <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-forest text-harvest shadow-soft">
               <s.icon className="h-6 w-6" />
             </span>
-            <span className="absolute right-4 top-4 font-heading text-3xl font-extrabold text-forest/10">0{i + 1}</span>
+            <span aria-hidden="true" className="absolute right-4 top-4 font-heading text-3xl font-extrabold text-forest/10">0{i + 1}</span>
             <h3 className="mt-4 font-heading text-base font-extrabold text-forest">{s.title}</h3>
             <p className="mt-2 text-sm leading-relaxed text-charcoal-muted">{s.text}</p>
           </li>

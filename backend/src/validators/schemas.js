@@ -93,6 +93,41 @@ export const sampleKitSchema = z.object({
     .transform((v) => cleanPlainText(v).slice(0, 600)),
 });
 
+export const orderSchema = z.object({
+  buyerName: nonEmptyText(2, 100, 'Full Name'),
+  email: z.string().trim().toLowerCase().email('Valid email required').max(150),
+  phone: nonEmptyText(7, 25, 'Phone').refine(
+    (v) => /^[+\d\s()-]{7,25}$/.test(v),
+    'Please provide a valid phone number'
+  ),
+  address: nonEmptyText(8, 300, 'Address'),
+  city: nonEmptyText(2, 80, 'City'),
+  state: nonEmptyText(2, 80, 'State'),
+  pincode: nonEmptyText(4, 12, 'PIN / ZIP Code').refine(
+    (v) => /^[A-Za-z0-9\s-]{4,12}$/.test(v),
+    'Please provide a valid PIN/ZIP code'
+  ),
+  country: z
+    .string()
+    .optional()
+    .default('India')
+    .transform((v) => cleanPlainText(v || 'India').slice(0, 80)),
+  items: z
+    .array(
+      z.object({
+        productId: z.string().min(1),
+        packLabel: z.string().min(1).max(20),
+        qty: z.coerce.number().int().min(1).max(50),
+      })
+    )
+    .min(1, 'Your cart is empty'),
+  notes: z
+    .string()
+    .optional()
+    .default('')
+    .transform((v) => cleanPlainText(v).slice(0, 500)),
+});
+
 export const loginSchema = z.object({
   email: z.string().trim().toLowerCase().email('Valid email required'),
   password: z.string().min(6, 'Password is required').max(128),
@@ -255,7 +290,10 @@ export const blogSchema = z.object({
     .string()
     .optional()
     .transform((v) => cleanPlainText(v || '').toLowerCase()),
-  category: z.enum(['Organic Botanicals', 'Export Guide', 'Nutraceutical Business', 'Storage & Quality']),
+  // Free-text topic — validated against the live BlogCategory list in the route handler
+  // (not a zod enum) so admins can add categories without a code change.
+  category: nonEmptyText(2, 60, 'Category'),
+  type: z.enum(['Blog', 'Article']).default('Blog'),
   coverImage: z
     .string()
     .trim()
@@ -298,6 +336,10 @@ export const blogSchema = z.object({
     .optional()
     .default('')
     .refine((v) => !v || isValidSafeUrl(v), 'OG Image must be a valid URL or uploaded path'),
+});
+
+export const blogCategorySchema = z.object({
+  name: nonEmptyText(2, 60, 'Category name'),
 });
 
 export const seoSettingsSchema = z.object({

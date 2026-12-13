@@ -10,7 +10,7 @@ const UPDATED = '3 December 2026';
 
 function buildDocs(siteConfig) {
   const company = 'NutraGen Agro Tech Private Limited';
-  const email = siteConfig.contactEmail || 'exports@neutrazineagrotec.com';
+  const email = siteConfig.contactEmail || 'exports@nutragenagrotech.com';
   return {
     '/privacy': {
       title: 'Privacy Policy',
@@ -45,6 +45,19 @@ function buildDocs(siteConfig) {
         ['Contact', `Questions about these terms: ${email}.`],
       ],
     },
+    '/shipping-returns': {
+      title: 'Shipping, Cancellation & Returns',
+      subtitle: 'Applies to direct retail orders placed through our online checkout (not B2B export quotations, which follow the shipment terms in the quotation itself).',
+      sections: [
+        ['Shipping & delivery', 'Orders are packed and dispatched within 3–5 business days of payment confirmation. Delivery timelines after dispatch depend on your location and courier serviceability, typically 3–8 business days within India. Shipping is free on orders of ₹999 or more; a flat ₹79 charge applies below that.'],
+        ['Order tracking', 'Once dispatched, tracking details are sent to the email used at checkout. You can also check order status anytime from the confirmation link emailed to you.'],
+        ['Cancellation', 'You may cancel an order free of charge any time before it is dispatched, by emailing us with your order ID. Once an order has been dispatched it cannot be cancelled, but it may still be eligible for return under the policy below. (Owner note: confirm this cancellation window matches your actual fulfilment process before launch.)'],
+        ['Returns & refunds', 'Because our products are consumable botanical powders, capsules and extracts, we cannot accept returns of opened or used packs for hygiene and food-safety reasons. We will replace or refund an order, in full, if: it arrives damaged, you received the wrong product, or the pack is defective or tampered with on arrival. Report this within 48 hours of delivery, with your order ID and a photo of the item and packaging, to the email below. (Owner note: confirm this reporting window and whether unopened, unused packs should also be returnable, before launch.)'],
+        ['Refund method & timeline', 'Approved refunds are issued to the original payment method within 7–10 business days of approval. Where a replacement is agreed instead, it is dispatched at no extra cost.'],
+        ['Non-returnable items', 'Custom/OEM private-label orders and R&D sample kits are not eligible for return or refund once dispatched, as they are prepared to order.'],
+        ['Contact', `For cancellations, damaged/wrong-item reports or refund status, write to ${email} with your order ID.`],
+      ],
+    },
   };
 }
 
@@ -75,6 +88,7 @@ export default function LegalPage() {
         <div className="mt-10 flex flex-wrap gap-4 border-t border-forest/10 pt-6 text-xs font-bold">
           <Link to="/privacy" className="text-forest hover:text-harvest-dark">Privacy Policy</Link>
           <Link to="/terms" className="text-forest hover:text-harvest-dark">Terms</Link>
+          <Link to="/shipping-returns" className="text-forest hover:text-harvest-dark">Shipping &amp; Returns</Link>
           <button type="button" onClick={resetConsent} className="text-forest hover:text-harvest-dark">Cookie preferences</button>
         </div>
       </article>

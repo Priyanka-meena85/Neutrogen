@@ -5,7 +5,15 @@ import { z } from 'zod';
 import { db, getActiveDbMode, getDbDegradedReason } from '../db/repository.js';
 import { env } from '../config/env.js';
 import { submissionRateLimiter, verifyTurnstileIfEnabled } from '../middleware/security.js';
-import { enquirySchema, quoteSchema, sampleKitSchema, customBlendSchema, plantTourSchema } from '../validators/schemas.js';
+import {
+  enquirySchema,
+  quoteSchema,
+  sampleKitSchema,
+  customBlendSchema,
+  plantTourSchema,
+  orderSchema,
+} from '../validators/schemas.js';
+import { packGrams, retailPriceInr } from '../utils/retailPricing.js';
 import { getFxRates } from '../services/fxService.js';
 import {
   generateProformaPdfBuffer,
@@ -218,7 +226,7 @@ router.get('/seo/public', async (_req, res, next) => {
       gscVerificationCode: settings?.gscVerificationCode || '',
       bingVerificationCode: settings?.bingVerificationCode || '',
       contactPhone: settings?.contactPhone || '+91 79845 07975',
-      contactEmail: settings?.contactEmail || 'exports@neutrazineagrotec.com',
+      contactEmail: settings?.contactEmail || 'exports@nutragenagrotech.com',
       whatsappNumber: settings?.whatsappNumber || '917984507975',
       manufacturingAddress:
         settings?.manufacturingAddress || '96, Main Choraha, Raipuria, Pali, Rajasthan, India',
@@ -310,14 +318,26 @@ router.get('/products/:slug/tds.pdf', async (req, res, next) => {
   }
 });
 
+router.get('/blog-categories', async (_req, res, next) => {
+  try {
+    const categories = await db.blogCategories.find({}, { sort: { name: 1 } });
+    res.json({ categories: categories.map((c) => c.name) });
+  } catch (err) {
+    next(err);
+  }
+});
+
 router.get('/blogs', async (req, res, next) => {
   try {
-    const { category, search, sort = 'newest', page = '1', limit = '9' } = req.query;
+    const { category, type, search, sort = 'newest', page = '1', limit = '9' } = req.query;
     const allBlogs = await db.blogs.find({}, { sort: { publishDate: -1 } });
     let blogs = allBlogs.filter(isBlogLive);
 
     if (category && category !== 'All') {
       blogs = blogs.filter((b) => b.category === category);
+    }
+    if (type && type !== 'All' && ['Blog', 'Article'].includes(type)) {
+      blogs = blogs.filter((b) => (b.type || 'Blog') === type);
     }
     if (search && typeof search === 'string') {
       const q = search.trim().toLowerCase();
@@ -845,6 +865,219 @@ router.post('/custom-blend', submissionRateLimiter, verifyTurnstileIfEnabled, as
       blendCode: created.blendCode,
       customBlend: created,
     });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// --- Retail Cart / Checkout (direct consumer orders, separate from the B2B bulk quote flow above) ---
+
+router.post('/orders', submissionRateLimiter, async (req, res, next) => {
+  try {
+    const parsed = orderSchema.safeParse(req.body);
+    if (!parsed.success) {
+      return res.status(400).json({
+        error: parsed.error.issues[0]?.message || 'Invalid order',
+        issues: parsed.error.issues,
+      });
+    }
+    const { items, ...buyer } = parsed.data;
+
+    const lineItems = [];
+    for (const it of items) {
+      const product = await db.products.findById(it.productId);
+      if (!product) {
+        return res.status(400).json({ error: 'One of the items in your cart is no longer available.' });
+      }
+      if (product.needsReview) {
+        return res
+          .status(400)
+          .json({ error: `${product.name} is not yet available for direct purchase — please request a quote instead.` });
+      }
+      if (product.inStock === false) {
+        return res.status(400).json({ error: `${product.name} is currently out of stock.` });
+      }
+      const grams = packGrams(it.packLabel);
+      if (!grams || !(product.packagingOptions || []).includes(it.packLabel)) {
+        return res.status(400).json({ error: `${product.name}: invalid pack size selected.` });
+      }
+      // Prices are always recomputed server-side from live product data — the client-sent cart
+      // only carries product + pack selections, never prices, so a tampered request can't under-pay.
+      const unitPriceInr = retailPriceInr(product.pricePerKg, grams);
+      const qty = it.qty;
+      lineItems.push({
+        productId: String(product._id),
+        slug: product.slug,
+        name: product.name,
+        image: product.image,
+        packLabel: it.packLabel,
+        grams,
+        qty,
+        unitPriceInr,
+        lineTotalInr: unitPriceInr * qty,
+      });
+    }
+
+    const subtotalInr = lineItems.reduce((sum, i) => sum + i.lineTotalInr, 0);
+    const shippingInr = subtotalInr >= 999 ? 0 : 79;
+    const totalInr = subtotalInr + shippingInr;
+
+    const orderCode = generateCode('NZO');
+    const created = await db.orders.create({
+      orderCode,
+      ...buyer,
+      items: lineItems,
+      subtotalInr,
+      shippingInr,
+      totalInr,
+      paymentStatus: 'Pending',
+      status: 'Placed',
+    });
+
+    dispatchExportNotification('NEW_ORDER', created);
+    emitAdminEvent('NEW_ORDER', `New retail order ${orderCode} (₹${totalInr})`, created);
+
+    res.status(201).json({ message: 'Order created', orderCode: created.orderCode, order: created });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.get('/orders/:orderCode', async (req, res, next) => {
+  try {
+    const orderCode = String(req.params.orderCode || '').trim().toUpperCase();
+    const email = String(req.query.email || '').trim().toLowerCase();
+    const order = await db.orders.findOne({ orderCode });
+    if (!order || !email || String(order.email || '').toLowerCase() !== email) {
+      return res.status(404).json({ error: 'Order not found or email mismatch' });
+    }
+    res.json({ order });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.post('/payments/payu/initiate', submissionRateLimiter, async (req, res, next) => {
+  try {
+    const orderCode = String(req.body?.orderCode || '').trim().toUpperCase();
+    const order = await db.orders.findOne({ orderCode });
+    if (!order) {
+      return res.status(404).json({ error: 'Order not found' });
+    }
+    if (order.paymentStatus === 'Paid') {
+      return res.status(409).json({ error: 'This order has already been paid.' });
+    }
+
+    const { payuMerchantKey: key, payuSalt: salt } = env;
+
+    if (!key || !salt) {
+      // Sandbox fallback (same graceful pattern as the Stripe-less sample-kit checkout below):
+      // no gateway keys configured yet, so complete the order instantly for local/demo use.
+      const updated = await db.orders.updateById(order._id, { paymentStatus: 'Paid', status: 'Processing' });
+      emitAdminEvent('ORDER_PAID', `Order ${orderCode} paid (sandbox instant-verify, ₹${order.totalInr})`, updated);
+      dispatchExportNotification('ORDER_PAID', updated);
+      return res.json({
+        mode: 'instant-verified',
+        redirectUrl: `${env.siteUrl}/order/success?code=${orderCode}&email=${encodeURIComponent(order.email)}`,
+      });
+    }
+
+    const txnid = order.orderCode;
+    const amount = order.totalInr.toFixed(2);
+    const productinfo = 'NutraGen Agro Retail Order';
+    const firstname = String(order.buyerName || 'Buyer').trim().split(/\s+/)[0].slice(0, 60);
+    const { email } = order;
+    const { phone } = order;
+    const surl = `${env.apiPublicUrl}/api/payments/payu/success`;
+    const furl = `${env.apiPublicUrl}/api/payments/payu/failure`;
+    const emptyUdfs = new Array(10).fill('');
+
+    const hash = crypto
+      .createHash('sha512')
+      .update([key, txnid, amount, productinfo, firstname, email, ...emptyUdfs, salt].join('|'))
+      .digest('hex');
+
+    const action = env.payuMode === 'live' ? 'https://secure.payu.in/_payment' : 'https://test.payu.in/_payment';
+
+    res.json({
+      mode: 'payu',
+      action,
+      params: { key, txnid, amount, productinfo, firstname, email, phone, surl, furl, api_version: '7', hash },
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
+function verifyPayuReverseHash(body, salt, key) {
+  const emptyUdfs = new Array(10).fill('');
+  const expected = crypto
+    .createHash('sha512')
+    .update(
+      [
+        salt,
+        body.status,
+        ...emptyUdfs,
+        body.email,
+        body.firstname,
+        body.productinfo,
+        body.amount,
+        body.txnid,
+        key,
+      ].join('|')
+    )
+    .digest('hex');
+  const received = String(body.hash || '');
+  return (
+    received.length === expected.length &&
+    crypto.timingSafeEqual(Buffer.from(expected, 'utf8'), Buffer.from(received, 'utf8'))
+  );
+}
+
+router.post('/payments/payu/success', async (req, res, next) => {
+  try {
+    const body = req.body || {};
+    const orderCode = String(body.txnid || '').trim().toUpperCase();
+    const order = await db.orders.findOne({ orderCode });
+    if (!order) {
+      return res.redirect(`${env.siteUrl}/order/failed?code=${orderCode}`);
+    }
+
+    const { payuMerchantKey: key, payuSalt: salt } = env;
+    if (key && salt) {
+      const validHash = verifyPayuReverseHash(body, salt, key);
+      if (!validHash || body.status !== 'success') {
+        await db.orders.updateById(order._id, { paymentStatus: 'Failed' });
+        return res.redirect(
+          `${env.siteUrl}/order/failed?code=${orderCode}&email=${encodeURIComponent(order.email)}`
+        );
+      }
+    }
+
+    const updated = await db.orders.updateById(order._id, {
+      paymentStatus: 'Paid',
+      status: 'Processing',
+      payuTxnId: String(body.txnid || ''),
+      payuPaymentId: String(body.mihpayid || ''),
+    });
+    emitAdminEvent('ORDER_PAID', `Order ${orderCode} paid via PayU (₹${order.totalInr})`, updated);
+    dispatchExportNotification('ORDER_PAID', updated);
+    res.redirect(`${env.siteUrl}/order/success?code=${orderCode}&email=${encodeURIComponent(order.email)}`);
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.post('/payments/payu/failure', async (req, res, next) => {
+  try {
+    const body = req.body || {};
+    const orderCode = String(body.txnid || '').trim().toUpperCase();
+    const order = await db.orders.findOne({ orderCode });
+    if (order) {
+      await db.orders.updateById(order._id, { paymentStatus: 'Failed' });
+    }
+    const emailParam = order ? `&email=${encodeURIComponent(order.email)}` : '';
+    res.redirect(`${env.siteUrl}/order/failed?code=${orderCode}${emailParam}`);
   } catch (err) {
     next(err);
   }

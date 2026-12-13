@@ -1,6 +1,7 @@
 import { Suspense, lazy } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { QuoteProvider } from './context/QuoteContext';
+import { CartProvider } from './context/CartContext';
 import Navbar from './components/Navbar';
 import MobileQuickBar from './components/MobileQuickBar';
 import CookieConsent from './components/CookieConsent';
@@ -9,6 +10,7 @@ import HomePage from './pages/HomePage';
 import ErrorBoundary from './components/ErrorBoundary';
 
 const QuoteDrawer = lazy(() => import('./components/QuoteDrawer'));
+const CartDrawer = lazy(() => import('./components/CartDrawer'));
 const SampleKitModal = lazy(() => import('./components/SampleKitModal'));
 const CompareDrawer = lazy(() => import('./components/CompareDrawer'));
 const WhatsAppButton = lazy(() => import('./components/WhatsAppButton'));
@@ -23,11 +25,15 @@ const BuyerPortalPage = lazy(() => import('./pages/BuyerPortalPage'));
 const BlogListPage = lazy(() => import('./pages/BlogListPage'));
 const BlogDetailPage = lazy(() => import('./pages/BlogDetailPage'));
 const AdminPage = lazy(() => import('./pages/AdminPage'));
+const AdminContentPage = lazy(() => import('./pages/AdminContentPage'));
+const AdminCrmPage = lazy(() => import('./pages/AdminCrmPage'));
 const CategoriesPage = lazy(() => import('./pages/CategoriesPage'));
 const CategoryPage = lazy(() => import('./pages/CategoryPage'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
 const LegalPage = lazy(() => import('./pages/LegalPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
+const CheckoutPage = lazy(() => import('./pages/CheckoutPage'));
+const OrderStatusPage = lazy(() => import('./pages/OrderStatusPage'));
 
 function RouteLoader() {
   return (
@@ -70,7 +76,13 @@ function Shell() {
               <Route path="/blog/:slug" element={<BlogDetailPage />} />
               <Route path="/privacy" element={<LegalPage />} />
               <Route path="/terms" element={<LegalPage />} />
+              <Route path="/shipping-returns" element={<LegalPage />} />
+              <Route path="/checkout" element={<CheckoutPage />} />
+              <Route path="/order/success" element={<OrderStatusPage outcome="success" />} />
+              <Route path="/order/failed" element={<OrderStatusPage outcome="failed" />} />
               <Route path="/admin" element={<AdminPage />} />
+              <Route path="/admin/content" element={<AdminContentPage />} />
+              <Route path="/admin/crm" element={<AdminCrmPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes></ErrorBoundary>
             </div>
@@ -80,6 +92,7 @@ function Shell() {
               <CookieConsent />
               <Suspense fallback={null}>
                 <QuoteDrawer />
+                <CartDrawer />
                 <SampleKitModal />
                 <CompareDrawer />
               </Suspense>
@@ -99,7 +112,9 @@ export default function App() {
   return (
     <BrowserRouter>
       <QuoteProvider>
-        <Shell />
+        <CartProvider>
+          <Shell />
+        </CartProvider>
       </QuoteProvider>
     </BrowserRouter>
   );

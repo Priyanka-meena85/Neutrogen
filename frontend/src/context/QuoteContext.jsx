@@ -36,13 +36,13 @@ export function QuoteProvider({ children }) {
   const [siteConfig, setSiteConfig] = useState({
     siteTitle: 'NutraGen Agro Tech Private Limited | Organic Moringa, Ashwagandha & Safed Musli',
     siteDescription:
-      'Preserving Nature. Delivering Quality. From Farm to Wellness. Certified Indian manufacturer & exporter of Organic Moringa Capsules, Moringa Leaf Powder, Ashwagandha Powder & Safed Musli Powder.',
+      'Preserving Nature. Delivering Quality. From Farm to Wellness. Certified Indian manufacturer & exporter of Organic Moringa Capsules, Moringa Leaf Powder, Ashwagandha Powder & Safed Musli Powder — serving B2B importers across the USA, UK, Europe, UAE and Africa, plus direct retail orders across India.',
     defaultOgImage: '',
     googleAnalyticsId: '',
     gscVerificationCode: '',
     bingVerificationCode: '',
     contactPhone: '+91 79845 07975',
-    contactEmail: 'exports@neutrazineagrotec.com',
+    contactEmail: 'exports@nutragenagrotech.com',
     whatsappNumber: '917984507975',
     manufacturingAddress: '96, Main Choraha, Raipuria, Pali, Rajasthan, India',
     corporateAddress:
