@@ -21,3 +21,18 @@ backend/uploads/*
 *.log
 .DS_Store
 Thumbs.db
+# Next.js
+.next/
+out/
+build/
+
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Logs
+npm-debug.log*
