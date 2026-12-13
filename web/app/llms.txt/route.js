@@ -23,7 +23,7 @@ export async function GET() {
 ## Facilities & Contact
 - Manufacturing Unit: ${settings?.manufacturingAddress || '96, Main Choraha, Raipuria, Pali, Rajasthan, India'}
 - Corporate Office: ${settings?.corporateAddress || '8/B Jay Santoshi Appt., Opp. Jivan Park, N/H 8, Isanpur (Near Narol Circle), Ahmedabad, Gujarat, India'}
-- WhatsApp / Phone: ${settings?.contactPhone || '+91 79845 07975'}
+- WhatsApp / Phone: ${settings?.contactPhone || '+91 96946 98030'}
 - Export Desk Email: ${settings?.contactEmail || 'exports@nutragenagrotech.com'}
 
 ## Key Interactive B2B Pages

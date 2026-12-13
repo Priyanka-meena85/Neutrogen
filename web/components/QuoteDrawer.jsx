@@ -78,7 +78,7 @@ export default function QuoteDrawer() {
   };
 
   const whatsappShareUrl = submittedQuote
-    ? `https://wa.me/${String(siteConfig.whatsappNumber || '919876543210').replace(/\D/g, '')}?text=${encodeURIComponent(
+    ? `https://wa.me/${String(siteConfig.whatsappNumber || '919694698030').replace(/\D/g, '')}?text=${encodeURIComponent(
         `Hello NutraGen Export Desk, I submitted Quote ${submittedQuote.quoteCode} for ${submittedQuote.companyName} (${submittedQuote.incoterm}, ${submittedQuote.packaging}).`
       )}`
     : '#';
