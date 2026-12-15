@@ -81,7 +81,7 @@ const resolvedSiteUrl = (
     : process.env.VERCEL_URL
       ? `https://${process.env.VERCEL_URL}`
       : IS_SERVERLESS
-        ? 'https://project-neutro.vercel.app'
+        ? 'https://nutragenagro.com'
         : 'http://localhost:6472')
 ).replace(/\/$/, '');
 
