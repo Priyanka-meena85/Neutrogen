@@ -93,7 +93,7 @@ export default function BlogSeoEditor({ initialBlog, token, categories, onSaved,
   const effectiveMetaDesc = form.metaDescription || form.excerpt;
   const effectiveCanonical =
     form.canonicalUrl ||
-    `${(process.env.NEXT_PUBLIC_SITE_URL || 'https://project-neutro.vercel.app').replace(/\/$/, '')}/blog/${form.slug || 'article-slug'}`;
+    `${(process.env.NEXT_PUBLIC_SITE_URL || 'https://nutragenagro.com').replace(/\/$/, '')}/blog/${form.slug || 'article-slug'}`;
 
   const seoAudit = useMemo(() => {
     const titleLen = effectiveMetaTitle.length;
