@@ -59,6 +59,14 @@ const CRM_CSV_COLUMNS = [
 ];
 const crmNorm = (v) => String(v || '').trim().toLowerCase();
 
+// MongoDB (via mongoose .lean()) returns date fields as real Date objects, while the local
+// JSON store keeps them as ISO strings — this normalizes either into a proper ISO string so
+// string slicing/comparison (month keys, date-range filters) works the same for both.
+function toIsoDate(value) {
+  const date = value ? new Date(value) : null;
+  return date && !Number.isNaN(date.getTime()) ? date.toISOString() : '';
+}
+
 function crmCsvCell(v) {
   let s = Array.isArray(v) ? v.join('|') : String(v ?? '');
   if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`;
@@ -123,7 +131,7 @@ function crmBuildCustomers(src) {
       openTasks: 0, overdueTasks: 0, tags: [], unreadMessages: 0,
     };
     for (const [k, v] of Object.entries(patch || {})) if (v && !c[k]) c[k] = v;
-    if (when && String(when) > c.lastActivity) c.lastActivity = String(when);
+    if (when && toIsoDate(when) > c.lastActivity) c.lastActivity = toIsoDate(when);
     map.set(key, c);
     return c;
   };
@@ -345,7 +353,7 @@ async function dispatch(request, segments) {
     ]);
     const now = Date.now();
     const days = Array.from({ length: 30 }, (_, index) => new Date(now - (29 - index) * 86400000).toISOString().slice(0, 10));
-    const bucket = (rows) => days.map((day) => rows.filter((row) => String(row.createdAt || '').slice(0, 10) === day).length);
+    const bucket = (rows) => days.map((day) => rows.filter((row) => toIsoDate(row.createdAt).slice(0, 10) === day).length);
     const countBy = (rows, getter) => {
       const counts = new Map();
       rows.forEach((row) => {
@@ -600,8 +608,8 @@ async function dispatch(request, segments) {
         quotes: mine(src.quotes),
         samples: mine(src.samples),
         blends: mine(src.blends),
-        items: mine(src.items, 'customerEmail').sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt))),
-        messages: mine(src.messages, 'buyerEmail').sort((a, b) => String(a.createdAt).localeCompare(String(b.createdAt))),
+        items: mine(src.items, 'customerEmail').sort((a, b) => toIsoDate(b.createdAt).localeCompare(toIsoDate(a.createdAt))),
+        messages: mine(src.messages, 'buyerEmail').sort((a, b) => toIsoDate(a.createdAt).localeCompare(toIsoDate(b.createdAt))),
       });
     }
     if (customerEmailMatch && method === 'DELETE') {
@@ -668,7 +676,7 @@ async function dispatch(request, segments) {
       const tasks = items
         .filter((t) => !t.done)
         .map((t) => ({ ...t, companyName: customers.get(crmNorm(t.customerEmail))?.companyName || '', overdue: Boolean(t.dueAt) && new Date(t.dueAt) < today }))
-        .sort((a, b) => (a.dueAt || '9999').localeCompare(b.dueAt || '9999'));
+        .sort((a, b) => (a.dueAt ? new Date(a.dueAt).getTime() : Infinity) - (b.dueAt ? new Date(b.dueAt).getTime() : Infinity));
       return NextResponse.json({ tasks });
     }
 
@@ -677,7 +685,7 @@ async function dispatch(request, segments) {
       const days = Math.min(365, Math.max(7, Number(searchParams.get('days')) || 90));
       const since = new Date(Date.now() - days * 86400000).toISOString();
       const src = await crmLoadSources();
-      const inRange = (r) => String(r.createdAt) >= since;
+      const inRange = (r) => toIsoDate(r.createdAt) >= since;
       const enquiries = src.enquiries.filter(inRange);
       const quotes = src.quotes.filter(inRange);
       const orders = (src.orders || []).filter(inRange);
@@ -701,7 +709,7 @@ async function dispatch(request, segments) {
       const approved = quotes.filter((q) => q.status === 'Approved');
       const monthly = new Map();
       const bump = (rows, field, valueFn) => rows.forEach((r) => {
-        const k = String(r.createdAt).slice(0, 7);
+        const k = toIsoDate(r.createdAt).slice(0, 7);
         const m = monthly.get(k) || { month: k, enquiries: 0, quotes: 0, approvedValueInr: 0, orders: 0 };
         m[field] += valueFn ? valueFn(r) : 1;
         monthly.set(k, m);
@@ -739,13 +747,13 @@ async function dispatch(request, segments) {
       const days = Math.min(365, Math.max(7, Number(searchParams.get('days')) || 90));
       const since = new Date(Date.now() - days * 86400000).toISOString();
       const src = await crmLoadSources();
-      const inRange = (r) => String(r.createdAt) >= since;
+      const inRange = (r) => toIsoDate(r.createdAt) >= since;
       const enquiries = src.enquiries.filter(inRange);
       const quotes = src.quotes.filter(inRange);
       const orders = (src.orders || []).filter(inRange);
       const monthly = new Map();
       const bump = (rows, field, valueFn) => rows.forEach((r) => {
-        const k = String(r.createdAt).slice(0, 7);
+        const k = toIsoDate(r.createdAt).slice(0, 7);
         const m = monthly.get(k) || { month: k, enquiries: 0, quotes: 0, approvedValueInr: 0, orders: 0, retailRevenueInr: 0 };
         m[field] += valueFn ? valueFn(r) : 1;
         monthly.set(k, m);
@@ -773,7 +781,7 @@ async function dispatch(request, segments) {
         if (m.companyName) t.companyName = m.companyName;
         threads.set(m.buyerEmail, t);
       });
-      const list = [...threads.values()].sort((a, b) => String(b.last.createdAt).localeCompare(String(a.last.createdAt)));
+      const list = [...threads.values()].sort((a, b) => toIsoDate(b.last.createdAt).localeCompare(toIsoDate(a.last.createdAt)));
       return NextResponse.json({ threads: list, unread: list.reduce((s, t) => s + t.unread, 0) });
     }
     const crmMessageEmail = crmPath.match(/^messages\/([^/]+)$/)?.[1];

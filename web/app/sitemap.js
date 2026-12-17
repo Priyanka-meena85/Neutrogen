@@ -4,6 +4,14 @@ import { CATEGORIES } from '@/lib/data/categories';
 
 const LANGS = ['en', 'de', 'ar', 'es'];
 
+// MongoDB (via mongoose .lean()) returns updatedAt as a real Date object, while the local
+// JSON store keeps it as an ISO string — this normalizes either into "YYYY-MM-DD".
+function toDateOnly(value, fallback) {
+  const date = value ? new Date(value) : null;
+  if (!date || Number.isNaN(date.getTime())) return fallback;
+  return date.toISOString().slice(0, 10);
+}
+
 function withAlternates(loc) {
   const languages = {};
   for (const l of LANGS) languages[l] = `${loc}?lang=${l}`;
@@ -42,7 +50,7 @@ export default async function sitemap() {
 
   const productUrls = products.map((p) => ({
     loc: `${env.siteUrl}/products/${p.slug}`,
-    lastmod: (p.updatedAt || now).slice(0, 10),
+    lastmod: toDateOnly(p.updatedAt, now),
     changefreq: 'weekly',
     priority: 0.85,
   }));
@@ -51,7 +59,7 @@ export default async function sitemap() {
     .filter((b) => !b.scheduleDate || new Date(b.scheduleDate) <= new Date())
     .map((b) => ({
       loc: `${env.siteUrl}/blog/${b.slug}`,
-      lastmod: (b.updatedAt || b.publishDate || now).slice(0, 10),
+      lastmod: toDateOnly(b.updatedAt || b.publishDate, now),
       changefreq: 'weekly',
       priority: 0.8,
     }));
