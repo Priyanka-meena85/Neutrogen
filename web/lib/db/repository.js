@@ -3,8 +3,15 @@ import { env } from '../config/env.js';
 import { Models } from '../models/schemas.js';
 import { createLocalCollection } from './localStore.js';
 
-let activeMode = env.dbMode;
+// null = not yet determined. Starting here instead of optimistically at env.dbMode matters:
+// Next.js statically prerenders any route/page that doesn't opt out of it, in an isolated
+// build-time worker that never runs instrumentation.js (where connectDatabase() is normally
+// awaited once at server boot). Without this guard, a build-time db.* call would see
+// env.dbMode === 'mongodb' and send a query before mongoose ever connected, which Mongoose
+// just buffers until it times out 10s later and fails the whole build.
+let activeMode = null;
 let dbDegradedReason = '';
+let connectPromise = null;
 
 /** Safe, credential-free description of why the database is degraded ('' when healthy). */
 export function getDbDegradedReason() {
@@ -12,37 +19,49 @@ export function getDbDegradedReason() {
 }
 
 export async function connectDatabase() {
-  if (env.dbMode === 'mongodb' && env.mongoUri) {
-    try {
-      await mongoose.connect(env.mongoUri, {
-        serverSelectionTimeoutMS: 5000,
-      });
-      activeMode = 'mongodb';
-      dbDegradedReason = '';
-      console.log('[DB] Connected to MongoDB');
-      return activeMode;
-    } catch (err) {
-      // Never hard-crash a serverless deployment because MongoDB is unreachable
-      // (typically an Atlas IP allow-list or wrong credentials). Serve the catalogue
-      // from the ephemeral store and surface the problem through /api/health.
-      if (env.isProd && !env.isServerless) {
-        throw err;
+  if (connectPromise) return connectPromise;
+  connectPromise = (async () => {
+    if (env.dbMode === 'mongodb' && env.mongoUri) {
+      try {
+        await mongoose.connect(env.mongoUri, {
+          serverSelectionTimeoutMS: 5000,
+        });
+        activeMode = 'mongodb';
+        dbDegradedReason = '';
+        console.log('[DB] Connected to MongoDB');
+        return activeMode;
+      } catch (err) {
+        // Never hard-crash a serverless deployment because MongoDB is unreachable
+        // (typically an Atlas IP allow-list or wrong credentials). Serve the catalogue
+        // from the ephemeral store and surface the problem through /api/health.
+        if (env.isProd && !env.isServerless) {
+          throw err;
+        }
+        dbDegradedReason = String(err?.message || 'MongoDB connection failed')
+          .replace(/mongodb(\+srv)?:\/\/\S+/gi, 'mongodb://[redacted]')
+          .slice(0, 160);
+        console.error(`[DB] MongoDB unreachable (${dbDegradedReason}). Falling back to the local ephemeral store.`);
+        activeMode = 'local';
+        return activeMode;
       }
-      dbDegradedReason = String(err?.message || 'MongoDB connection failed')
-        .replace(/mongodb(\+srv)?:\/\/\S+/gi, 'mongodb://[redacted]')
-        .slice(0, 160);
-      console.error(`[DB] MongoDB unreachable (${dbDegradedReason}). Falling back to the local ephemeral store.`);
-      activeMode = 'local';
-      return activeMode;
     }
+    activeMode = 'local';
+    console.log('[DB] Using local persistent data store (web/data/nutragen_db.json)');
+    return activeMode;
+  })();
+  return connectPromise;
+}
+
+/** Ensures connectDatabase() has run at least once before a db.* call proceeds — the
+ * safety net for code paths (build-time static generation) that bypass instrumentation.js. */
+async function ensureConnected() {
+  if (activeMode === null) {
+    await connectDatabase();
   }
-  activeMode = 'local';
-  console.log('[DB] Using local persistent data store (web/data/nutragen_db.json)');
-  return activeMode;
 }
 
 export function getActiveDbMode() {
-  return activeMode;
+  return activeMode ?? env.dbMode;
 }
 
 function wrapModel(mongooseModel, localName) {
@@ -50,6 +69,7 @@ function wrapModel(mongooseModel, localName) {
 
   return {
     async find(filter = {}, { sort } = {}) {
+      await ensureConnected();
       if (activeMode === 'mongodb') {
         let query = mongooseModel.find(filter);
         if (sort) query = query.sort(sort);
@@ -59,6 +79,7 @@ function wrapModel(mongooseModel, localName) {
     },
 
     async findOne(filter = {}) {
+      await ensureConnected();
       if (activeMode === 'mongodb') {
         return mongooseModel.findOne(filter).lean();
       }
@@ -66,6 +87,7 @@ function wrapModel(mongooseModel, localName) {
     },
 
     async findById(id) {
+      await ensureConnected();
       if (activeMode === 'mongodb') {
         if (!mongoose.Types.ObjectId.isValid(id)) return null;
         return mongooseModel.findById(id).lean();
@@ -74,6 +96,7 @@ function wrapModel(mongooseModel, localName) {
     },
 
     async create(payload) {
+      await ensureConnected();
       if (activeMode === 'mongodb') {
         const created = await mongooseModel.create(payload);
         return created.toObject();
@@ -82,6 +105,7 @@ function wrapModel(mongooseModel, localName) {
     },
 
     async updateById(id, updates) {
+      await ensureConnected();
       if (activeMode === 'mongodb') {
         if (!mongoose.Types.ObjectId.isValid(id)) return null;
         return mongooseModel.findByIdAndUpdate(id, { $set: updates }, { new: true }).lean();
@@ -90,6 +114,7 @@ function wrapModel(mongooseModel, localName) {
     },
 
     async deleteById(id) {
+      await ensureConnected();
       if (activeMode === 'mongodb') {
         if (!mongoose.Types.ObjectId.isValid(id)) return null;
         return mongooseModel.findByIdAndDelete(id).lean();
@@ -98,6 +123,7 @@ function wrapModel(mongooseModel, localName) {
     },
 
     async count(filter = {}) {
+      await ensureConnected();
       if (activeMode === 'mongodb') {
         return mongooseModel.countDocuments(filter);
       }
@@ -105,6 +131,7 @@ function wrapModel(mongooseModel, localName) {
     },
 
     async incrementField(id, field, amount = 1) {
+      await ensureConnected();
       if (activeMode === 'mongodb') {
         if (!mongoose.Types.ObjectId.isValid(id)) return null;
         return mongooseModel.findByIdAndUpdate(id, { $inc: { [field]: amount } }, { new: true }).lean();
