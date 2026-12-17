@@ -3,7 +3,7 @@ import path from 'path';
 import crypto from 'crypto';
 import { DATA_DIR, ensureDirSafe } from '../config/paths.js';
 
-const DB_FILE = path.join(DATA_DIR, 'neutrazine_db.json');
+const DB_FILE = path.join(DATA_DIR, 'nutragen_db.json');
 
 const EMPTY_DB = {
   products: [],

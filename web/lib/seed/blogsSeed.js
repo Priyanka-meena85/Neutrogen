@@ -163,7 +163,7 @@ Botanicals produce secondary metabolites (such as Withanolides and Curcuminoids)
 
 ## 2. Farm-to-Batch Traceability (No Middleman Blending)
 
-Historically, fragmented mandi auctions mixed crops from dozens of unverified farms, causing inconsistent pesticide MRL results. Modern B2B manufacturers like **NutraGen Agro Tech Private Limited** operate direct contract grower clusters with full lot traceability—meaning batch code \`NZ-2026-1124\` maps straight back to the exact harvest block, drying cycle, and lab report.
+Historically, fragmented mandi auctions mixed crops from dozens of unverified farms, causing inconsistent pesticide MRL results. Modern B2B manufacturers like **NutraGen Agro Tech Private Limited** operate direct contract grower clusters with full lot traceability—meaning batch code \`NG-2026-1124\` maps straight back to the exact harvest block, drying cycle, and lab report.
 
 ## 3. Ready-to-Formulate Consistency
 

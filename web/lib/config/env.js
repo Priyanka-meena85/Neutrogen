@@ -9,7 +9,7 @@ const WEAK_SECRETS = new Set([
   'changeme',
   '12345',
   '123456',
-  'dev-only-neutrazine-ephemeral-secret-do-not-use-in-prod',
+  'dev-only-nutragen-ephemeral-secret-do-not-use-in-prod',
 ]);
 
 if (
@@ -21,7 +21,7 @@ if (
   throw new Error('FATAL: JWT_SECRET must be set to a strong >=32 char secret in production.');
 }
 
-const WEAK_ADMIN_PASSWORDS = new Set(['admin', '12345', '123456', 'password', 'changeme!neutrazine2026']);
+const WEAK_ADMIN_PASSWORDS = new Set(['admin', '12345', '123456', 'password', 'changeme!nutragen2026']);
 // Brand-derived passwords (e.g. "neutragen@2026") are guessable regardless of
 // punctuation/suffix, so they're rejected by substring match, not exact match.
 const BRAND_TOKENS = ['neutragen', 'nutragen', 'neutrazine', 'agrotec'];
@@ -48,7 +48,7 @@ const resolvedSiteUrl = (
   'http://localhost:6473'
 ).replace(/\/$/, '');
 
-const fallbackSecret = 'dev-only-neutrazine-ephemeral-secret-do-not-use-in-prod';
+const fallbackSecret = 'dev-only-nutragen-ephemeral-secret-do-not-use-in-prod';
 
 // Built-in dedicated super-admin credential. Only a bcrypt hash is stored here (never the password),
 // so it works after deployment without any setup. Override with ADMIN_PASSWORD or ADMIN_PASSWORD_HASH.

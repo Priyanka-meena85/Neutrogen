@@ -341,7 +341,7 @@ export default function AdminPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'neutrazine-enquiries.csv';
+    a.download = 'nutragen-enquiries.csv';
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -359,7 +359,7 @@ export default function AdminPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `neutrazine-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `nutragen-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
   };

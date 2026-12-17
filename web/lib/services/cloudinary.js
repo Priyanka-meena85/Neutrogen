@@ -6,7 +6,7 @@ export async function uploadBufferToCloudinary(buffer, filename) {
   if (!m) throw new Error('CLOUDINARY_URL is malformed');
   const [, apiKey, apiSecret, cloudName] = m;
   const timestamp = String(Math.floor(Date.now() / 1000));
-  const folder = 'neutrazine';
+  const folder = 'nutragen';
   const signature = crypto
     .createHash('sha1')
     .update(`folder=${folder}&timestamp=${timestamp}${apiSecret}`)

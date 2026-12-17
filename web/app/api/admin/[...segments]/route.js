@@ -459,7 +459,7 @@ async function dispatch(request, segments) {
     const rows = enquiries.map((e) => [e.enquiryCode, e.name, e.companyName, e.phone, e.email, e.productInterest, e.quantity, e.status, e.message, e.createdAt].map(escapeCsvCell).join(','));
     const csv = [headers.map(escapeCsvCell).join(','), ...rows].join('\r\n');
     await recordAudit(request, admin, { action: 'EXPORT_ENQUIRIES_CSV', resource: 'Enquiry', details: `Exported ${enquiries.length} enquiries` });
-    return new Response(csv, { headers: { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': 'attachment; filename="neutrazine-enquiries.csv"' } });
+    return new Response(csv, { headers: { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': 'attachment; filename="nutragen-enquiries.csv"' } });
   }
   if (path.match(/^quotes\/([^/]+)\/fulfilment$/) && method === 'PUT') {
     const denied = roleDenied('export_sales'); if (denied) return denied;
@@ -494,7 +494,7 @@ async function dispatch(request, segments) {
     ]);
     await recordAudit(request, admin, { action: 'EXPORT_BACKUP', resource: 'Backup', details: 'Downloaded full data backup' });
     const json = JSON.stringify({ exportedAt: new Date().toISOString(), products, blogs, enquiries, quotes, sampleOrders, customBlends, plantTours, batchRecords }, null, 2);
-    return new Response(json, { headers: { 'Content-Type': 'application/json', 'Content-Disposition': `attachment; filename="neutrazine-backup-${new Date().toISOString().slice(0, 10)}.json"` } });
+    return new Response(json, { headers: { 'Content-Type': 'application/json', 'Content-Disposition': `attachment; filename="nutragen-backup-${new Date().toISOString().slice(0, 10)}.json"` } });
   }
   /* ---- CRM extensions (adminCrm.js), all require at least export_sales ---- */
   if (path.startsWith('crm/')) {
