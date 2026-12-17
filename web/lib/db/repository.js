@@ -24,7 +24,8 @@ export async function connectDatabase() {
     if (env.dbMode === 'mongodb' && env.mongoUri) {
       try {
         await mongoose.connect(env.mongoUri, {
-          serverSelectionTimeoutMS: 5000,
+          serverSelectionTimeoutMS: 12000,
+          maxPoolSize: 5,
         });
         activeMode = 'mongodb';
         dbDegradedReason = '';
@@ -42,6 +43,10 @@ export async function connectDatabase() {
           .slice(0, 160);
         console.error(`[DB] MongoDB unreachable (${dbDegradedReason}). Falling back to the local ephemeral store.`);
         activeMode = 'local';
+        // Don't cache a failed attempt: a later request on this same warm instance
+        // (or the build-time worker) should retry rather than stay stuck in degraded
+        // mode for the instance's whole lifetime over what may be a transient hiccup.
+        connectPromise = null;
         return activeMode;
       }
     }
@@ -53,9 +58,11 @@ export async function connectDatabase() {
 }
 
 /** Ensures connectDatabase() has run at least once before a db.* call proceeds — the
- * safety net for code paths (build-time static generation) that bypass instrumentation.js. */
+ * safety net for code paths (build-time static generation) that bypass instrumentation.js.
+ * Also retries a prior failed attempt (see the catch branch above) instead of staying
+ * degraded for an instance's whole lifetime. */
 async function ensureConnected() {
-  if (activeMode === null) {
+  if (activeMode === null || (activeMode === 'local' && dbDegradedReason)) {
     await connectDatabase();
   }
 }
