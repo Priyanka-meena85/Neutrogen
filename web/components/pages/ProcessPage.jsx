@@ -9,7 +9,7 @@ import TrustStrip from '@/components/inner/TrustStrip';
 import ProcessInsights from '@/components/inner/ProcessInsights';
 import ProcessStepper from '@/components/ProcessStepper';
 import ShadeDrySlider from '@/components/ShadeDrySlider';
-import WhyNeutrazine from '@/components/WhyNeutrazine';
+import WhyNutraGen from '@/components/WhyNutraGen';
 import YieldCalculator from '@/components/home/YieldCalculator';
 import Footer from '@/components/Footer';
 import { Reveal } from '@/components/motion';
@@ -50,7 +50,7 @@ export default function ProcessPage() {
       <Reveal><ProcessInsights /></Reveal>
       <Reveal><ShadeDrySlider /></Reveal>
       <Reveal><YieldCalculator /></Reveal>
-      <Reveal><WhyNeutrazine /></Reveal>
+      <Reveal><WhyNutraGen /></Reveal>
       <Footer latestBlogs={blogs} />
     </main>
   );
