@@ -37,7 +37,7 @@ export const metadata = {
   },
   openGraph: {
     type: 'website',
-    siteName: 'NutraGen Agro Tech Private Limited',
+    siteName: 'NutraGen Agro Tech',
     title: 'NutraGen Agro — Organic Moringa, Ashwagandha & Safed Musli Exporter',
     description:
       'Shade-dried organic botanicals, vegan Moringa capsules & dehydrated ingredients built for international nutraceutical brands and B2B distributors.',

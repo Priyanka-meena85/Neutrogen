@@ -58,7 +58,7 @@ export default function HomePage() {
       {
         '@context': 'https://schema.org',
         '@type': 'Organization',
-        name: 'NutraGen Agro Tech Private Limited',
+        name: 'NutraGen Agro Tech',
         url: siteUrl,
         slogan: 'Preserving Nature. Delivering Quality.',
         description: siteConfig.siteDescription,

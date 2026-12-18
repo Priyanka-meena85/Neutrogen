@@ -105,7 +105,7 @@ export async function dispatchExportNotification(eventType, payload, attachments
         to: payload.email,
         subject: subjectMap[eventType] || 'NutraGen Agro Tech Notification',
         html: `<p>Dear ${buyerName},</p>
-          <p>Thank you for contacting <strong>NutraGen Agro Tech Private Limited</strong>.${ref ? ` Your request reference is <strong>${esc(ref)}</strong>.` : ''}</p>
+          <p>Thank you for contacting <strong>NutraGen Agro Tech</strong>.${ref ? ` Your request reference is <strong>${esc(ref)}</strong>.` : ''}</p>
           ${extra}`,
         attachments,
       });

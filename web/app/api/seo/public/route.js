@@ -4,7 +4,7 @@ import { db } from '@/lib/db/repository';
 export async function GET() {
   const settings = await db.seoSettings.findOne({ key: 'global' });
   return NextResponse.json({
-    siteTitle: settings?.siteTitle || 'NutraGen Agro Tech Private Limited | Organic Botanicals',
+    siteTitle: settings?.siteTitle || 'NutraGen Agro Tech | Organic Botanicals',
     siteDescription: settings?.siteDescription || '',
     defaultOgImage: settings?.defaultOgImage || '/images/nutragen-flyer.webp',
     googleAnalyticsId: settings?.googleAnalyticsId || '',

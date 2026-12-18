@@ -21,7 +21,7 @@ export const INITIAL_BLOGS = [
 
 Known globally as the "Miracle Tree," *Moringa oleifera* has moved well beyond niche health stores into mainstream functional beverages, plant-protein shakes, green superfood sachets, and daily multivitamins across North America, Europe, and the Middle East.
 
-Yet for international importers, buying Moringa at scale carries clear quality risks: dull olive-brown leaves scorched during sun drying, high microbial counts, or heavy metal accumulation from contaminated soil. At **NutraGen Agro Tech Private Limited**, we engineer every export batch to pass stringent **USDA Organic, EU Organic, and USP heavy-metal thresholds** right at origin.
+Yet for international importers, buying Moringa at scale carries clear quality risks: dull olive-brown leaves scorched during sun drying, high microbial counts, or heavy metal accumulation from contaminated soil. At **NutraGen Agro Tech**, we engineer every export batch to pass stringent **USDA Organic, EU Organic, and USP heavy-metal thresholds** right at origin.
 
 ## 1. Shade Drying vs. Direct Sun Drying (Chlorophyll Retention)
 
@@ -163,7 +163,7 @@ Botanicals produce secondary metabolites (such as Withanolides and Curcuminoids)
 
 ## 2. Farm-to-Batch Traceability (No Middleman Blending)
 
-Historically, fragmented mandi auctions mixed crops from dozens of unverified farms, causing inconsistent pesticide MRL results. Modern B2B manufacturers like **NutraGen Agro Tech Private Limited** operate direct contract grower clusters with full lot traceability—meaning batch code \`NG-2026-1124\` maps straight back to the exact harvest block, drying cycle, and lab report.
+Historically, fragmented mandi auctions mixed crops from dozens of unverified farms, causing inconsistent pesticide MRL results. Modern B2B manufacturers like **NutraGen Agro Tech** operate direct contract grower clusters with full lot traceability—meaning batch code \`NG-2026-1124\` maps straight back to the exact harvest block, drying cycle, and lab report.
 
 ## 3. Ready-to-Formulate Consistency
 

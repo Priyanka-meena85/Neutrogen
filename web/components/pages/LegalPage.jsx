@@ -11,7 +11,7 @@ import Footer from '@/components/Footer';
 const UPDATED = '3 December 2026';
 
 function buildDocs(siteConfig) {
-  const company = 'NutraGen Agro Tech Private Limited';
+  const company = 'NutraGen Agro Tech';
   const email = siteConfig.contactEmail || 'exports@nutragenagrotech.com';
   return {
     '/privacy': {

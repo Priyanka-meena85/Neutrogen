@@ -46,7 +46,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About us"
         title="From organic farms in India to formulators worldwide"
-        subtitle="NutraGen Agro Tech Private Limited manufactures and exports certified-organic botanical powders, extracts, spices, teas and superfoods for supplement, food and beverage brands."
+        subtitle="NutraGen Agro Tech manufactures and exports certified-organic botanical powders, extracts, spices, teas and superfoods for supplement, food and beverage brands."
         stats={[
           { label: 'Brand promise', value: 'Preserving Nature' },
           { label: 'Plant', value: 'Pali, Rajasthan' },

@@ -98,7 +98,7 @@ export default function BlogDetailPage() {
         },
         publisher: {
           '@type': 'Organization',
-          name: 'NutraGen Agro Tech Private Limited',
+          name: 'NutraGen Agro Tech',
         },
         datePublished: blog.publishDate || blog.createdAt,
         dateModified: blog.updatedAt || blog.publishDate,

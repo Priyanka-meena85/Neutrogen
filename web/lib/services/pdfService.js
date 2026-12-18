@@ -43,7 +43,7 @@ function drawHeader(doc, subtitle) {
     .fillColor('#FFFFFF')
     .font('Helvetica-Bold')
     .fontSize(18)
-    .text('NUTRAGEN AGRO TECH PRIVATE LIMITED', 48, 26);
+    .text('NUTRAGEN AGRO TECH', 48, 26);
   doc
     .fillColor(BRAND.harvest)
     .font('Helvetica-Bold')
@@ -62,7 +62,7 @@ function drawFooter(doc) {
     .font('Helvetica')
     .fontSize(8)
     .text(
-      'NutraGen Agro Tech Private Limited • Mfg: 96, Main Choraha, Raipuria, Pali, Rajasthan • Corp: 8/B Jay Santoshi Appt., Opp. Jivan Park, N/H 8, Isanpur, Ahmedabad • +91 96946 98030',
+      'NutraGen Agro Tech • Mfg: 96, Main Choraha, Raipuria, Pali, Rajasthan • Corp: 8/B Jay Santoshi Appt., Opp. Jivan Park, N/H 8, Isanpur, Ahmedabad • +91 96946 98030',
       48,
       y,
       { align: 'center', width: doc.page.width - 96 }
