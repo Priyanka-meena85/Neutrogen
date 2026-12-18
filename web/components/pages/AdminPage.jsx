@@ -584,7 +584,7 @@ export default function AdminPage() {
   if (!admin) {
     return (
       <main className="flex min-h-[82vh] items-center justify-center px-4 py-12">
-        <SeoHead title="Admin Login | NutraGen Agro Tech Pvt. Ltd." />
+        <SeoHead title="Admin Login | NutraGen Agro Tech" />
         <div className="w-full max-w-md rounded-3xl border border-forest/15 bg-white p-8 shadow-elevated">
           <div className="flex items-center gap-3">
             <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-forest text-harvest">

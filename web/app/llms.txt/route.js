@@ -16,7 +16,7 @@ export async function GET() {
     )
     .join('\n');
 
-  const content = `# NutraGen Agro Tech Private Limited
+  const content = `# NutraGen Agro Tech
 
 > Preserving Nature. Delivering Quality. From Farm to Wellness. Indian manufacturer & exporter of USDA/EU Organic botanical powders, capsules, superfoods, and dehydrated vegetables.
 

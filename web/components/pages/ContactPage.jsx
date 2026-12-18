@@ -33,7 +33,7 @@ export default function ContactPage() {
     <main>
       <SeoHead
         title="Contact Export Desk & Order $99 R&D Sample Kit | NutraGen Agro Tech"
-        description="Contact NutraGen Agro Tech Private Limited for bulk organic botanical quotes, DHL Express R&D sample boxes, and private-label inquiries."
+        description="Contact NutraGen Agro Tech for bulk organic botanical quotes, DHL Express R&D sample boxes, and private-label inquiries."
         ogImage={siteConfig.defaultOgImage}
       />
 

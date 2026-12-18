@@ -69,7 +69,7 @@ export default function ProductDetailPage() {
         description: product.metaDescription || product.shortDescription,
         brand: {
           '@type': 'Brand',
-          name: 'NutraGen Agro Tech Private Limited',
+          name: 'NutraGen Agro Tech',
         },
         areaServed: [
           'India',

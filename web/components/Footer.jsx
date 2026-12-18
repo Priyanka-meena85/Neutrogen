@@ -25,9 +25,6 @@ export default function Footer({ latestBlogs = [] }) {
                 <div className="font-heading text-base font-extrabold text-white">
                   NUTRAGEN AGRO TECH
                 </div>
-                <div className="text-[10px] font-semibold uppercase tracking-widest text-harvest">
-                  Private Limited
-                </div>
               </div>
             </div>
             <p className="mt-4 text-xs leading-relaxed text-cream/80">
@@ -145,7 +142,7 @@ export default function Footer({ latestBlogs = [] }) {
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/15 pt-6 text-xs text-cream/70 sm:flex-row">
-          <p>© 2026 NutraGen Agro Tech Private Limited. All Rights Reserved.</p>
+          <p>© 2026 NutraGen Agro Tech. All Rights Reserved.</p>
           <div className="flex flex-wrap gap-4">
             <Link to="/privacy" className="hover:text-white">Privacy</Link>
             <Link to="/terms" className="hover:text-white">Terms</Link>
