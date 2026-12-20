@@ -35,23 +35,26 @@ function ensureStore() {
       }
       const raw = fs.readFileSync(DB_FILE, 'utf8');
       cache = { ...EMPTY_DB, ...JSON.parse(raw) };
-    } catch {
+    } catch (err) {
+      // Falling back to an empty store here would silently masquerade as "no data yet"
+      // instead of a load failure, so this is logged loudly rather than swallowed.
+      console.error(`[LocalStore] Failed to load ${DB_FILE}: ${err?.message || err}. Starting from an empty store.`);
       cache = structuredClone(EMPTY_DB);
     }
   }
   return cache;
 }
 
+// Throws on failure instead of swallowing it — callers must not report a write as
+// successful when it was never actually durable (the in-memory `cache` already has the
+// change either way, so a caller that chooses to ignore this is an explicit decision,
+// not a silent one).
 function persist() {
   if (!cache) return;
-  try {
-    ensureDirSafe(DATA_DIR);
-    const tmpFile = `${DB_FILE}.${process.pid}.tmp`;
-    fs.writeFileSync(tmpFile, JSON.stringify(cache, null, 2), 'utf8');
-    fs.renameSync(tmpFile, DB_FILE);
-  } catch {
-    // Graceful in-memory fallback if underlying runtime filesystem is read-only
-  }
+  ensureDirSafe(DATA_DIR);
+  const tmpFile = `${DB_FILE}.${process.pid}.tmp`;
+  fs.writeFileSync(tmpFile, JSON.stringify(cache, null, 2), 'utf8');
+  fs.renameSync(tmpFile, DB_FILE);
 }
 
 function matchesFilter(doc, filter = {}) {

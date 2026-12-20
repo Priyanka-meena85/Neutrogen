@@ -33,7 +33,16 @@ export function isWeakAdminPassword(pw) {
 
 if (isProd && process.env.ADMIN_PASSWORD && isWeakAdminPassword(process.env.ADMIN_PASSWORD)) {
   throw new Error(
-    'FATAL: ADMIN_PASSWORD is weak, too short, or guessable (brand-derived); choose a strong 12+ char secret or remove it to use the built-in credential.'
+    'FATAL: ADMIN_PASSWORD is weak, too short, or guessable (brand-derived); choose a strong 12+ char secret.'
+  );
+}
+
+// The built-in BUILTIN_ADMIN_PASSWORD_HASH below is baked into the source code, so it's the
+// same on every deployment of this codebase — a fresh production database must never be
+// allowed to silently seed it as the super-admin credential.
+if (isProd && !process.env.ADMIN_PASSWORD && !process.env.ADMIN_PASSWORD_HASH) {
+  throw new Error(
+    'FATAL: set ADMIN_PASSWORD (or ADMIN_PASSWORD_HASH) in production — the built-in default admin credential is not safe to use live.'
   );
 }
 

@@ -19,6 +19,6 @@
     "build": "npm --prefix web run build",
     "vercel-build": "npm --prefix web run build",
     "start": "npm --prefix web run start",
-    "test": "npm --workspace=backend run test"
+    "test": "npm --prefix web run test"
   }
 }
