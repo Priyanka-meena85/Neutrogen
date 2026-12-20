@@ -1,6 +1,6 @@
 import { Apple, Carrot, Coffee, FlaskConical, Flame, Leaf, Sparkles, Wheat } from 'lucide-react';
-// Shared, dependency-free data module (single source of truth with the API/SSR/sitemap)
-import { CATEGORIES, CATEGORY_BY_SLUG } from '../../../backend/src/data/categories.js';
+// Shared, dependency-free data module (single source of truth with the API/sitemap)
+import { CATEGORIES, CATEGORY_BY_SLUG } from '../data/categories.js';
 
 export { CATEGORIES, CATEGORY_BY_SLUG };
 

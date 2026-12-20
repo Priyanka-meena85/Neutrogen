@@ -1,6 +1,6 @@
-// Mirrors backend/src/utils/retailPricing.js — kept in sync by hand since the repo has no
-// shared code between frontend and backend. Used only for display; the server always
-// recomputes the authoritative price when an order is created.
+// Mirrors lib/utils/retailPricing.js — kept in sync by hand since client and server code
+// can't share a module here. Used only for display; the server always recomputes the
+// authoritative price when an order is created.
 
 /** Grams in a packaging-option label like '200g', '500g', '1kg'; null for bulk-only labels like '25kg Bulk'. */
 export function packGrams(label) {

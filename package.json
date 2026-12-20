@@ -7,13 +7,7 @@
   "engines": {
     "node": "22.x"
   },
-  "workspaces": [
-    "backend",
-    "frontend"
-  ],
   "scripts": {
-    "dev:backend": "npm --workspace=backend run dev",
-    "dev:frontend": "npm --workspace=frontend run dev",
     "dev": "npm --prefix web run dev",
     "dev:web": "npm --prefix web run dev",
     "build": "npm --prefix web run build",

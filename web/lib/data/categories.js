@@ -1,4 +1,4 @@
-/* Product category catalogue — single source of truth for the API, sitemap, SSR meta and the web app.
+/* Product category catalogue — single source of truth for the API, sitemap, SEO and the client.
    `name` must equal the `category` value stored on products. */
 export const CATEGORIES = [
   {
