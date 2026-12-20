@@ -6,7 +6,7 @@ import { dispatchExportNotification } from '@/lib/services/notifyService';
 import { emitAdminEvent } from '@/lib/services/eventBus';
 import { getFxRates } from '@/lib/services/fxService';
 import { generateProformaPdfBuffer } from '@/lib/services/pdfService';
-import { generateCode } from '@/lib/utils/codes';
+import { createWithUniqueCode } from '@/lib/utils/codes';
 
 const PACKAGING_MULTIPLIER = {
   '200g': 1.18,
@@ -93,9 +93,7 @@ export async function POST(request) {
     destination === 'Export' ? `10–14 Business Days (${incoterm})` : '3–5 Business Days Pan-India Dispatch';
 
   const fxRate = fx.rates[currency] || 1;
-  const quoteCode = generateCode('NZQ');
-  const created = await db.quotes.create({
-    quoteCode,
+  const created = await createWithUniqueCode(db.quotes, 'quoteCode', 'NZQ', () => ({
     companyName,
     contactName,
     email,
@@ -117,7 +115,7 @@ export async function POST(request) {
       ? `${notes ? `${notes}\n` : ''}[Indicative only: one or more items are priced on request - export desk will confirm final pricing.]`
       : notes,
     status: 'Pending',
-  });
+  }));
 
   const proformaBuffer = await generateProformaPdfBuffer(created).catch(() => null);
   dispatchExportNotification(

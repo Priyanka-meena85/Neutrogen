@@ -4,7 +4,7 @@ import { sampleKitSchema } from '@/lib/validators/schemas';
 import { clientIp, submissionRateLimit, tooManyRequests, verifyTurnstileIfEnabled } from '@/lib/middleware/security';
 import { dispatchExportNotification } from '@/lib/services/notifyService';
 import { emitAdminEvent } from '@/lib/services/eventBus';
-import { generateCode } from '@/lib/utils/codes';
+import { createWithUniqueCode } from '@/lib/utils/codes';
 
 export async function POST(request) {
   if (!submissionRateLimit(request)) return tooManyRequests('Too many requests, please try again later.');
@@ -24,15 +24,13 @@ export async function POST(request) {
     );
   }
 
-  const sampleCode = generateCode('NZS');
-  const created = await db.sampleOrders.create({
-    sampleCode,
+  const created = await createWithUniqueCode(db.sampleOrders, 'sampleCode', 'NZS', () => ({
     ...parsed.data,
     feeUsd: 99,
     paymentStatus: 'Pending',
     trackingNumber: '',
     status: 'Requested',
-  });
+  }));
 
   dispatchExportNotification('NEW_SAMPLE_KIT', created);
   emitAdminEvent('NEW_SAMPLE_KIT', `New $99 Sample Kit ${created.sampleCode} (${created.country})`, created);

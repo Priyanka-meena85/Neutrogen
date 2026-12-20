@@ -4,7 +4,7 @@ import { orderSchema } from '@/lib/validators/schemas';
 import { submissionRateLimit, tooManyRequests } from '@/lib/middleware/security';
 import { dispatchExportNotification } from '@/lib/services/notifyService';
 import { emitAdminEvent } from '@/lib/services/eventBus';
-import { generateCode } from '@/lib/utils/codes';
+import { createWithUniqueCode } from '@/lib/utils/codes';
 import { packGrams, retailPriceInr } from '@/lib/utils/retailPricing';
 
 export async function POST(request) {
@@ -58,9 +58,7 @@ export async function POST(request) {
   const shippingInr = subtotalInr >= 999 ? 0 : 79;
   const totalInr = subtotalInr + shippingInr;
 
-  const orderCode = generateCode('NZO');
-  const created = await db.orders.create({
-    orderCode,
+  const created = await createWithUniqueCode(db.orders, 'orderCode', 'NZO', () => ({
     ...buyer,
     items: lineItems,
     subtotalInr,
@@ -68,10 +66,10 @@ export async function POST(request) {
     totalInr,
     paymentStatus: 'Pending',
     status: 'Placed',
-  });
+  }));
 
   dispatchExportNotification('NEW_ORDER', created);
-  emitAdminEvent('NEW_ORDER', `New retail order ${orderCode} (₹${totalInr})`, created);
+  emitAdminEvent('NEW_ORDER', `New retail order ${created.orderCode} (₹${totalInr})`, created);
 
   return NextResponse.json({ message: 'Order created', orderCode: created.orderCode, order: created }, { status: 201 });
 }

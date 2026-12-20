@@ -4,7 +4,7 @@ import { customBlendSchema } from '@/lib/validators/schemas';
 import { clientIp, submissionRateLimit, tooManyRequests, verifyTurnstileIfEnabled } from '@/lib/middleware/security';
 import { dispatchExportNotification } from '@/lib/services/notifyService';
 import { emitAdminEvent } from '@/lib/services/eventBus';
-import { generateCode } from '@/lib/utils/codes';
+import { createWithUniqueCode } from '@/lib/utils/codes';
 
 export async function POST(request) {
   if (!submissionRateLimit(request)) return tooManyRequests('Too many requests, please try again later.');
@@ -24,12 +24,10 @@ export async function POST(request) {
     );
   }
 
-  const blendCode = generateCode('NZB');
-  const created = await db.customBlends.create({
-    blendCode,
+  const created = await createWithUniqueCode(db.customBlends, 'blendCode', 'NZB', () => ({
     ...parsed.data,
     status: 'Pending',
-  });
+  }));
 
   dispatchExportNotification('NEW_CUSTOM_BLEND', created);
   emitAdminEvent('NEW_CUSTOM_BLEND', `Custom OEM Blend ${created.blendCode} (${created.quantityKg} kg)`, created);

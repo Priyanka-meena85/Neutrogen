@@ -4,8 +4,7 @@ import { enquirySchema } from '@/lib/validators/schemas';
 import { clientIp, submissionRateLimit, tooManyRequests, verifyTurnstileIfEnabled } from '@/lib/middleware/security';
 import { dispatchExportNotification } from '@/lib/services/notifyService';
 import { emitAdminEvent } from '@/lib/services/eventBus';
-import { generateCode } from '@/lib/utils/codes';
-import crypto from 'crypto';
+import { createWithUniqueCode } from '@/lib/utils/codes';
 
 export async function POST(request) {
   if (!submissionRateLimit(request)) return tooManyRequests('Too many requests, please try again later.');
@@ -25,17 +24,10 @@ export async function POST(request) {
     );
   }
 
-  let enquiryCode = generateCode('NZ');
-  const existing = await db.enquiries.findOne({ enquiryCode });
-  if (existing) {
-    enquiryCode = `NZ-${crypto.randomInt(10000, 99999)}`;
-  }
-
-  const created = await db.enquiries.create({
-    enquiryCode,
+  const created = await createWithUniqueCode(db.enquiries, 'enquiryCode', 'NZ', () => ({
     ...parsed.data,
     status: 'New',
-  });
+  }));
 
   dispatchExportNotification('NEW_ENQUIRY', created);
   emitAdminEvent('NEW_ENQUIRY', `New Enquiry ${created.enquiryCode} from ${created.companyName}`, created);

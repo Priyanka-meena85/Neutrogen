@@ -3,7 +3,7 @@ import { db } from '@/lib/db/repository';
 import { plantTourSchema } from '@/lib/validators/schemas';
 import { clientIp, submissionRateLimit, tooManyRequests, verifyTurnstileIfEnabled } from '@/lib/middleware/security';
 import { emitAdminEvent } from '@/lib/services/eventBus';
-import { generateCode } from '@/lib/utils/codes';
+import { createWithUniqueCode } from '@/lib/utils/codes';
 
 export async function POST(request) {
   if (!submissionRateLimit(request)) return tooManyRequests('Too many requests, please try again later.');
@@ -19,13 +19,11 @@ export async function POST(request) {
   if (!parsed.success) {
     return NextResponse.json({ error: parsed.error.issues[0]?.message || 'Invalid plant tour booking' }, { status: 400 });
   }
-  const tourCode = generateCode('NZT');
-  const created = await db.plantTours.create({
-    tourCode,
+  const created = await createWithUniqueCode(db.plantTours, 'tourCode', 'NZT', () => ({
     ...parsed.data,
     status: 'Requested',
-  });
-  emitAdminEvent('NEW_PLANT_TOUR', `Video Plant Tour ${tourCode} (${created.companyName})`, created);
+  }));
+  emitAdminEvent('NEW_PLANT_TOUR', `Video Plant Tour ${created.tourCode} (${created.companyName})`, created);
   return NextResponse.json(
     {
       message: 'Video plant audit tour scheduled! We will confirm your WhatsApp/Zoom link shortly.',
