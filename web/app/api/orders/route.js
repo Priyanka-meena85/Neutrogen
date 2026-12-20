@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { db } from '@/lib/db/repository';
 import { orderSchema } from '@/lib/validators/schemas';
-import { submissionRateLimit, tooManyRequests } from '@/lib/middleware/security';
+import { submissionRateLimit, tooManyRequests, readJsonBody } from '@/lib/middleware/security';
 import { dispatchExportNotification } from '@/lib/services/notifyService';
 import { emitAdminEvent } from '@/lib/services/eventBus';
 import { createWithUniqueCode } from '@/lib/utils/codes';
@@ -10,7 +10,7 @@ import { packGrams, retailPriceInr } from '@/lib/utils/retailPricing';
 export async function POST(request) {
   if (!submissionRateLimit(request)) return tooManyRequests('Too many requests, please try again later.');
 
-  const body = await request.json().catch(() => ({}));
+  const body = await readJsonBody(request);
   const parsed = orderSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(

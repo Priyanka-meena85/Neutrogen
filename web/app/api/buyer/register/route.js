@@ -1,14 +1,14 @@
 import bcrypt from 'bcryptjs';
 import { NextResponse } from 'next/server';
 import { db } from '@/lib/db/repository';
-import { authRateLimit, tooManyRequests } from '@/lib/middleware/security';
+import { authRateLimit, tooManyRequests, readJsonBody } from '@/lib/middleware/security';
 import { setAuthCookie, signBuyerToken } from '@/lib/middleware/auth';
 import { buyerRegisterSchema } from '@/lib/validators/schemas';
 
 export async function POST(request) {
   if (!authRateLimit(request)) return tooManyRequests('Too many requests, please try again later.');
 
-  const body = await request.json().catch(() => ({}));
+  const body = await readJsonBody(request);
   const parsed = buyerRegisterSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json({ error: parsed.error.issues[0]?.message || 'Invalid registration data' }, { status: 400 });

@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { db } from '@/lib/db/repository';
 import { env } from '@/lib/config/env';
-import { submissionRateLimit, tooManyRequests } from '@/lib/middleware/security';
+import { submissionRateLimit, tooManyRequests, readJsonBody } from '@/lib/middleware/security';
 import { dispatchExportNotification } from '@/lib/services/notifyService';
 import { emitAdminEvent } from '@/lib/services/eventBus';
 import { computePayuForwardHash } from '@/lib/utils/payuHash';
@@ -9,7 +9,7 @@ import { computePayuForwardHash } from '@/lib/utils/payuHash';
 export async function POST(request) {
   if (!submissionRateLimit(request)) return tooManyRequests('Too many requests, please try again later.');
 
-  const body = await request.json().catch(() => ({}));
+  const body = await readJsonBody(request);
   const orderCode = String(body?.orderCode || '').trim().toUpperCase();
   const email = String(body?.email || '').trim().toLowerCase();
   const order = await db.orders.findOne({ orderCode });

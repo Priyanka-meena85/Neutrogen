@@ -2,7 +2,7 @@ import crypto from 'crypto';
 import bcrypt from 'bcryptjs';
 import { NextResponse } from 'next/server';
 import { db } from '@/lib/db/repository';
-import { authRateLimit, clearLoginFailures, isAccountLocked, recordLoginFailure, tooManyRequests } from '@/lib/middleware/security';
+import { authRateLimit, clearLoginFailures, isAccountLocked, recordLoginFailure, tooManyRequests, sanitizeBody } from '@/lib/middleware/security';
 import { clearAuthCookie, normalizeRole, requireAdmin, requireRole, resolveAdminFromRequest, setAuthCookie, signAdminMfaChallenge, signAdminToken, verifyAdminMfaChallenge } from '@/lib/middleware/auth';
 import { buildOtpAuthUri, generateBase32Secret, verifyTotpCode } from '@/lib/utils/totp';
 import { recordAudit } from '@/lib/middleware/audit';
@@ -46,7 +46,10 @@ const safeHttpUrl = (v) => {
 };
 
 const jsonError = (message, status = 400) => NextResponse.json({ error: message }, { status });
-const readBody = async (request) => request.json().catch(() => null);
+const readBody = async (request) => {
+  const body = await request.json().catch(() => null);
+  return body && typeof body === 'object' ? sanitizeBody(body) : body;
+};
 
 /* ------------------------------------------------------------------ CRM helpers (crm/*) */
 

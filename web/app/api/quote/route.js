@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { db } from '@/lib/db/repository';
 import { quoteSchema } from '@/lib/validators/schemas';
-import { clientIp, submissionRateLimit, tooManyRequests, verifyTurnstileIfEnabled } from '@/lib/middleware/security';
+import { clientIp, submissionRateLimit, tooManyRequests, verifyTurnstileIfEnabled, readJsonBody } from '@/lib/middleware/security';
 import { dispatchExportNotification } from '@/lib/services/notifyService';
 import { emitAdminEvent } from '@/lib/services/eventBus';
 import { getFxRates } from '@/lib/services/fxService';
@@ -19,7 +19,7 @@ const PACKAGING_MULTIPLIER = {
 export async function POST(request) {
   if (!submissionRateLimit(request)) return tooManyRequests('Too many requests, please try again later.');
 
-  const body = await request.json().catch(() => ({}));
+  const body = await readJsonBody(request);
   const turnstileError = await verifyTurnstileIfEnabled(
     body?.turnstileToken || body?.['cf-turnstile-response'],
     clientIp(request)

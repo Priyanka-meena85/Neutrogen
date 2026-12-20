@@ -3,6 +3,7 @@ import { db } from '@/lib/db/repository';
 import { buyerFor, invalidJson } from '@/lib/api/buyer';
 import { cleanPlainText } from '@/lib/utils/sanitize';
 import { emitAdminEvent } from '@/lib/services/eventBus';
+import { sanitizeBody } from '@/lib/middleware/security';
 
 export async function GET(request) {
   const auth = await buyerFor(request);
@@ -16,7 +17,7 @@ export async function GET(request) {
 export async function POST(request) {
   const auth = await buyerFor(request);
   if (auth.response) return auth.response;
-  const body = await request.json().catch(() => null);
+  const body = sanitizeBody(await request.json().catch(() => null));
   if (!body) return invalidJson();
   const email = auth.buyer.email.toLowerCase();
   const text = cleanPlainText(String(body.text || '')).slice(0, 2000);

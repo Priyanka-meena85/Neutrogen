@@ -2,13 +2,13 @@ import crypto from 'crypto';
 import { NextResponse } from 'next/server';
 import { db } from '@/lib/db/repository';
 import { env } from '@/lib/config/env';
-import { submissionRateLimit, tooManyRequests } from '@/lib/middleware/security';
+import { submissionRateLimit, tooManyRequests, readJsonBody } from '@/lib/middleware/security';
 import { emitAdminEvent } from '@/lib/services/eventBus';
 
 export async function POST(request) {
   if (!submissionRateLimit(request)) return tooManyRequests('Too many requests, please try again later.');
 
-  const body = await request.json().catch(() => ({}));
+  const body = await readJsonBody(request);
   const sampleCode = String(body?.sampleCode || '').trim().toUpperCase();
   const email = String(body?.email || '').trim().toLowerCase();
   const order = await db.sampleOrders.findOne({ sampleCode });

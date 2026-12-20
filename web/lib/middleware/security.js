@@ -112,6 +112,15 @@ export function sanitizeBody(body) {
   return body && typeof body === 'object' ? stripDangerousKeys(body) : body;
 }
 
+/** Parses a request's JSON body and strips Mongo operator keys ($ne, $where, ...) and
+ * prototype-pollution keys (__proto__, constructor, prototype) before anything else sees
+ * it — every route that builds a db.*.find()/findOne() filter from request input should
+ * read its body through this instead of a bare request.json(). */
+export async function readJsonBody(request) {
+  const body = await request.json().catch(() => ({}));
+  return sanitizeBody(body);
+}
+
 /** Returns null if verification passes (or Turnstile isn't configured), else an error NextResponse. */
 export async function verifyTurnstileIfEnabled(token, ip) {
   const secret = env.turnstileSecretKey;

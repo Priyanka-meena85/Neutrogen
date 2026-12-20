@@ -1,14 +1,14 @@
 import bcrypt from 'bcryptjs';
 import { NextResponse } from 'next/server';
 import { db } from '@/lib/db/repository';
-import { authRateLimit, tooManyRequests, isAccountLocked, recordLoginFailure, clearLoginFailures } from '@/lib/middleware/security';
+import { authRateLimit, tooManyRequests, isAccountLocked, recordLoginFailure, clearLoginFailures, readJsonBody } from '@/lib/middleware/security';
 import { setAuthCookie, signBuyerToken } from '@/lib/middleware/auth';
 import { loginSchema } from '@/lib/validators/schemas';
 import { buyerPayload } from '@/lib/api/buyer';
 
 export async function POST(request) {
   if (!authRateLimit(request)) return tooManyRequests('Too many requests, please try again later.');
-  const body = await request.json().catch(() => ({}));
+  const body = await readJsonBody(request);
   const parsed = loginSchema.safeParse(body);
   if (!parsed.success) return NextResponse.json({ error: parsed.error.issues[0]?.message || 'Invalid credentials' }, { status: 400 });
   const lockKey = `buyer:${parsed.data.email}`;

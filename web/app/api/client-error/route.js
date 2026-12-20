@@ -1,12 +1,12 @@
 import { db } from '@/lib/db/repository';
-import { clientIp, submissionRateLimit, tooManyRequests } from '@/lib/middleware/security';
+import { clientIp, submissionRateLimit, tooManyRequests, readJsonBody } from '@/lib/middleware/security';
 
 // Lightweight browser error reporting (visible in Admin > Audit logs as CLIENT_ERROR).
 export async function POST(request) {
   if (!submissionRateLimit(request)) return tooManyRequests('Too many requests, please try again later.');
 
   try {
-    const body = await request.json().catch(() => ({}));
+    const body = await readJsonBody(request);
     const clip = (v, n) => String(v ?? '').replace(/\s+/g, ' ').slice(0, n);
     await db.auditLogs.create({
       adminId: 'client',

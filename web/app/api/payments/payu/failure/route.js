@@ -2,14 +2,15 @@ import { NextResponse } from 'next/server';
 import { db } from '@/lib/db/repository';
 import { env } from '@/lib/config/env';
 import { verifyPayuReverseHash } from '@/lib/utils/payuHash';
+import { sanitizeBody } from '@/lib/middleware/security';
 
 async function parseBody(request) {
   const contentType = request.headers.get('content-type') || '';
   if (contentType.includes('application/json')) {
-    return request.json().catch(() => ({}));
+    return sanitizeBody(await request.json().catch(() => ({})));
   }
   const form = await request.formData();
-  return Object.fromEntries(form.entries());
+  return sanitizeBody(Object.fromEntries(form.entries()));
 }
 
 export async function POST(request) {

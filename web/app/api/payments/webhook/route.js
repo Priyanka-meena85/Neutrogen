@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server';
 import { db } from '@/lib/db/repository';
 import { env } from '@/lib/config/env';
 import { emitAdminEvent } from '@/lib/services/eventBus';
+import { sanitizeBody } from '@/lib/middleware/security';
 
 function verifyStripeWebhookSignature(request, rawBody, secret) {
   const sigHeader = request.headers.get('stripe-signature') || '';
@@ -32,7 +33,7 @@ export async function POST(request) {
     }
   }
 
-  const body = JSON.parse(rawBody || '{}');
+  const body = sanitizeBody(JSON.parse(rawBody || '{}'));
   const sampleCode = String(body?.data?.object?.client_reference_id || body?.sampleCode || '')
     .trim()
     .toUpperCase();

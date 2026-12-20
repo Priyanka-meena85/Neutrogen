@@ -4,14 +4,15 @@ import { env } from '@/lib/config/env';
 import { emitAdminEvent } from '@/lib/services/eventBus';
 import { dispatchExportNotification } from '@/lib/services/notifyService';
 import { verifyPayuReverseHash } from '@/lib/utils/payuHash';
+import { sanitizeBody } from '@/lib/middleware/security';
 
 async function parseBody(request) {
   const contentType = request.headers.get('content-type') || '';
   if (contentType.includes('application/json')) {
-    return request.json().catch(() => ({}));
+    return sanitizeBody(await request.json().catch(() => ({})));
   }
   const form = await request.formData();
-  return Object.fromEntries(form.entries());
+  return sanitizeBody(Object.fromEntries(form.entries()));
 }
 
 export async function POST(request) {

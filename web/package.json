@@ -24,6 +24,9 @@
     "sanitize-html": "^2.14.0",
     "zod": "^4.6.7"
   },
+  "overrides": {
+    "mongodb": "^7.10.1"
+  },
   "devDependencies": {
     "@tailwindcss/typography": "^0.5.16",
     "autoprefixer": "^10.4.20",
