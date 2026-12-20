@@ -102,7 +102,7 @@ export default function CategoriesPage() {
                   {items[0]?.image && (
                     <img
                       src={items[0].image}
-                      alt=""
+                      alt={cat.name}
                       loading="lazy"
                       decoding="async"
                       className="absolute inset-0 -z-10 h-full w-full object-cover opacity-90 transition duration-700 group-hover:scale-110"

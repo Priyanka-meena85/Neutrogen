@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from '@/components/router-compat';
 import { CheckCircle2, Package, XCircle } from 'lucide-react';
 import { apiRequest } from '@/lib/client/api';
+import { trackEvent } from '@/lib/client/consent';
 import { formatInr } from '@/lib/client/retailPricing';
 import { useCart } from '@/context/CartContext';
 import SeoHead from '@/components/SeoHead';
@@ -25,7 +26,19 @@ export default function OrderStatusPage({ outcome }) {
     apiRequest(`/api/orders/${encodeURIComponent(code)}?email=${encodeURIComponent(email)}`)
       .then((res) => {
         setOrder(res.order);
-        if (res.order?.paymentStatus === 'Paid') clearCart();
+        if (res.order?.paymentStatus === 'Paid') {
+          clearCart();
+          trackEvent('purchase', {
+            transaction_id: code,
+            value: res.order.totalInr,
+            currency: 'INR',
+            items: (res.order.items || []).map((item) => ({
+              item_id: item.productId,
+              item_name: item.name,
+              quantity: item.qty,
+            })),
+          });
+        }
       })
       .catch(() => setOrder(null))
       .finally(() => setLoading(false));

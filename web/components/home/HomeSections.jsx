@@ -126,7 +126,7 @@ export function HomeCategories({ products = [] }) {
               {img && (
                 <img
                   src={img.src}
-                  alt=""
+                  alt={c.name}
                   loading="lazy"
                   decoding="async"
                   className="absolute inset-0 -z-10 h-full w-full object-cover opacity-90 transition duration-700 group-hover:scale-110"

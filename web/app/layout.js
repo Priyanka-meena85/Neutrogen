@@ -51,6 +51,24 @@ export const metadata = {
       'USDA & EU Organic certified Indian botanicals with EtO-free steam sterilization and $99 5-SKU R&D Sample Kits.',
     images: ['/images/nutragen-flyer.webp'],
   },
+  keywords: [
+    'organic moringa powder exporter',
+    'ashwagandha powder manufacturer India',
+    'safed musli powder bulk',
+    'organic botanical exports',
+    'USDA organic certified herbs India',
+    'bulk moringa capsules OEM',
+    'dehydrated vegetable powder exporter',
+  ],
+  // Paste the verification token Search Console / Bing Webmaster Tools gives you (not the full
+  // <meta> tag) into these env vars once you've added the property there — leaving them unset
+  // simply omits the tag, it does not break the build.
+  verification: {
+    google: process.env.NEXT_PUBLIC_GSC_VERIFICATION || undefined,
+    other: process.env.NEXT_PUBLIC_BING_VERIFICATION
+      ? { 'msvalidate.01': process.env.NEXT_PUBLIC_BING_VERIFICATION }
+      : undefined,
+  },
 };
 
 export const viewport = {
