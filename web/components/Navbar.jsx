@@ -116,9 +116,13 @@ export default function Navbar() {
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             className="group flex shrink-0 items-center gap-3"
           >
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-forest font-heading text-xl font-extrabold text-harvest shadow-soft transition-transform group-hover:scale-105">
-              N
-            </span>
+            <img
+              src="/images/logo-256.webp"
+              alt="NutraGen Agro Tech"
+              width={44}
+              height={44}
+              className="h-11 w-11 shrink-0 transition-transform group-hover:scale-105"
+            />
             <div className="leading-tight whitespace-nowrap">
               <span className="block font-heading text-sm font-extrabold tracking-wide text-forest sm:text-base">
                 NUTRAGEN AGRO TECH
@@ -241,7 +245,7 @@ export default function Navbar() {
 
             <Link
               to="/bulk-quote"
-              className="hidden shrink-0 whitespace-nowrap rounded-full bg-gold-gradient px-5 py-2.5 text-xs font-extrabold text-forest-dark ring-1 ring-white/30 hover:brightness-110 shadow-soft transition hover:-translate-y-0.5 hover:bg-harvest-dark sm:inline-flex"
+              className="hidden shrink-0 whitespace-nowrap rounded-full bg-gold-gradient px-5 py-2.5 text-xs font-extrabold text-forest-dark ring-1 ring-white/30 hover:brightness-110 shadow-soft transition hover:-translate-y-0.5 hover:bg-harvest-dark hover:text-white sm:inline-flex"
             >
               {t('ctaQuote')}
             </Link>

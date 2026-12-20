@@ -18,9 +18,7 @@ export default function Footer({ latestBlogs = [] }) {
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div>
             <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white font-heading text-xl font-extrabold text-forest">
-                N
-              </span>
+              <img src="/images/logo-256.webp" alt="NutraGen Agro Tech" width={44} height={44} className="h-11 w-11 shrink-0" />
               <div>
                 <div className="font-heading text-base font-extrabold text-white">
                   NUTRAGEN AGRO TECH
