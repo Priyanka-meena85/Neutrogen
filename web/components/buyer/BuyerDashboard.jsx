@@ -343,7 +343,7 @@ export default function BuyerDashboard({ buyer, orders, products }) {
                     {SAMPLE_STEPS.map((step, i) => (
                       <li key={step} className="flex flex-1 items-center last:flex-none">
                         <span className="flex flex-col items-center">
-                          <span className={`grid h-6 w-6 place-items-center rounded-full text-[10px] font-extrabold ${i <= idx ? 'bg-leaf text-white' : 'bg-forest/10 text-charcoal-muted'}`}>{i < idx ? '✓' : i + 1}</span>
+                          <span className={`grid h-6 w-6 place-items-center rounded-full text-[10px] font-extrabold ${i <= idx ? 'bg-forest text-white' : 'bg-forest/10 text-charcoal-muted'}`}>{i < idx ? '✓' : i + 1}</span>
                           <span className="mt-1 text-[10px] font-bold text-forest">{step}</span>
                         </span>
                         {i < SAMPLE_STEPS.length - 1 && <span className={`mx-1 mb-4 h-1 flex-1 rounded-full ${i < idx ? 'bg-leaf' : 'bg-forest/10'}`} />}

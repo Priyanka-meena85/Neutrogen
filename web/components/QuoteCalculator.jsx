@@ -224,7 +224,7 @@ export default function QuoteCalculator({ products: allProducts, compactHeader =
                         onClick={() => setDestination(dest)}
                         className={`flex items-center justify-center gap-1.5 rounded-2xl border py-2.5 text-xs font-bold transition ${
                           destination === dest
-                            ? 'border-leaf bg-leaf text-white shadow-soft'
+                            ? 'border-forest bg-forest text-white shadow-soft'
                             : 'border-forest/15 bg-cream/50 text-charcoal hover:border-leaf'
                         }`}
                       >

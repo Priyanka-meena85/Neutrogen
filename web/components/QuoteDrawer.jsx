@@ -175,7 +175,7 @@ export default function QuoteDrawer() {
                       href={whatsappShareUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex w-full items-center justify-center gap-2 rounded-full border border-leaf/30 bg-leaf-light py-2.5 text-xs font-bold text-forest hover:bg-leaf hover:text-white"
+                      className="flex w-full items-center justify-center gap-2 rounded-full border border-leaf/30 bg-leaf-light py-2.5 text-xs font-bold text-forest hover:bg-forest hover:text-white"
                     >
                       <Share2 className="h-4 w-4" />
                       Confirm via WhatsApp Export Desk

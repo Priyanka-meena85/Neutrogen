@@ -167,7 +167,7 @@ export default function BlogSeoEditor({ initialBlog, token, categories, onSaved,
   };
 
   const badgeColors = {
-    Green: 'bg-leaf text-white',
+    Green: 'bg-forest text-white',
     Yellow: 'bg-harvest text-forest-dark',
     Red: 'bg-red-600 text-white',
   };

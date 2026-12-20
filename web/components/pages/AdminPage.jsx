@@ -1699,7 +1699,7 @@ export default function AdminPage() {
                             setMfaMsg(err.message || 'Verification failed');
                           }
                         }}
-                        className="rounded-full bg-leaf px-5 py-2 text-xs font-extrabold text-white"
+                        className="rounded-full bg-forest px-5 py-2 text-xs font-extrabold text-white"
                       >
                         Verify &amp; Activate 2FA
                       </button>

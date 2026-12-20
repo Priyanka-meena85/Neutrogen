@@ -226,14 +226,14 @@ export default function Navbar() {
             >
               <ShoppingCart className="h-4 w-4 text-leaf" />
               <span className="hidden sm:inline">Cart</span>{' '}
-              <span className="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-leaf px-1.5 text-[11px] font-bold text-white">
+              <span className="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-forest px-1.5 text-[11px] font-bold text-white">
                 ({cartItems.length})
               </span>
             </button>
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
-              aria-label="Open quote basket"
+              aria-label="Open Quote Bag"
               className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-forest/15 bg-white px-3.5 py-2 text-xs font-bold text-forest shadow-sm transition hover:border-leaf"
             >
               <ShoppingBag className="h-4 w-4 text-harvest" />

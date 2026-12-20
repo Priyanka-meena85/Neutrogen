@@ -145,7 +145,7 @@ export default function FarmAndQuality() {
             <button
               type="button"
               onClick={() => setSampleModalOpen(true)}
-              className="inline-flex items-center gap-2 self-start rounded-full bg-leaf px-5 py-2.5 text-xs font-extrabold text-white shadow-soft transition hover:bg-forest"
+              className="inline-flex items-center gap-2 self-start rounded-full bg-forest px-5 py-2.5 text-xs font-extrabold text-white shadow-soft transition hover:bg-forest-dark"
             >
               <Package className="h-4 w-4" />
               Order $99 R&amp;D Sample Kit + COAs
@@ -286,7 +286,7 @@ export default function FarmAndQuality() {
                       {batchResult.productName}
                     </h4>
                   </div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-leaf px-4 py-1.5 text-xs font-extrabold text-white">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-forest px-4 py-1.5 text-xs font-extrabold text-white">
                     <CheckCircle2 className="h-4 w-4" />
                     QC STATUS: {batchResult.qcStatus}
                   </span>

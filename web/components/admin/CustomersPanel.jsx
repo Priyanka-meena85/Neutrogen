@@ -191,7 +191,7 @@ function Detail({ email, token, onClose, onChanged }) {
         <div className="mt-2 flex flex-wrap gap-2">
           <a href={`mailto:${c.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`} onClick={() => logContact('email')} className="inline-flex items-center gap-1.5 rounded-full bg-forest px-4 py-2 font-extrabold text-white"><Mail className="h-3.5 w-3.5" /> Open email</a>
           {waNumber(c.phone) && (
-            <a href={`https://wa.me/${waNumber(c.phone)}?text=${encodeURIComponent(body)}`} target="_blank" rel="noreferrer noopener" onClick={() => logContact('WhatsApp')} className="inline-flex items-center gap-1.5 rounded-full bg-leaf px-4 py-2 font-extrabold text-white"><MessageCircle className="h-3.5 w-3.5" /> Open WhatsApp</a>
+            <a href={`https://wa.me/${waNumber(c.phone)}?text=${encodeURIComponent(body)}`} target="_blank" rel="noreferrer noopener" onClick={() => logContact('WhatsApp')} className="inline-flex items-center gap-1.5 rounded-full bg-forest px-4 py-2 font-extrabold text-white"><MessageCircle className="h-3.5 w-3.5" /> Open WhatsApp</a>
           )}
         </div>
         <p className="mt-1 text-[10px] text-charcoal-muted">Opens your own email app or WhatsApp with the text filled in. Sending is logged as a note.</p>

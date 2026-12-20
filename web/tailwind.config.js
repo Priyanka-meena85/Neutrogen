@@ -10,8 +10,10 @@ export default {
           light: '#135943',
         },
         // Brand palette: 1) Forest green (primary)  2) Ivory cream (secondary)  3) Premium gold (highlight)
+        // DEFAULT darkened from #2A8F65 to meet WCAG AA 4.5:1 as text against white/cream/leaf-light
+        // and as a background behind white text — the original shade failed all three (~3.5-4.0:1).
         leaf: {
-          DEFAULT: '#2A8F65',
+          DEFAULT: '#1F7254',
           light: '#E6F1EC',
         },
         harvest: {

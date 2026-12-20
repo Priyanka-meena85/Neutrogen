@@ -61,7 +61,7 @@ export default function PlantTourSection() {
                 href="https://maps.google.com/?q=Raipuria+Pali+Rajasthan+India"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1 rounded-full bg-leaf-light px-3.5 py-1.5 text-xs font-bold text-leaf hover:bg-leaf hover:text-white"
+                className="inline-flex items-center gap-1 rounded-full bg-leaf-light px-3.5 py-1.5 text-xs font-bold text-forest hover:bg-forest hover:text-white"
               >
                 Open in Google Maps
                 <ExternalLink className="h-3 w-3" />
