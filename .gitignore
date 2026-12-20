@@ -16,6 +16,7 @@ web/node_modules/
 backend/data/
 backend/uploads/*
 !backend/uploads/.gitkeep
+web/data/
 
 # Logs & OS
 *.log
