@@ -96,7 +96,7 @@ export default function SampleKitModal() {
     try {
       const res = await apiRequest('/api/sample-kit/checkout', {
         method: 'POST',
-        body: { sampleCode },
+        body: { sampleCode, email: form.email },
       });
       if (res.mode === 'stripe' && res.checkoutUrl) {
         window.location.href = res.checkoutUrl;

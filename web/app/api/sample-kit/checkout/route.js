@@ -10,9 +10,13 @@ export async function POST(request) {
 
   const body = await request.json().catch(() => ({}));
   const sampleCode = String(body?.sampleCode || '').trim().toUpperCase();
+  const email = String(body?.email || '').trim().toLowerCase();
   const order = await db.sampleOrders.findOne({ sampleCode });
-  if (!order) {
-    return NextResponse.json({ error: 'Sample kit order not found' }, { status: 404 });
+  if (!order || !email || String(order.email || '').toLowerCase() !== email) {
+    return NextResponse.json({ error: 'Sample kit order not found or email mismatch' }, { status: 404 });
+  }
+  if (order.paymentStatus === 'Paid') {
+    return NextResponse.json({ error: 'This sample kit has already been paid.' }, { status: 409 });
   }
 
   const stripeKey = process.env.STRIPE_SECRET_KEY;
@@ -39,9 +43,22 @@ export async function POST(request) {
     if (stripeRes.ok && session?.url) {
       return NextResponse.json({ mode: 'stripe', sessionId: session.id, checkoutUrl: session.url });
     }
+    // Stripe is configured but the session request itself failed — surface this as a
+    // recoverable checkout error rather than silently falling through to an unpaid "Paid".
+    return NextResponse.json({ error: 'Payment session could not be created. Please try again shortly.' }, { status: 502 });
   }
 
-  // Local / Sandbox Instant Test-Mode Checkout Completion
+  if (env.isProd) {
+    // A real production deployment must never silently "sandbox-approve" a real order —
+    // that would mark a customer's sample kit Paid with zero payment actually collected.
+    return NextResponse.json(
+      { error: 'Online payment is temporarily unavailable. Please try again shortly or contact us to complete your order.' },
+      { status: 503 }
+    );
+  }
+
+  // Local/dev convenience only: lets the sample-kit -> paid -> dispatched flow be tested
+  // end-to-end before a real Stripe key exists, without ever running in production.
   const trackingNumber = `DHL-NZ-${crypto.randomInt(100000, 999999)}`;
   const updated = await db.sampleOrders.updateById(order._id, {
     paymentStatus: 'Paid',

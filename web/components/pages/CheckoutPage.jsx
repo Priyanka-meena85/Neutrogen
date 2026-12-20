@@ -54,7 +54,7 @@ export default function CheckoutPage() {
 
       const payRes = await apiRequest('/api/payments/payu/initiate', {
         method: 'POST',
-        body: { orderCode },
+        body: { orderCode, email: form.email },
       });
 
       if (payRes.mode === 'instant-verified') {

@@ -31,7 +31,9 @@ export default function OrderStatusPage({ outcome }) {
       .finally(() => setLoading(false));
   }, [clearCart, code, email]);
 
-  const isSuccess = outcome === 'success';
+  // Trust the actual order state once it's loaded, not just which route the gateway
+  // redirected to — a stale/forged redirect must not be able to claim a payment succeeded.
+  const isSuccess = order ? order.paymentStatus === 'Paid' : outcome === 'success';
 
   return (
     <main className="mx-auto max-w-2xl px-4 py-20 text-center">
