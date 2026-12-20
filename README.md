@@ -5,6 +5,29 @@
 
 ---
 
+## Tech Stack
+
+| Layer | Choice |
+|---|---|
+| Framework | Next.js 16 (App Router, Turbopack), React 18, plain JS/JSX (no TypeScript) |
+| Styling | Tailwind CSS, custom brand tokens (forest/leaf/harvest/cream/charcoal) |
+| Database | MongoDB Atlas via Mongoose, with an automatic local-JSON fallback for dev/degraded connections |
+| Auth | JWT (HS256) in an HttpOnly cookie, bcrypt password hashing, CSRF double-submit tokens |
+| Payments | PayU (retail checkout, India), Stripe (sample-kit checkout + webhook) |
+| Validation | Zod schemas on every write endpoint, `sanitize-html` for user-supplied rich text |
+| Media | Cloudinary (falls back to local disk storage when unset) |
+| Email/notifications | Resend API, optional outbound webhook |
+| Deployment | Vercel (Root Directory: `web/`) |
+
+## Features
+
+- Public export site: product catalogue, categories, bulk-quote calculator, custom OEM blend builder, plant-tour booking, sample-kit ordering, SEO-engineered blog, batch traceability lookup.
+- Retail storefront: cart, checkout, PayU payment, order confirmation/status, PDF proforma invoices.
+- B2B buyer portal: authenticated order/quote history, messages, wishlist.
+- Admin CMS + CRM: role-based access, content/SEO editing, customer pipeline, reports/CSV export, live admin event stream.
+
+---
+
 ## Project Structure
 
 The entire application lives in `web/`, a single Next.js (App Router) project — public site, retail checkout, admin CMS/CRM, and all API routes in one deployment.
@@ -62,6 +85,20 @@ The entire application lives in `web/`, a single Next.js (App Router) project �
 
 ---
 
+## Environment Variables
+
+Copy `.env.example` to `web/.env.local` and fill in what you need — the file is the authoritative, up-to-date list of every variable the app reads, grouped by concern with inline notes on what's required in production vs. optional. Quick reference:
+
+| Variable | Required in prod? | Purpose |
+|---|---|---|
+| `JWT_SECRET` | **Yes** | Session signing. Startup fails without a strong 32+ char value. |
+| `ADMIN_PASSWORD` or `ADMIN_PASSWORD_HASH` | **Yes** | Super-admin credential. Startup fails if neither is set — the built-in default is not safe to use live. |
+| `MONGO_URI` (+ `DB_MODE=mongodb`) | Recommended | Durable storage. Without it, data lives in an ephemeral local/temp store. |
+| `SITE_URL` / `NEXT_PUBLIC_SITE_URL` | Recommended | Canonical URL used in emails, sitemap, payment callbacks. |
+| `PAYU_MERCHANT_KEY` / `PAYU_SALT` | For retail checkout | Checkout returns a 503 instead of accepting payment until both are set. |
+| `STRIPE_SECRET_KEY` / `STRIPE_WEBHOOK_SECRET` | For sample-kit checkout | Same rule — no silent "approve with no payment" fallback in production. |
+| `CLOUDINARY_URL`, `RESEND_API_KEY`, `NOTIFY_TO`, `*_TURNSTILE_*` | Optional | Media hosting, email notifications, bot protection — each degrades gracefully when unset. |
+
 ## Running Locally
 
 ```bash
@@ -79,11 +116,16 @@ Navigate to `http://localhost:6473/admin` and sign in with `ADMIN_EMAIL` / `ADMI
 
 ---
 
-## Running Automated Tests
+## Scripts
 
-```bash
-npm test
-```
+Run from the repo root (each delegates into `web/`) or directly inside `web/`:
+
+| Script | What it does |
+|---|---|
+| `npm run dev` | Start the Next.js dev server on port 6473 |
+| `npm run build` | Production build (also Vercel's `vercel-build`) |
+| `npm start` | Serve a production build |
+| `npm test` | Run the `node --test` unit test suite in `web/tests/` |
 
 ---
 
