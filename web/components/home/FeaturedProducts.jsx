@@ -91,7 +91,7 @@ export default function FeaturedProducts({ products = [], loading, error = false
           <PackageSearch className="h-8 w-8 text-leaf" />
           <p className="font-heading text-base font-extrabold text-forest">No featured products yet</p>
           <p className="max-w-md text-sm text-charcoal-muted">Our launch catalogue is being updated. Browse the full product range instead.</p>
-          <Link to="/products" className="mt-1 inline-flex items-center gap-2 rounded-full bg-harvest px-5 py-2.5 text-xs font-bold text-forest-dark transition hover:bg-harvest-dark">
+          <Link to="/products" className="mt-1 inline-flex items-center gap-2 rounded-full bg-harvest px-5 py-2.5 text-xs font-bold text-forest-dark transition hover:bg-harvest-dark hover:text-white">
             View full catalogue <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>

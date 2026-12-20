@@ -240,7 +240,7 @@ export default function BuyerDashboard({ buyer, orders, products }) {
               </span>
             </div>
             <div className="mt-5 flex flex-wrap gap-2">
-              <Link to="/bulk-quote" className="inline-flex items-center gap-1.5 rounded-full bg-harvest px-4 py-2 text-xs font-extrabold text-forest-dark hover:bg-harvest-dark">
+              <Link to="/bulk-quote" className="inline-flex items-center gap-1.5 rounded-full bg-harvest px-4 py-2 text-xs font-extrabold text-forest-dark hover:bg-harvest-dark hover:text-white">
                 <Plus className="h-4 w-4" /> Request New Quote
               </Link>
               <button type="button" onClick={() => setSampleModalOpen(true)} className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-4 py-2 text-xs font-extrabold hover:bg-white/25">
@@ -437,7 +437,7 @@ export default function BuyerDashboard({ buyer, orders, products }) {
                   <a href={getApiUrl(`/api/quotes/${x.quoteCode}/proforma.pdf?email=${encodeURIComponent(x.email)}`)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-full border border-forest/20 bg-white px-3 py-1.5 font-bold text-forest hover:bg-forest hover:text-white">
                     <FileDown className="h-3.5 w-3.5" /> Proforma PDF
                   </a>
-                  <button type="button" onClick={() => reorderQuoteItems(x.items, products)} className="inline-flex items-center gap-1 rounded-full bg-harvest px-3.5 py-1.5 font-bold text-forest-dark hover:bg-harvest-dark">
+                  <button type="button" onClick={() => reorderQuoteItems(x.items, products)} className="inline-flex items-center gap-1 rounded-full bg-harvest px-3.5 py-1.5 font-bold text-forest-dark hover:bg-harvest-dark hover:text-white">
                     <RefreshCw className="h-3.5 w-3.5" /> Reorder
                   </button>
                 </div>

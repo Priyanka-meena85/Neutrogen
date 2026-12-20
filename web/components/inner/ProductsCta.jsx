@@ -22,7 +22,7 @@ export default function ProductsCta() {
             <GitCompare className="h-4 w-4 text-harvest" />
             Compare up to 3 SKUs side by side
           </span>
-          <button type="button" onClick={() => setSampleModalOpen(true)} className="inline-flex items-center gap-1.5 rounded-full bg-harvest px-4 py-2 text-forest-dark shadow-soft hover:bg-harvest-dark">
+          <button type="button" onClick={() => setSampleModalOpen(true)} className="inline-flex items-center gap-1.5 rounded-full bg-harvest px-4 py-2 text-forest-dark shadow-soft hover:bg-harvest-dark hover:text-white">
             <FlaskConical className="h-4 w-4" />
             $99 Sample Box
           </button>

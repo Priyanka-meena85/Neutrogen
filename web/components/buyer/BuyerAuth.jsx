@@ -120,7 +120,7 @@ export default function BuyerAuth({ mode, setMode, authError, setAuthError, logi
               Password
               <input required type="password" autoComplete="current-password" placeholder="••••••••" value={loginForm.password} onChange={(e) => setLoginForm({ ...loginForm, password: e.target.value })} className={`${inputCls} mt-1.5`} />
             </label>
-            <button type="submit" disabled={busy} className="w-full rounded-full bg-harvest py-3.5 font-heading text-sm font-extrabold text-forest-dark shadow-soft transition hover:bg-harvest-dark disabled:opacity-60">
+            <button type="submit" disabled={busy} className="w-full rounded-full bg-harvest py-3.5 font-heading text-sm font-extrabold text-forest-dark shadow-soft transition hover:bg-harvest-dark hover:text-white disabled:opacity-60">
               {busy ? 'Signing in…' : 'Access Buyer Portal'}
             </button>
           </form>

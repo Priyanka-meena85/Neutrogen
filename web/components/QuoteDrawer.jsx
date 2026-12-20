@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { CheckCircle2, FileDown, Minus, Plus, Send, Share2, ShoppingBag, Trash2, X } from 'lucide-react';
 import { useQuote } from '@/context/QuoteContext';
 import { apiRequest, getApiUrl } from '@/lib/client/api';
+import { trackEvent } from '@/lib/client/consent';
 
 export default function QuoteDrawer() {
   const {
@@ -69,6 +70,7 @@ export default function QuoteDrawer() {
         body: payload,
       });
       setSubmittedQuote(res.quote);
+      trackEvent('generate_lead', { method: 'bulk_quote', value: basket.length });
       clearBasket();
     } catch (err) {
       setError(err.message || 'Failed to submit quote request');
@@ -164,7 +166,7 @@ export default function QuoteDrawer() {
                       )}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex w-full items-center justify-center gap-2 rounded-full bg-harvest py-3 text-xs font-extrabold text-forest-dark shadow-soft hover:bg-harvest-dark"
+                      className="flex w-full items-center justify-center gap-2 rounded-full bg-harvest py-3 text-xs font-extrabold text-forest-dark shadow-soft hover:bg-harvest-dark hover:text-white"
                     >
                       <FileDown className="h-4 w-4" />
                       Download Official Proforma PDF
@@ -379,7 +381,7 @@ export default function QuoteDrawer() {
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="flex w-full items-center justify-center gap-2 rounded-full bg-harvest py-3.5 font-heading text-sm font-extrabold text-forest-dark shadow-soft transition hover:bg-harvest-dark disabled:opacity-60"
+                      className="flex w-full items-center justify-center gap-2 rounded-full bg-harvest py-3.5 font-heading text-sm font-extrabold text-forest-dark shadow-soft transition hover:bg-harvest-dark hover:text-white disabled:opacity-60"
                     >
                       <Send className="h-4 w-4" />
                       {submitting ? 'Generating Proforma...' : 'Submit & Get Proforma PDF'}

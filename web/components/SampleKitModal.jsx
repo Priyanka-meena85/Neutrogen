@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { CheckCircle2, Package, Plane, Send, X } from 'lucide-react';
 import { useQuote } from '@/context/QuoteContext';
 import { apiRequest } from '@/lib/client/api';
+import { trackEvent } from '@/lib/client/consent';
 
 const DEFAULT_BOTANICALS = [
   'Moringa Capsules (60 Caps / Bulk OEM)',
@@ -83,6 +84,7 @@ export default function SampleKitModal() {
       });
       setSampleCode(res.sampleCode);
       setPaidOrder(null);
+      trackEvent('generate_lead', { method: 'sample_kit', value: selected.length });
     } catch (err) {
       setError(err.message || 'Failed to place sample kit request');
     } finally {
@@ -94,6 +96,7 @@ export default function SampleKitModal() {
     setPaying(true);
     setError('');
     try {
+      trackEvent('begin_checkout', { method: 'sample_kit', currency: 'USD', value: 99 });
       const res = await apiRequest('/api/sample-kit/checkout', {
         method: 'POST',
         body: { sampleCode, email: form.email },
@@ -167,7 +170,7 @@ export default function SampleKitModal() {
                   type="button"
                   disabled={paying}
                   onClick={handleInstantCheckout}
-                  className="mt-4 w-full rounded-full bg-harvest py-3 text-xs font-extrabold text-forest-dark shadow-soft hover:bg-harvest-dark disabled:opacity-60"
+                  className="mt-4 w-full rounded-full bg-harvest py-3 text-xs font-extrabold text-forest-dark shadow-soft hover:bg-harvest-dark hover:text-white disabled:opacity-60"
                 >
                   {paying ? 'Processing Checkout...' : 'Pay $99 Now & Generate DHL Tracking'}
                 </button>
@@ -312,7 +315,7 @@ export default function SampleKitModal() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="flex w-full items-center justify-center gap-2 rounded-full bg-harvest py-3.5 font-heading text-sm font-extrabold text-forest-dark shadow-soft transition hover:bg-harvest-dark disabled:opacity-60"
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-harvest py-3.5 font-heading text-sm font-extrabold text-forest-dark shadow-soft transition hover:bg-harvest-dark hover:text-white disabled:opacity-60"
               >
                 <Send className="h-4 w-4" />
                 {submitting ? 'Logging Sample Request...' : 'Request 5-SKU Sample Kit ($99 DHL)'}

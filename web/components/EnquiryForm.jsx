@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { CheckCircle2, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { apiRequest } from '@/lib/client/api';
+import { trackEvent } from '@/lib/client/consent';
 import { useQuote } from '@/context/QuoteContext';
 
 export default function EnquiryForm({ products = [] }) {
@@ -30,6 +31,7 @@ export default function EnquiryForm({ products = [] }) {
         body: form,
       });
       setSuccessId(res.enquiryCode);
+      trackEvent('generate_lead', { method: 'enquiry_form', product_interest: form.productInterest });
       setForm({
         name: '',
         companyName: '',
@@ -240,7 +242,7 @@ export default function EnquiryForm({ products = [] }) {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-harvest py-4 font-heading text-sm font-extrabold text-forest-dark shadow-soft transition hover:bg-harvest-dark disabled:opacity-60"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-harvest py-4 font-heading text-sm font-extrabold text-forest-dark shadow-soft transition hover:bg-harvest-dark hover:text-white disabled:opacity-60"
               >
                 <Send className="h-4 w-4" />
                 {submitting ? 'Submitting Enquiry...' : 'Send Enquiry'}

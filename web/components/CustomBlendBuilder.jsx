@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { CheckCircle2, FlaskConical, Plus, Send, Trash2 } from 'lucide-react';
 import { apiRequest } from '@/lib/client/api';
+import { trackEvent } from '@/lib/client/consent';
 
 const BOTANICAL_OPTIONS = [
   'Organic Moringa Leaf Powder',
@@ -120,6 +121,7 @@ export default function CustomBlendBuilder() {
         },
       });
       setBlendCode(res.blendCode);
+      trackEvent('generate_lead', { method: 'custom_blend_builder' });
     } catch (err) {
       setError(err.message || 'Failed to submit custom blend');
     } finally {

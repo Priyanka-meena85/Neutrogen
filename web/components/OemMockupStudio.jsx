@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { CheckCircle2, ImagePlus, Palette, Send, Sparkles } from 'lucide-react';
 import { apiRequest } from '@/lib/client/api';
+import { trackEvent } from '@/lib/client/consent';
 
 const FINISH_STYLES = [
   { id: 'cream', label: 'Matte Cream & Forest', bg: 'bg-[#FFF8EC]', text: 'text-[#0B3D2E]', border: 'border-[#2A8F65]' },
@@ -60,6 +61,7 @@ export default function OemMockupStudio() {
         },
       });
       setSubmittedCode(res.blendCode);
+      trackEvent('generate_lead', { method: 'oem_mockup_studio' });
     } catch (err) {
       setError(err.message || 'Failed to submit OEM mockup inquiry');
     } finally {
@@ -271,7 +273,7 @@ export default function OemMockupStudio() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex items-center gap-2 rounded-full bg-harvest px-6 py-3 text-xs font-extrabold text-forest-dark shadow-soft hover:bg-harvest-dark"
+                className="inline-flex items-center gap-2 rounded-full bg-harvest px-6 py-3 text-xs font-extrabold text-forest-dark shadow-soft hover:bg-harvest-dark hover:text-white"
               >
                 <Send className="h-3.5 w-3.5" />
                 {submitting ? 'Submitting OEM Specs...' : 'Request OEM Pricing & Dielines'}

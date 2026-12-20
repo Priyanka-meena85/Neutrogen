@@ -32,7 +32,7 @@ export default function CompareDrawer() {
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="rounded-full bg-harvest px-3.5 py-1 text-xs font-extrabold text-forest-dark hover:bg-harvest-dark"
+            className="rounded-full bg-harvest px-3.5 py-1 text-xs font-extrabold text-forest-dark hover:bg-harvest-dark hover:text-white"
           >
             Compare Specs
           </button>

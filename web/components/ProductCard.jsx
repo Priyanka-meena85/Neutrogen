@@ -135,7 +135,7 @@ export default function ProductCard({ product, onOpenModal, onAddToQuote }) {
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.94 }}
             onClick={() => onAddToQuote(product, product.moqKg)}
-            className="inline-flex items-center gap-1.5 rounded-full bg-harvest px-4 py-2 text-xs font-bold text-forest-dark shadow-sm transition-colors hover:bg-harvest-dark"
+            className="inline-flex items-center gap-1.5 rounded-full bg-harvest px-4 py-2 text-xs font-bold text-forest-dark shadow-sm transition-colors hover:bg-harvest-dark hover:text-white"
           >
             <Plus className="h-3.5 w-3.5" />
             {t('btnAddToQuote')}

@@ -315,7 +315,7 @@ export default function BlogDetailPage() {
               </div>
               <Link
                 to="/#bulk-quote"
-                className="inline-flex shrink-0 items-center gap-2 rounded-full bg-harvest px-6 py-3 font-heading text-xs font-extrabold text-forest-dark transition hover:bg-harvest-dark"
+                className="inline-flex shrink-0 items-center gap-2 rounded-full bg-harvest px-6 py-3 font-heading text-xs font-extrabold text-forest-dark transition hover:bg-harvest-dark hover:text-white"
               >
                 Get Quote
                 <ArrowRight className="h-4 w-4" />

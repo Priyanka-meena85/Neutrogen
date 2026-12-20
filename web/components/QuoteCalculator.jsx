@@ -337,7 +337,7 @@ export default function QuoteCalculator({ products: allProducts, compactHeader =
               <button
                 type="button"
                 onClick={() => addToBasket(product, quantityKg)}
-                className="flex w-full items-center justify-center gap-2 rounded-full bg-harvest py-3.5 font-heading text-sm font-extrabold text-forest-dark shadow-elevated transition hover:bg-harvest-dark"
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-harvest py-3.5 font-heading text-sm font-extrabold text-forest-dark shadow-elevated transition hover:bg-harvest-dark hover:text-white"
               >
                 <Plus className="h-4 w-4" />
                 Add to Export Quote Basket ({quantityKg} kg)

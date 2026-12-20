@@ -115,7 +115,7 @@ export default function ProductModal({ product, onClose, onAddToQuote }) {
                     onAddToQuote(product, product.moqKg, activeGrade);
                     onClose();
                   }}
-                  className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-harvest py-3 text-sm font-bold text-forest-dark shadow-soft transition hover:bg-harvest-dark"
+                  className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-harvest py-3 text-sm font-bold text-forest-dark shadow-soft transition hover:bg-harvest-dark hover:text-white"
                 >
                   <Plus className="h-4 w-4" />
                   Add {product.moqKg}kg to Quote Bag

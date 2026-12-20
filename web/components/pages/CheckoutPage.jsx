@@ -5,6 +5,7 @@ import { Link } from '@/components/router-compat';
 import { ArrowLeft, Lock, ShieldCheck, ShoppingCart } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { apiRequest } from '@/lib/client/api';
+import { trackEvent } from '@/lib/client/consent';
 import { formatInr } from '@/lib/client/retailPricing';
 import SeoHead from '@/components/SeoHead';
 import SmartImage from '@/components/SmartImage';
@@ -42,6 +43,7 @@ export default function CheckoutPage() {
     if (items.length === 0) return;
     setSubmitting(true);
     setError('');
+    trackEvent('begin_checkout', { currency: 'INR', value: totalInr, items: items.map((i) => ({ item_id: i.productId, quantity: i.qty })) });
     try {
       const orderRes = await apiRequest('/api/orders', {
         method: 'POST',
@@ -216,7 +218,7 @@ export default function CheckoutPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="flex w-full items-center justify-center gap-2 rounded-full bg-harvest py-3.5 font-heading text-sm font-extrabold text-forest-dark shadow-soft transition hover:bg-harvest-dark disabled:opacity-60"
+            className="flex w-full items-center justify-center gap-2 rounded-full bg-harvest py-3.5 font-heading text-sm font-extrabold text-forest-dark shadow-soft transition hover:bg-harvest-dark hover:text-white disabled:opacity-60"
           >
             <Lock className="h-4 w-4" />
             {submitting ? 'Redirecting to payment...' : `Pay ${formatInr(totalInr)} via UPI / Card`}

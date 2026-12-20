@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Calendar, CheckCircle2, ExternalLink, Factory, MapPin, Phone, Video } from 'lucide-react';
 import { apiRequest } from '@/lib/client/api';
+import { trackEvent } from '@/lib/client/consent';
 import { useQuote } from '@/context/QuoteContext';
 
 export default function PlantTourSection() {
@@ -31,6 +32,7 @@ export default function PlantTourSection() {
         body: form,
       });
       setTourCode(res.tourCode);
+      trackEvent('generate_lead', { method: 'plant_tour' });
     } catch (err) {
       setError(err.message || 'Failed to schedule plant tour');
     } finally {
@@ -205,7 +207,7 @@ export default function PlantTourSection() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex items-center gap-2 rounded-full bg-harvest px-6 py-3 font-heading text-xs font-extrabold text-forest-dark shadow-soft hover:bg-harvest-dark disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-full bg-harvest px-6 py-3 font-heading text-xs font-extrabold text-forest-dark shadow-soft hover:bg-harvest-dark hover:text-white disabled:opacity-60"
               >
                 <Calendar className="h-4 w-4" />
                 {submitting ? 'Scheduling...' : 'Schedule Live Video Audit'}

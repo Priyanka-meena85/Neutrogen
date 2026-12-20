@@ -146,7 +146,7 @@ export default function CartDrawer() {
                       setCartOpen(false);
                       navigate('/checkout');
                     }}
-                    className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-harvest py-3.5 font-heading text-sm font-extrabold text-forest-dark shadow-soft transition hover:bg-harvest-dark"
+                    className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-harvest py-3.5 font-heading text-sm font-extrabold text-forest-dark shadow-soft transition hover:bg-harvest-dark hover:text-white"
                   >
                     Proceed to Checkout
                   </button>
